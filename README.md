@@ -27,3 +27,5 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 簡易ログインは本物の認証ではありません。PublicリポジトリとPagesは第三者も取得可能です。個人利用の意図と実際の配布範囲を公開前に確認してください。名称表の用途限定は、権利者の包括的再配布許諾取得を意味しません。詳細はデータ利用方針を参照してください。
 
 CIのJavaScript試験はactions/setup-node@v6でNode.js 24系を指定し、node --versionをログへ出力します。ルートのpackage.jsonはprivateとtype: moduleのみで、npm依存・npm install・実験的オプションは不要です。ローカルで同じ試験を実行する場合はNode.js 24系を使用してください。
+
+Phase 4の実利用改善として、全4モードで期限時点の入力を自動採点します。入力一致なら正解、不一致なら通常誤答、未入力だけ時間切れ。回答ボタン/Enterも維持し、入力一致だけでは採点しません。自動採点の回答時間は3秒として集計します（初期設定）。ブラウザ回帰試験は33項目です。

@@ -54,11 +54,66 @@ await test('T-02/07: 整数一致、先頭0、空入力拒否、連打でも1回
   assert(!session.submit('',110)); assert(!session.submit('9.0',110)); assert(!session.submit('9999',110));
   assert(session.submit('009',120)); assert(!session.submit('9',121)); equal(session.answers.length,1); equal(session.feedback.outcome,'correct');
 });
-await test('T-08: 期限直前は正解、期限一致と超過は時間切れ、空入力も時間切れ', () => {
+await test('T-08: 期限直前の手動回答、期限以降の未入力は時間切れ・遅い回答値は不採用', () => {
   for (const [time,outcome] of [[2999,'correct'],[3000,'timeout'],[4000,'timeout']]) {
     const s=new QuizSession([{answer:9}]); s.arm(0); s.submit('9',time); equal(s.feedback.outcome,outcome);
   }
   const s=new QuizSession([{answer:9}]); s.arm(0); s.tick(3000); equal(s.feedback.outcome,'timeout'); equal(s.feedback.responseTimeMs,3000);
+});
+await test('T-08: 期限で入力済み正解/誤答/未入力を自動採点・先頭0・一致だけでは採点しない', () => {
+  for (const [input,outcome,value,delay] of [['009','correct',9,500],['008','incorrect',8,3000],['0','incorrect',0,3000],['','timeout',null,3000]]) {
+    const s=new QuizSession([{answer:9}]); s.arm(0); assert(s.setInput(input,100));
+    equal(s.state,'QUESTION'); equal(s.answers.length,0);
+    s.tick(2999); equal(s.answers.length,0); s.tick(3000);
+    equal(s.feedback.outcome,outcome); equal(s.feedback.input,value); equal(s.feedback.responseTimeMs,3000);
+    s.tick(3000+delay-1); equal(s.state,'FEEDBACK'); s.tick(3000+delay); equal(s.state,'RESULT');
+  }
+});
+await test('T-08: 期限直前の入力を保持、期限一致/超過の追加・削除・クリアを拒否', () => {
+  for (const [prior,late,outcome] of [['9','','correct'],['8','9','incorrect'],['','9','timeout'],['9','99','correct']]) {
+    for(const time of [3000,3001,10000]) {
+      const s=new QuizSession([{answer:9}]); s.arm(0); assert(s.setInput(prior,2999));
+      assert(!s.setInput(late,time)); equal(s.input,prior); equal(s.feedback.outcome,outcome);
+      assert(!s.setInput('',time+1)); equal(s.answers.length,1);
+    }
+  }
+});
+await test('T-08: 手動回答と自動採点の競合は1回、期限以降は既存入力を優先', () => {
+  for(const timerFirst of [true,false]) {
+    const s=new QuizSession([{answer:9}]); s.arm(0); s.setInput('009',2999);
+    if(timerFirst) s.tick(3000);
+    const accepted=s.submit('8',3000); equal(accepted,!timerFirst); s.tick(3000);
+    equal(s.answers.length,1); equal(s.feedback.outcome,'correct'); equal(s.feedback.input,9); equal(s.feedback.responseTimeMs,3000);
+  }
+  const manual=new QuizSession([{answer:9}]); manual.arm(0); manual.submit('9',2999); manual.tick(3000);
+  equal(manual.answers.length,1); equal(manual.feedback.responseTimeMs,2999);
+});
+await test('T-09: 復帰時は保持入力を自動採点、非表示中に次問を連続消化しない', () => {
+  const s=new QuizSession([{answer:9},{answer:9}]); s.arm(0); s.setInput('9',100);
+  s.tick(10000,false); equal(s.feedback.outcome,'correct'); equal(s.feedback.responseTimeMs,3000);
+  s.tick(100000,false); equal(s.index,0); equal(s.answers.length,1);
+  s.tick(100000,true); equal(s.index,1); equal(s.deadline,null); equal(s.input,'');
+  s.tick(200000,true); equal(s.answers.length,1); s.arm(200001); equal(s.deadline,203001);
+});
+await test('T-02/08: 自動正解/通常誤答/未入力時間切れの正答率と平均時間', () => {
+  const s=new QuizSession(Array.from({length:4},()=>({answer:9})));
+  for(const [i,input,automatic] of [[0,'9',false],[1,'009',true],[2,'8',true],[3,'',true]]) {
+    const start=i*10000; s.arm(start); s.setInput(input,start+100);
+    if(automatic) s.tick(start+10000); else s.submit(input,start+1000);
+    s.tick(s.feedbackUntil);
+  }
+  const r=s.results(); equal(r.count,4); equal(r.correct,2); equal(r.incorrect,2); equal(r.timeout,1);
+  equal(r.accuracy,50); equal(r.averageMs,2500);
+});
+await test('T-08: 全4モードで20問を期限自動採点し結果集計', () => {
+  for(const mode of ['fast','charged','calc','mixed']) {
+    const s=new QuizSession(generateQuestions(data.pools,mode,20));
+    for(let i=0;i<20;i++) {
+      const start=i*10000; s.arm(start); s.setInput(String(s.current.answer),start+2999);
+      equal(s.state,'QUESTION'); s.tick(start+3000); equal(s.feedback.outcome,'correct'); s.tick(s.feedbackUntil);
+    }
+    equal(s.state,'RESULT'); equal(s.results().correct,20); equal(s.results().timeout,0); equal(s.results().averageMs,3000);
+  }
 });
 await test('T-08: 正解500ms・不正解/時間切れ3000ms、最終問から結果', () => {
   for (const [input, time, delay] of [['9',100,500],['8',100,3000],['',3000,3000]]) {

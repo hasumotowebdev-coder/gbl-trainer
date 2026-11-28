@@ -27,31 +27,47 @@ export class QuizSession {
     this.questions = [...questions]; this.config = { ...DEFAULTS, ...config };
     this.index = 0; this.state = 'QUESTION'; this.deadline = null; this.startedAt = null;
     this.feedbackUntil = null; this.answers = []; this.feedback = null;
+    this.input = '';
   }
   get current() { return this.questions[this.index]; }
   arm(now) {
     if (this.state === 'QUESTION' && this.deadline === null) { this.startedAt = now; this.deadline = now + this.config.limitMs; }
   }
   remaining(now) { return this.deadline === null ? this.config.limitMs : Math.max(0, this.deadline - now); }
+  setInput(input, now) {
+    if (this.state !== 'QUESTION' || this.deadline === null) return false;
+    if (now >= this.deadline) { this.settle(this.input, now, true); return false; }
+    if (typeof input !== 'string' || !/^\d{0,3}$/.test(input)) return false;
+    this.input = input;
+    return true;
+  }
   submit(input, now) {
     if (this.state !== 'QUESTION' || this.deadline === null) return false;
-    const timeout = now >= this.deadline;
-    if (!timeout && !/^\d{1,3}$/.test(input)) return false;
+    // A late submit cannot replace the input accepted before the deadline.
+    if (now >= this.deadline) return this.settle(this.input, now, true);
+    if (typeof input !== 'string' || !/^\d{1,3}$/.test(input)) return false;
+    this.input = input;
+    return this.settle(input, now, false);
+  }
+  settle(input, now, automatic) {
+    if (this.state !== 'QUESTION' || this.deadline === null) return false;
     this.state = 'FEEDBACK'; // Lock before any scoring or rendering.
+    const timeout = input === '';
     const correct = !timeout && Number(input) === this.current.answer;
     this.feedback = Object.freeze({ questionId: this.current.questionId, questionType: this.current.questionType,
       answer: this.current.answer, input: timeout ? null : Number(input), outcome: timeout ? 'timeout' : correct ? 'correct' : 'incorrect',
-      responseTimeMs: timeout ? this.config.limitMs : Math.max(0, now - this.startedAt) });
+      responseTimeMs: automatic ? this.config.limitMs : Math.max(0, now - this.startedAt) });
     this.answers.push(this.feedback);
     this.feedbackUntil = now + (correct ? this.config.correctMs : this.config.incorrectMs);
     return true;
   }
   tick(now, allowAdvance = true) {
-    if (this.state === 'QUESTION' && this.deadline !== null && now >= this.deadline) this.submit('', now);
+    if (this.state === 'QUESTION' && this.deadline !== null && now >= this.deadline) this.settle(this.input, now, true);
     else if (this.state === 'FEEDBACK' && allowAdvance && now >= this.feedbackUntil) {
       this.index++;
       this.state = this.index === this.questions.length ? 'RESULT' : 'QUESTION';
       this.deadline = null; this.startedAt = null;
+      this.input = '';
     }
   }
   stop() { this.state = 'IDLE'; this.deadline = null; }

@@ -31,8 +31,10 @@ async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loa
   const byId=id=>d.getElementById(id);
   const key=key=>d.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
   const step=delta=>{time+=delta; const next=queued; queued=null; next?.();};
+  const elapse=delta=>{time+=delta;};
+  const hidden=value=>{Object.defineProperty(d,'hidden',{configurable:true,value}); d.dispatchEvent(new iframe.contentWindow.Event('visibilitychange'));};
   const login=password=>{byId('password').value=password; byId('login-form').dispatchEvent(new iframe.contentWindow.Event('submit',{bubbles:true,cancelable:true}));};
-  return {iframe,d,app,storage,byId,key,step,login};
+  return {iframe,d,app,storage,byId,key,step,elapse,hidden,login};
 }
 
 await test('UI: ログイン拒否/成功・キーボード/C/削除・クリック連打・終了・ログアウト', async () => {
@@ -120,6 +122,44 @@ await test('P4 UI: Pages相当/gbl-trainer/から本番読込・CSS・出題', a
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   assert(ui.iframe.contentWindow.getComputedStyle(ui.byId('keypad')).display === 'grid','subpath stylesheet');
   equal(ui.byId('progress').textContent,'1 / 20'); ui.app.dispose(); ui.iframe.remove();
+});
+
+await test('自動採点UI: 全4モード・回答ボタンなしで20問正解、正答率100%・平均3秒', async () => {
+  const ui=await makeUI(); ui.login('PIKACHU');
+  for(const mode of ['fast','charged','calc','mixed']) {
+    ui.d.querySelector(`[data-mode="${mode}"]`).click();
+    for(let i=0;i<20;i++) {
+      const question=Object.values(data.pools).flat().find(q=>q.displayNameJa===ui.byId('question-name').textContent);
+      for(const digit of String(question.answer)) ui.key(digit);
+      equal(ui.byId('feedback').textContent,''); ui.step(3000);
+      assert(ui.byId('feedback').textContent.startsWith('正解')); ui.step(500);
+    }
+    equal(ui.byId('result-correct').textContent,'20 / 20'); equal(ui.byId('result-accuracy').textContent,'100%');
+    equal(ui.byId('result-timeout').textContent,'0問'); equal(ui.byId('result-average').textContent,'3.00秒'); ui.byId('home').click();
+  }
+  ui.app.dispose(); ui.iframe.remove();
+});
+await test('自動採点UI: 期限直前入力、期限後の追加/削除/C/Enter/連打を拒否、誤答3秒', async () => {
+  for(const late of ['8','Backspace','Delete','C','Enter','click']) {
+    const ui=await makeUI(); ui.login('PIKACHU'); ui.d.querySelector('[data-mode="fast"]').click();
+    ui.elapse(2999); for(const digit of '009') ui.key(digit); equal(ui.byId('feedback').textContent,'');
+    ui.elapse(1); if(late==='click') ui.byId('submit-answer').click(); else ui.key(late);
+    equal(ui.byId('answer').textContent,'009'); assert(ui.byId('feedback').textContent.startsWith('正解'));
+    for(let i=0;i<5;i++) { ui.byId('submit-answer').click(); ui.key('Enter'); }
+    equal(ui.byId('progress').textContent,'1 / 20'); ui.step(499); equal(ui.byId('progress').textContent,'1 / 20');
+    ui.step(1); equal(ui.byId('progress').textContent,'2 / 20');
+    ui.key('8'); ui.step(3000); assert(ui.byId('feedback').textContent.startsWith('不正解'));
+    ui.step(2999); equal(ui.byId('progress').textContent,'2 / 20'); ui.step(1); equal(ui.byId('progress').textContent,'3 / 20');
+    ui.app.dispose(); ui.iframe.remove();
+  }
+});
+await test('自動採点UI: バックグラウンド復帰時に採点・次問を非表示中に消化しない', async () => {
+  const ui=await makeUI(); ui.login('PIKACHU'); ui.d.querySelector('[data-mode="fast"]').click(); ui.key('9');
+  ui.hidden(true); ui.elapse(10000); ui.hidden(false); assert(ui.byId('feedback').textContent.startsWith('正解'));
+  equal(ui.byId('progress').textContent,'1 / 20'); ui.hidden(true); ui.step(100000); equal(ui.byId('progress').textContent,'1 / 20');
+  ui.hidden(false); equal(ui.byId('progress').textContent,'2 / 20'); equal(ui.byId('answer').textContent,'—');
+  ui.step(2999); equal(ui.byId('feedback').textContent,''); ui.step(1); assert(ui.byId('feedback').textContent.startsWith('時間切れ'));
+  ui.app.dispose(); ui.iframe.remove();
 });
 
 const failures=results.filter(r=>!r.pass);

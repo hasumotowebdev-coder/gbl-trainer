@@ -63,9 +63,9 @@ export async function mountApp(doc = document, options = {}) {
     byId('result-average').textContent = `${(result.averageMs / 1000).toFixed(2)}秒`;
     byId('result-view').querySelector('h1').focus();
   }
-  function tick() {
+  function tick(time = now()) {
     if (!session || disposed) return;
-    const state = session.state, index = session.index, time = now();
+    const state = session.state, index = session.index;
     session.tick(time, !doc.hidden);
     if (session.state === 'FEEDBACK' && state !== 'FEEDBACK') renderFeedback();
     if (session.state === 'QUESTION' && index !== session.index) renderQuestion();
@@ -84,13 +84,18 @@ export async function mountApp(doc = document, options = {}) {
   }
   function enter(key) {
     if (view !== 'quiz' || !session || doc.hidden) return;
-    // Check expiry before any edit; a late click cannot rescue an expired question.
-    tick();
+    // Use one timestamp and settle the accepted input before any late edit.
+    const time = now();
+    tick(time);
     if (session.state !== 'QUESTION' || session.deadline === null) return;
-    if (key === 'Enter') { if (session.submit(input, now())) renderFeedback(); }
-    else if (key === 'C' || key === 'c') input = '';
-    else if (key === 'Backspace' || key === 'Delete') input = input.slice(0, -1);
-    else if (/^\d$/.test(key) && input.length < 3) input += key;
+    if (key === 'Enter') { if (session.submit(input, time)) renderFeedback(); }
+    else {
+      let next = input;
+      if (key === 'C' || key === 'c') next = '';
+      else if (key === 'Backspace' || key === 'Delete') next = input.slice(0, -1);
+      else if (/^\d$/.test(key) && input.length < 3) next += key;
+      if (session.setInput(next, time)) input = next;
+    }
     updateInput();
   }
   on(byId('login-form'), 'submit', event => {

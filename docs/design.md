@@ -1,6 +1,6 @@
 # GBL Trainer 基本設計書
 
-版：1.3 / 2026-11-28（Phase 4初回本番データ・公開準備）。要件定義書と併読する。
+版：1.4 / 2026-11-28（Phase 4期限自動採点改善）。要件定義書と併読する。
 
 ## 1. 構成
 静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、GitHub Actionsによる手動更新・デプロイ。アプリの配信・実行にReact、Node.jsサーバー、DB、Service Workerは不要。CIのJavaScriptテストにはsetup-node@v6で指定したNode.js 24系を使い、実際の版をログへ出力する。ルートの最小package.jsonのtype: moduleで.jsをES Modulesとして解釈し、実験的オプションを使用しない。npm依存・インストール・ビルド処理は追加しない。package.jsonはapp/の外に置き、Pages成果物へ含めない。開発用のテストツール追加は必要性を報告して承認を得る。
@@ -63,9 +63,11 @@ flowchart TD
 ## 5. 状態・タイマー
 状態：IDLE → QUESTION → FEEDBACK → QUESTION または RESULT。中止・ログアウトはIDLEへ戻す。セッション開始時にデータ・設定・出題列を固定する。
 
-QUESTION表示完了時に単調増加時計（performance.now）で期限を設定する。初期3秒、設定値3/5/10/15秒。表示は期限から逆算し、タイマーのtick回数に依存しない。回答受付時刻が期限以上なら時間切れを優先。未入力では回答不可。数字のみ、先頭0は整数として扱う。入力桁数は3桁を初期上限とし、データ検証で表現可能性を確認する。
+QUESTION表示完了時に単調増加時計（performance.now）で期限を設定する。初期3秒、設定値3/5/10/15秒。表示は期限から逆算し、タイマーのtick回数に依存しない。セッションに期限内に受理した入力文字列を保持する。数字のみ・最大3桁、先頭0は整数として扱う。入力一致だけでは採点しない。期限前の回答ボタン/Enterは即時採点するが、未入力の手動回答は不可。
 
-採点時に状態を先にFEEDBACKへ遷移し、二重回答・タイマー競合を防ぐ。タイマー停止、正誤と正解表示、履歴を1回保存。正解0.5秒、不正解・時間切れは設定2/3/5秒（初期3秒）後に自動遷移。表示中は入力無効。画面離脱・終了時はタイマーを解除する。バックグラウンド中も回答期限は進行し、復帰時に期限超過なら時間切れとして1回だけ採点する。未表示の次問を裏で連続消化しない。
+期限到達時は保持入力を自動採点する。入力済み数値が一致ならcorrect、不一致ならincorrect、未入力だけtimeout。期限以降の編集・削除・クリアは採点前に拒否し、遅いsubmitの引数で保持値を置換しない。UIは1操作でperformance.nowを1回読み、編集前の期限判定と編集受理に同じ時刻を使う。セッション側もsetInput/submitで期限を確認するため、タイマーが遅延しても直前の受理値を確定できる。
+
+手動・自動は共通の採点処理で、状態を先にFEEDBACKへ遷移し二重採点を防ぐ。正解0.5秒、不正解・未入力時間切れは設定2/3/5秒（初期3秒）後に自動遷移する。表示中は入力無効。非表示中も期限は進行し、復帰時に期限超過なら保持入力を同じ規則で1回だけ採点する。フィードバック表示時間は採点処理時刻から確保し、非表示中の次問遷移を止める。次問表示後に新たに計時し、未表示問題を連続消化しない。画面離脱・終了時はタイマーを解除する。Phase 4ではセッション内だけに結果を記録し、累積保存はPhase 5対象。
 
 ## 6. 保存・集計
 | キー | 用途 |
@@ -73,7 +75,7 @@ QUESTION表示完了時に単調増加時計（performance.now）で期限を設
 | gbl-trainer:settings:v1 | 問題数、制限時間、出題順、不正解表示秒数 |
 | gbl-trainer:history:v1 | schemaVersion、seasonId、historyEpoch、問題別累積値 |
 
-履歴項目：questionId（辞書キー）、questionType、attempts、correctCount、incorrectCount（時間切れ以外）、timeoutCount、totalResponseTimeMs、lastAnsweredAt。attempts = correctCount + incorrectCount + timeoutCount。時間切れは正答率の分母に含め、回答時間には制限時間を計上。平均は全確定回答の時間合計÷回答数。未回答で中止した問題は記録しない。セッション結果は当該セッションの集計、累積履歴は端末内の同一ブラウザ・プロファイル・オリジンに限定。
+履歴項目：questionId（辞書キー）、questionType、attempts、correctCount、incorrectCount（未入力時間切れ以外）、timeoutCount、totalResponseTimeMs、lastAnsweredAt。attempts = correctCount + incorrectCount + timeoutCount。入力済みの自動正解はcorrectCount、自動誤答はincorrectCount、未入力の自動採点だけtimeoutCountへ1回加算する。手動回答は実経過時間、自動採点は正誤を問わず制限時間をtotalResponseTimeMsへ計上する。正答率は全確定回答を分母に含め、平均は全確定回答の時間合計÷回答数。画面の不正解数は通常誤答と未入力時間切れの合計。未回答で中止した問題は記録しない。Phase 5の累積保存にも適用する。セッション結果は当該セッションの集計、累積履歴は端末内の同一ブラウザ・プロファイル・オリジンに限定。
 
 初回読み込み時にseasonIdまたはhistoryEpochが異なれば履歴を全消去し設定は維持。更新の詳細はデータ仕様書を参照。保存不能・破損時は警告を表示し、可能ならメモリ内で練習を続行する。異なるタブの同時学習による競合は初期版の制約とし、同時利用を推奨しない。
 
