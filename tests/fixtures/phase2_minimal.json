@@ -1,0 +1,13 @@
+{
+  "moves": [
+    {"moveId":"TEST_FAST","name":"Fixture Fast","energyGain":9,"energy":0},
+    {"moveId":"TEST_CHARGED","name":"Fixture Charged","energyGain":0,"energy":35}
+  ],
+  "external": [
+    {"moveId":1,"proto":"TEST_FAST_FAST","fast":true,"pvpEnergyDelta":9},
+    {"moveId":2,"proto":"TEST_CHARGED","fast":false,"pvpEnergyDelta":-35}
+  ],
+  "ja": {"move_1":"テスト通常技","move_2":"テストゲージ技"},
+  "en": {"move_1":"Fixture Fast","move_2":"Fixture Charged"},
+  "note": "人工フィクスチャ。現行技データとして使用禁止。ランキング150件はテスト内で別speciesIdとして生成する。"
+}

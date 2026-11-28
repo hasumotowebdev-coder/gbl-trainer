@@ -1,0 +1,7 @@
+{
+  "AEGISLASH_CHARGE_PSYCHO_CUT": {
+    "proto": "PSYCHO_CUT_FAST",
+    "reason": "名称の対応のみ。PvPoke moves.jsonでnameがPsycho Cutと一致し、Battle.jsのシールドフォルム処理で6エネルギーを確認。性能は通常PSYCHO_CUTの9に置換しない。",
+    "evidence": "https://github.com/pvpoke/pvpoke/blob/797820327642f49deb8e9706492090ccac680bc7/src/data/gamemaster/moves.json#L4450"
+  }
+}

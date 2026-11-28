@@ -1,0 +1,108 @@
+# GBL Trainer データ仕様書
+
+版：1.1 / 2026-11-28（Phase 2レビュー反映）。本書は今後の本番実装契約。既存phase2_probe.pyとresearch候補は旧方式の技術検証証跡であり、本契約への対応実装はまだ行っていない。
+
+## 1. 入力データと検証事項
+PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。毎回先端SHAを一度解決し、ランキングと技性能の両方を同一SHAのraw URLから取得し、URL・SHA・取得日時・ハッシュを記録する。
+
+- https://github.com/pvpoke/pvpoke
+- https://github.com/pvpoke/pvpoke/blob/master/src/data/rankings/all/overall/rankings-1500.json
+- https://github.com/pvpoke/pvpoke/blob/master/src/data/gamemaster/moves.json
+- 日本語名入力：独自管理の`data/move_names_ja.json`（個別調査済みの技ID対応表）。外部翻訳JSONを本番更新の入力にしない。
+
+日本語名はPvPokeのmoveIdで結合する。未知技はID一覧を報告して更新停止。Codexが日本語版GOの実際の名称をWeb調査し、公式情報を優先、不足時は信頼できる攻略情報等を参照する。英語からの独自翻訳、類似技からの推測、再配布条件不明な外部翻訳JSONの単純転載を禁止する。シーズン更新では対応表を再利用し、未登録技だけ追加調査する。Actions内でAI・Web検索を実行しない。
+
+対応表の各要素は`moveId, nameJa, nameEn, sources[{url, checkedAt, evidenceNote}], usageReview{status, note}`。checkedAtは確認日YYYY-MM-DD、evidenceNoteには日本語版GOのどの記述を確認したかを記す。特殊技は任意の`variantLabelJa`と`variantEvidence`（基礎技ID、対象フォルム、名称対応・性能・実ゲーム仕様それぞれの根拠URLと確認日、確認状態）を持つ。独自調査した短い技名と根拠を記録し、出典本文や外部JSONを複製しない。対応表は初回144件を機械転記して作るものではなく、対象全件を個別確認してから採用する。
+
+名称の確認状態と利用・再配布条件の確認状態は独立して管理する。Webで名前が見つかっただけで利用条件確認済みとはしない。コードとデータの条件も別々に確認し、必要なライセンス・出典を記載する。公開用生成では名称・条件・特殊技実仕様に未確認があれば停止する。ローカル検証候補と公開可能な本番マスターを明示的に区別する。
+
+## 2. 抽出・正規化
+1. score降順の安定ソートを行い、同点は元の配列順、先頭150掲載件を採用する。シャドウ・フォルム違いはPvPokeの掲載単位で保持し、同点の全件へ範囲を拡大しない。rating/editorScoreでは並べ替えない。
+2. 各掲載件のmovesetのみを抽出し、技IDの集合を作る。候補技一覧を出題対象へ加えない。同一技を複数掲載件が推奨してもマスターは1件とする。種別はmovesetの位置と性能の双方で検証する。
+3. 同一SHAの技性能と結合し、通常技はenergyGainを1回の獲得量、ゲージ技はenergyを正の消費量として採用する。通常のenergyとゲージのenergyGainは0であることを検証する。PvE値・EPT・ターン当たりの値は使わない。特殊技の性能を基礎技から補完しない。
+4. 日本語名を結合。未解決のIDや欠損を黙って除外しない。
+5. 技ID順で安定ソート。推奨掲載件数は参考情報として数える（出題重みには使用しない）。
+6. 表示名と問題グループを下記に従って生成する。技ID数と問題グループ数を別集計する。41通常技/103ゲージ技/117割り算は検証時の観測値であり、固定値にしない。
+
+### 表示名・問題統合・履歴ID
+
+表示名はnameJaのみを原則とし、同じ日本語技名で回答数値が異なる場合にだけ最小限のvariantLabelJaを加える。形式は`nameJa（variantLabelJa）`。通常PSYCHO_CUTはラベルなし、特殊AEGISLASH_CHARGE_PSYCHO_CUTは`variantLabelJa: ギルガルド`。Weather Ball各タイプは同値の間ラベルなし。識別表示がなく同じ種別・表示名に複数の正解が残れば検証失敗。特殊技を除外・性能統合して回避しない。ゲーム内仕様の裏付けは表示方針とは別の公開条件。
+
+同じ`questionType, displayNameJa, answer`の技を1グループとする。nameJaは前後空白除去・Unicode NFCのみ正規化し、意味の異なる名称を曖昧一致で統合しない。マスターの全moveIdをmemberMoveIdsとして保持し、出題・履歴・復習はquestionId単位にする。Weather Ball 4種が35なら1問となる。通常・ゲージを跨いで統合しない。割り算は従来どおり数値ペアで一意。
+
+questionGroupsは本番moves.json内に保持する。要素は`questionId, questionType, displayNameJa, answer, memberMoveIds`。各対象moveIdはその種別の1グループにだけ所属し、answerが全メンバーの性能と一致する。初回IDは`fast:<代表moveId>`/`charged:<代表moveId>`（初回代表は技ID辞書順最小）。以後は前回のグループとのメンバー対応でIDを維持し、代表技が消えても不用意にIDを振り直さない。メンバー追加は同じグループの確率を増やさない。
+
+統合では複数の旧グループIDのうち辞書順最小を残し、旧ID→新IDの移行情報を持つ。分割では旧代表が属する子グループへ旧IDを保持し、代表が残らなければメンバー辞書順最小の子へ保持する。他の子は新規IDとする。IDは再利用しない。名称だけの訂正もメンバーの対応でIDを引き継ぐ。更新時は前後グループの対応を`questionMigrations`として同じdataVersion内に保存し、移行不能・曖昧な対応は自動反映停止とする。
+
+historyEpochが変わった場合は全履歴リセットを優先する。変わらない表示訂正・統合・分割では、統合先へ異なる旧questionIdの累積値を1回ずつ加算し、分割元の履歴は旧IDを保持する1グループだけへ引き継ぎ、他は未回答とする。各回答を複数技・複数子へ複製しない。移行処理の適用済みdataVersionを保存し再適用しない。長期間未利用端末のため、公開開始後の移行履歴を累積保持する。同名同値の統合だけでは履歴リセットを起こさない。
+
+## 3. 出力データ契約
+`app/data/moves.json`（UTF-8）。下記は構造説明用のフィクスチャであり、現行性能・採用数ではない。
+
+```json
+{
+  "schemaVersion": 1,
+  "seasonId": "SEASON_EXAMPLE",
+  "dataVersion": 1,
+  "historyEpoch": 1,
+  "league": "great",
+  "rankingLimit": 150,
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "sources": [{"url": "https://github.com/pvpoke/pvpoke", "revision": "EXAMPLE"}],
+  "questionGroups": [
+    {"questionId": "fast:FAIRY_WIND", "questionType": "fast", "displayNameJa": "ようせいのかぜ", "answer": 9, "memberMoveIds": ["FAIRY_WIND"]},
+    {"questionId": "charged:SWIFT", "questionType": "charged", "displayNameJa": "スピードスター", "answer": 35, "memberMoveIds": ["SWIFT"]}
+  ],
+  "questionMigrations": [],
+  "fastMoves": [{"moveId": "FAIRY_WIND", "nameJa": "ようせいのかぜ", "nameEn": "Fairy Wind", "energyGain": 9, "recommendedPokemonCount": 5}],
+  "chargedMoves": [{"moveId": "SWIFT", "nameJa": "スピードスター", "nameEn": "Swift", "energyCost": 35, "recommendedPokemonCount": 3}]
+}
+```
+
+| 項目 | 意味・制約 |
+|---|---|
+| schemaVersion | データ構造の版。初期1 |
+| seasonId | 手動指定するシーズン識別子。空文字不可。実際のシーズンを確認して入力 |
+| dataVersion | 公開データの改訂ごとに増加する整数。変更なしの場合は増やさない |
+| historyEpoch | 学習履歴リセット世代。シーズン切替または同一シーズンの正解変更時に増加 |
+| updatedAt | 実データを更新した時刻（UTC ISO 8601）。画面表示は日本時間 |
+| sources | 取得元URL、取得コミット等の再現可能な識別子、必要に応じ取得日時 |
+| fastMoves / chargedMoves | 技ID一意、各配列1件以上 |
+| energyGain / energyCost | 正の整数、最大999。実データ範囲はPhase 2で確認 |
+| recommendedPokemonCount | 推奨したランキング掲載件の数（1〜150） |
+| variantLabelJa | 技要素の任意項目。括弧を含めない識別語。通常は未設定。例：ギルガルド |
+| questionGroups | 上記契約の統合後の問題一覧。技マスターを置き換えず併存 |
+| questionMigrations | 旧questionIdから現行IDへの移行と適用dataVersion。回答複製不可 |
+
+schemaVersion 1は未公開の初期契約として上記項目を含める。旧research候補には新項目がないため本番マスターとしての流用不可。生成入力の出典・特殊対応の詳細はdata/move_names_ja.jsonで保存し、公開JSONのsourcesには公開可能な出典・版のみを含める。
+
+`moves_previous.json`：直前シーズンの最後に正常公開した技マスター。初回はnullまたは未配置（実装で統一する）。同一シーズンの再更新では変更しない。
+
+`changed_moves.json`：schemaVersion、seasonId、dataVersion、previousSeasonId（初回null）、changes配列。各要素はmoveId、questionType（fast/charged）、reason（value_changed/new_target）、oldValue（新規時null）、newValue。現行マスターと一致すること。初回は空配列、変更技モードは利用不可。技の威力・ターン数だけの変更、対象外になった技は出題しない。比較範囲は前シーズンの出題対象マスターとする。
+
+changes要素に現行questionIdを付ける。差分はグループ統合前の技IDで計算するため、同名同値の別技が新規対象になった場合や、グループ内の一部だけ性能が変わった場合も検出する。出題時にquestionIdで重複排除し、グループに紐づく全変更理由を保持する。通常クイズと変更技クイズは同じ履歴を使う。履歴リセット用の直前公開版比較と、変更技出題用の前シーズン比較を混同しない。
+
+## 4. シーズン更新
+GitHub Actions `workflow_dispatch`でseasonIdを入力して実行。定期スケジュールなし。`data/seasons.json`にseasonId、表示名、公式GBL開始日時startsAt（UTC ISO 8601）、公式出典URL・確認日を管理し、startsAtで順序を判定する。文字列ID・コミット日時では判定しない。未知ID、未来の開始前シーズン、現在公開版より古いシーズンへの通常更新を拒否する。
+
+初回公開対象はTwilight Trails。公式GBL開始は2026-09-08T20:00:00Z。次のDaydream Destinationsは2026-12-01T21:00:00Z（日本時間12月2日06:00）。出典はPhase 2レポート記載の公式GBL記事、確認日2026-11-28。登録名は識別子案`twilight-trails-2026`/`daydream-destinations-2026`とし、実装時に上記レジストリへ正式登録する。ゲーム内シーズンの現地10時開始ではなくGBL開始を使う。
+
+各実行で対象シーズンとPvPokeの反映状態を確認した証跡（対象SHA、確認日、公式変更点との照合、差異・判定）を記録する。未確認なら停止。次シーズンの開始を過ぎたら、Twilight Trailsを現行版として新規公開しない。初回リリースが間に合わない場合は実地試験の日程・対象をユーザーへ報告し、無断で差し替えない。
+
+シーズン切替時はランキングと性能を取得し直す。同一シーズンの訂正はランキング掲載件・推奨技IDの集合を維持し、既存対象の性能・名称だけ訂正する。未解決IDは停止し、再取得ランキングで対象をすり替えない。過去シーズンへの復旧は通常更新から分離し、個別指示で既知の正常版を復旧しつつhistoryEpochを巻き戻さない。
+
+新シーズンでは旧マスターを前シーズン用に退避し、historyEpochを増加。同一シーズンでは既存問題の正解値が変わった場合のみhistoryEpochを増加する。名称・取得日時だけの変更では履歴リセットしない。変更技リストは前シーズンを基準に毎回再生成する。正解変更が元に戻った場合も更新ごとに世代を進めることで古い履歴を復活させない。
+
+正解変更の検出は直前正常公開版の既存moveIdごとに行う。グループ数・表示名・代表IDが同じでも1技のenergyGain/energyCostが変われば全履歴をリセットする。ユーザー設定は別保存して維持する。同一シーズン再更新でmoves_previous.jsonを更新しない。
+
+## 5. 検証・安全な反映
+- HTTP成功、JSON解析、期待する形式・単位、同一スナップショットを検証。
+- 新シーズンは上位150件を確保し、全推奨技を一意に解決。空の推奨構成や分類不能、翻訳欠損、不正値、ID重複、空プールは失敗とする。
+- 変更技リストと現行マスターの版・数値の整合性を検証。前シーズンの保存とhistoryEpochの単調増加を検証。
+- 件数減少は直前の正常公開版との通常技ID数・ゲージ技ID数を個別比較する。いずれかで`newCount * 5 <= oldCount * 4`（20%以上減少）なら自動反映停止。グループ統合後の問題数はこの判定に使わない。初回は比較対象なしと明示し、150掲載件等の他検証を行う。
+- 正常な環境変化と確認できた減少に限り、ユーザーが対象seasonId・取得SHA・前後件数・差分ハッシュを指定して明示承認した再実行を許可する。既定falseのallowCountDecrease等と承認記録を対応させ、差分が変われば再承認とする。包括的な検証無効化にしない。承認があっても翻訳・権利・シーズン・特殊仕様・版等の他検証はすべて必須。
+- 同一表示名で正解が異なる未識別技、日本語名対応表の欠損・出典/確認日欠損、想定外形式、シーズン不整合は停止する。sourceとvariant根拠を記録する。
+- 一時ディレクトリで生成し、全検証・テスト成功まで公開元を変更しない。成功後に関連ファイルを1コミットにまとめ、明示的にPagesデプロイする。同時更新・同時デプロイを直列化する。
+- 変更なしは正常終了・不要な再公開を避ける。失敗時はエラーと差分をActionsログに残す。既存の公開版を維持し、再実行または既知の正常版への復旧ができること。
+
+データ取得の成功はゲームの最新シーズンとの一致を保証しない。運用者がシーズン切替とPvPoke側の反映を確認して起動する。確認できないときは更新を見送る。

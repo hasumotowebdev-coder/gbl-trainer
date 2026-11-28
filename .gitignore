@@ -1,0 +1,22 @@
+# ローカル取得物・未確認データ（公開用マスターは審査後にapp/data/へ）
+/research/
+
+# ローカル環境の記録・IDE・キャッシュ
+/docs/development-environment.md
+/.vscode/
+/.idea/
+__pycache__/
+*.py[cod]
+
+# 入れ子の既存チェックアウトを誤ってGitへ追加しない
+/gbl-trainer/
+
+# 認証情報・ローカル設定
+.env
+.env.*
+!.env.example
+/.aws/
+/.codex/
+/.agents/
+*.pem
+*.key
