@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "dataKind": "synthetic",
+  "seasonId": "DEMO_ONLY",
+  "dataVersion": 1,
+  "historyEpoch": 1,
+  "league": "great",
+  "rankingLimit": 150,
+  "updatedAt": "2026-11-28T00:00:00Z",
+  "sources": [{"description": "自作人工フィクスチャ。名称・数値はUIとロジック検証用で、現行ゲーム性能・ランキングを表さない。"}],
+  "fastMoves": [
+    {"moveId":"PSYCHO_CUT","nameJa":"サイコカッター","nameEn":"Psycho Cut","energyGain":9},
+    {"moveId":"AEGISLASH_CHARGE_PSYCHO_CUT","nameJa":"サイコカッター","variantLabelJa":"ギルガルド","nameEn":"Psycho Cut","energyGain":6},
+    {"moveId":"TEST_FAST_8","nameJa":"練習通常技A","nameEn":"Fixture Fast A","energyGain":8},
+    {"moveId":"TEST_FAST_13","nameJa":"練習通常技B","nameEn":"Fixture Fast B","energyGain":13}
+  ],
+  "chargedMoves": [
+    {"moveId":"WEATHER_BALL_FIRE","nameJa":"ウェザーボール","nameEn":"Fixture Weather Fire","energyCost":35},
+    {"moveId":"WEATHER_BALL_ICE","nameJa":"ウェザーボール","nameEn":"Fixture Weather Ice","energyCost":35},
+    {"moveId":"WEATHER_BALL_ROCK","nameJa":"ウェザーボール","nameEn":"Fixture Weather Rock","energyCost":35},
+    {"moveId":"WEATHER_BALL_WATER","nameJa":"ウェザーボール","nameEn":"Fixture Weather Water","energyCost":35},
+    {"moveId":"TEST_CHARGED_40","nameJa":"練習ゲージ技A","nameEn":"Fixture Charged A","energyCost":40},
+    {"moveId":"TEST_CHARGED_45","nameJa":"練習ゲージ技B","nameEn":"Fixture Charged B","energyCost":45},
+    {"moveId":"TEST_CHARGED_80","nameJa":"練習ゲージ技C","nameEn":"Fixture Charged C","energyCost":80}
+  ],
+  "questionGroups": [
+    {"questionId":"fast:PSYCHO_CUT","questionType":"fast","displayNameJa":"サイコカッター","answer":9,"memberMoveIds":["PSYCHO_CUT"]},
+    {"questionId":"fast:AEGISLASH_CHARGE_PSYCHO_CUT","questionType":"fast","displayNameJa":"サイコカッター（ギルガルド）","answer":6,"memberMoveIds":["AEGISLASH_CHARGE_PSYCHO_CUT"]},
+    {"questionId":"fast:TEST_FAST_8","questionType":"fast","displayNameJa":"練習通常技A","answer":8,"memberMoveIds":["TEST_FAST_8"]},
+    {"questionId":"fast:TEST_FAST_13","questionType":"fast","displayNameJa":"練習通常技B","answer":13,"memberMoveIds":["TEST_FAST_13"]},
+    {"questionId":"charged:WEATHER_BALL_FIRE","questionType":"charged","displayNameJa":"ウェザーボール","answer":35,"memberMoveIds":["WEATHER_BALL_FIRE","WEATHER_BALL_ICE","WEATHER_BALL_ROCK","WEATHER_BALL_WATER"]},
+    {"questionId":"charged:TEST_CHARGED_40","questionType":"charged","displayNameJa":"練習ゲージ技A","answer":40,"memberMoveIds":["TEST_CHARGED_40"]},
+    {"questionId":"charged:TEST_CHARGED_45","questionType":"charged","displayNameJa":"練習ゲージ技B","answer":45,"memberMoveIds":["TEST_CHARGED_45"]},
+    {"questionId":"charged:TEST_CHARGED_80","questionType":"charged","displayNameJa":"練習ゲージ技C","answer":80,"memberMoveIds":["TEST_CHARGED_80"]}
+  ],
+  "questionMigrations": []
+}
