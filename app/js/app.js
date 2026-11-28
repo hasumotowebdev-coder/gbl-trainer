@@ -18,7 +18,7 @@ export async function mountApp(doc = document, options = {}) {
   const buttons = [...byId('keypad').querySelectorAll('button')];
   const modeButtons = [...doc.querySelectorAll('[data-mode]')];
   for (const button of modeButtons) button.disabled = true;
-  byId('pool-counts').textContent = '練習データを読み込み中…';
+  byId('pool-counts').textContent = 'データを読み込み中…';
 
   function show(name) {
     view = name;
@@ -120,13 +120,19 @@ export async function mountApp(doc = document, options = {}) {
   show(auth.loggedIn ? 'home' : 'login');
   for (const heading of doc.querySelectorAll('section h1')) heading.tabIndex = -1;
   try {
-    data = options.data || await loadData();
+    data = options.data || await (options.loadData || loadData)();
     if (disposed) return;
+    const production = data.master.dataKind === 'production';
+    byId('data-notice').textContent = production ? '非公式・個人学習用' : '人工データで練習中 · 実戦用ではありません';
+    byId('data-info').textContent = production
+      ? `${data.master.seasonName} · データ版 ${data.master.dataVersion}\nデータ更新：${new Date(data.master.updatedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}（日本時間）\n出典：PvPoke · 取得日 ${data.master.sources[0].retrievedAt.slice(0,10)}`
+      : '出典：自作の人工フィクスチャ · シーズン：練習用';
     for (const button of modeButtons) button.disabled = false;
     byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問`;
     if (auth.loggedIn) show('home');
   } catch (error) {
-    byId('data-error').textContent = `${error.message} ローカルHTTPサーバーから開いてください。`;
+    byId('data-notice').textContent = 'データ読込エラー';
+    byId('data-error').textContent = `${error.message} 出題を停止しました。HTTP(S)経由で再読み込みしてください。`;
     if (auth.loggedIn) show('error');
   }
   return { dispose() { disposed = true; stop(); for (const remove of listeners) remove(); } };

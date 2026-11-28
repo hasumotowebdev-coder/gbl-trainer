@@ -1,40 +1,27 @@
-# GBL Trainer — 設計・技術検証
+# GBL Trainer
 
-更新日：2026-11-28。Phase 2完了。Phase 3の基本クイズを人工データでローカル実装しています。本番公開の条件は未達です。
+非公式・非商用の個人向けPokémon GO GBL学習アプリ。HTML/CSS/JavaScriptとPython標準ライブラリを使用します。
 
-このフォルダを開発用フォルダに展開し、Codexで開いてください。既存リポジトリに取り込む場合は既存のAGENTS.md等を上書きする前に確認してください。
+Phase 3ローカル実装は完了。Phase 4は黄昏の旅路（Twilight Trails）の正式データへ切り替え、手動Pages Workflowを準備しました。実デプロイと公開先でのスマホ・PC確認は未実施です。
 
-| ファイル | 内容 |
-|---|---|
-| AGENTS.md | Codex作業ルール |
-| docs/requirements.md | 確定要件 |
-| docs/design.md | 基本設計・画面・ロジック |
-| docs/data-specification.md | マスター・差分・更新・検証 |
-| docs/implementation-plan.md | フェーズ・受入テスト |
-| docs/phase2-report.md | 技術検証結果とレビュー反映後の完了判定 |
-| docs/phase3-report.md | Phase 3実装・起動方法・テスト結果と制約 |
-| docs/phase3-data-readiness.md | 本番用名称対応表・特殊技・シーズン整合の調査状況 |
-| docs/development-environment.md | ローカルGit/Python・接続確認と配置修正手順（ローカル専用） |
+- [要件](docs/requirements.md)・[基本設計](docs/design.md)・[データ仕様](docs/data-specification.md)・[計画](docs/implementation-plan.md)
+- [Phase 4報告](docs/phase4-report.md)・[起動/公開手順](docs/pages-guide.md)・[データ利用方針](docs/phase4-data-policy.md)
+- [第三者許諾表示](THIRD_PARTY_NOTICES.md)・[Phase 3調査経緯](docs/phase3-data-readiness.md)
 
-次の指示例：
-
-> AGENTS.mdと4設計書、Phase 2レポートの最新判定を読み、Phase 3の基本クイズ・簡易認証をローカル実装してください。人工データを利用し、本番公開条件未達のデータを本番用に扱わないでください。コミット、push、公開は行わないでください。
-
-開発順はPhase 3基本クイズ→4Pages公開→5技データ更新→6実シーズン切り替え→7残りの学習支援・総合テスト。各段階は個別指示後に着手します。日本語技名の独立対応表・特殊技実仕様・Twilight Trails整合・公開ファイル安全性が揃うまで公開しません。
-
-注意：簡易ログインは閲覧抑止用UIであり、アクセス制御ではありません。research/phase2/の取得物・候補はGit管理と公開から除外します。既存Phase 2スクリプトは外部翻訳JSONを利用した旧検証方式で、改訂仕様の本番更新処理ではありません。
-
-Python 3で`python -m unittest discover -s tests -v`を実行できます（pythonがPython 3を指す環境）。標準ライブラリのみ使用します。Gitに含まれないローカル取得物がなければ実データ依存の3件は理由付きでスキップし、人工フィクスチャ等の4件を実行します。取得物がある環境では7件を実行します。新しい先端データは検証当時の固定スナップショットと異なる可能性があり、固定件数の実データ試験に代用しないでください。
-
-ローカル起動（Python 3の実行ファイルを使用）：
+Python 3で次を実行します。既定のpythonがPython 2なら、Python 3実行ファイルをフルパスで指定してください。追加パッケージは不要です。
 
 ```powershell
 Set-Location D:/gbl-trainer
-python scripts/serve_local.py --tests
+python scripts/production_data.py validate
+python scripts/serve_local.py --tests --base-path /gbl-trainer
 ```
 
-既定のpythonがPython 2の場合は、VS Codeで確認したPython 3のフルパスを`& 'Python 3のフルパス' scripts/serve_local.py --tests`の形式で指定してください。追加パッケージは不要です。`http://127.0.0.1:8000/`でアプリ、`http://127.0.0.1:8000/__tests__/phase3.html`でブラウザテストを開けます。終了はターミナルでCtrl+C。`--tests`を省くとテスト配信は無効です。サーバーはapp/と指定したテストだけを配信し、research/・独立名称調査表・Git・ローカル環境文書は配信しません。
+アプリ：[http://127.0.0.1:8000/gbl-trainer/](http://127.0.0.1:8000/gbl-trainer/)。簡易パスワードは`PIKACHU`。ブラウザ試験：[http://127.0.0.1:8000/__tests__/phase3.html](http://127.0.0.1:8000/__tests__/phase3.html)。停止はCtrl+C。
 
-簡易パスワードは`PIKACHU`。アプリは自作の`app/data/demo-moves.json`のみを読み込みます。名称・数値は人工フィクスチャで、実戦学習・現行性能の根拠には使えません。通常技4問、ゲージ技4問、割り算16問。1セッション20問の復元抽出で重複を許容します。
+採用PvPoke SHAは`797820327642f49deb8e9706492090ccac680bc7`。次シーズン調整を含みません。通常技41 ID・ゲージ技103 ID、出題は41/100/117の258問です。セッションは初期20問・完全ランダム・3秒、正解0.5秒/不正解・時間切れ3秒。人工フィクスチャはtests/fixtures/phase3-demo-moves.jsonに分離しました。本番データの読込失敗時は出題を停止します。
 
-コミット・pushはユーザーが手動で実施します。自動ステージング・デプロイは行いません。本番用名称表は利用条件確認前のためGit除外し、アプリ人工データから分離しています。
+`python -m unittest discover -s tests -v`でPython試験、Node.jsが既にある環境では`node --experimental-default-type=module tests/phase4.node.mjs`でJavaScriptロジック試験を実行できます。ブラウザ試験にも同じロジック試験を含むため、ローカル開発のためにNode.jsを追加導入する必要はありません。原本依存の試験はresearch取得物がない環境では理由付きでスキップします。
+
+コミット・pushはユーザーが手動で行います。今回はステージング・Workflow実行・公開を行っていません。research/、旧名称調査原本、ローカル環境情報、秘密情報、キャッシュはGit対象外。Pages artifactはapp/の許可済み14ファイルだけです。
+
+簡易ログインは本物の認証ではありません。PublicリポジトリとPagesは第三者も取得可能です。個人利用の意図と実際の配布範囲を公開前に確認してください。名称表の用途限定は、権利者の包括的再配布許諾取得を意味しません。詳細はデータ利用方針を参照してください。

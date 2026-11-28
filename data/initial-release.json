@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "seasonId": "twilight-trails-2026",
+  "seasonName": "黄昏の旅路（Twilight Trails）",
+  "revision": "797820327642f49deb8e9706492090ccac680bc7",
+  "reviewedAt": "2026-11-28",
+  "seasonEvidenceUrl": "https://pokemongo.com/news/go-battle-league-twilight-trails",
+  "startsAt": "2026-09-08T20:00:00Z",
+  "endsAt": "2026-12-01T21:00:00Z",
+  "reviewRecord": "docs/phase3-data-readiness.md",
+  "expectedCounts": {
+    "fastIds": 41,
+    "chargedIds": 103,
+    "moveIds": 144,
+    "fastQuestions": 41,
+    "chargedQuestions": 100,
+    "calcQuestions": 117,
+    "totalQuestions": 258
+  },
+  "sources": [
+    {
+      "path": "src/data/rankings/all/overall/rankings-1500.json",
+      "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/797820327642f49deb8e9706492090ccac680bc7/src/data/rankings/all/overall/rankings-1500.json",
+      "sha256": "5a77353e0b7c9f479a916e517217e8535ac410b87e403c75918e2220e65bc56a",
+      "revision": "797820327642f49deb8e9706492090ccac680bc7",
+      "retrievedAt": "2026-11-28T08:44:21.830657+00:00",
+      "commitDate": "2026-11-24T16:02:44Z"
+    },
+    {
+      "path": "src/data/gamemaster/moves.json",
+      "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/797820327642f49deb8e9706492090ccac680bc7/src/data/gamemaster/moves.json",
+      "sha256": "af29e99757003ec5b2a7e505fd91bd05fab611d6f9a1cb2c7dfc4b8da7587489",
+      "revision": "797820327642f49deb8e9706492090ccac680bc7",
+      "retrievedAt": "2026-11-28T08:44:21.830657+00:00",
+      "commitDate": "2026-11-24T16:02:44Z"
+    }
+  ],
+  "nameRegistrySha256": "bb5d82b45a846ece71551f9943213a9bf0469ff48c06f39163fb11a73ac98033",
+  "expectedContentSha256": "62a4ae9781d332870ab2cccce2567cc477b1b9e9bf93d410dabb1392ed5fe08f"
+}

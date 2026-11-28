@@ -1,0 +1,53 @@
+name: Deploy reviewed app to Pages
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'hasumotowebdev-coder/gbl-trainer'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate reviewed data and run Python tests
+        run: |
+          python scripts/production_data.py validate --require-current-season
+          python -m unittest discover -s tests -v
+      - name: Run synthetic and production JavaScript logic tests
+        run: node --experimental-default-type=module tests/phase4.node.mjs
+      - name: Inspect app and version browser assets
+        run: python scripts/pages.py --prepare
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: app/
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Deploy reviewed artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

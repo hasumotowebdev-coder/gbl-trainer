@@ -1,0 +1,3748 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-28",
+  "targetRevision": "797820327642f49deb8e9706492090ccac680bc7",
+  "method": "既存99件の公式日英記事の個別対照を保持し、追加45件は日本語版GOの個別技ページで名称確認。外部翻訳JSONの日本語値を流用しない。",
+  "usagePolicy": {
+    "status": "accepted_personal_noncommercial",
+    "checkedAt": "2026-11-28",
+    "recordUrl": "https://github.com/hasumotowebdev-coder/gbl-trainer/blob/main/docs/phase4-data-policy.md",
+    "note": "ユーザー承認の個人・非商用学習用途。技名を個別に確認した独立対応表。権利者による包括的再配布許諾取得を意味しない。記事本文・画像・外部翻訳JSON・DB全体の転載なし。"
+  },
+  "moves": [
+    {
+      "moveId": "ACID",
+      "nameJa": "ようかいえき",
+      "nameEn": "Acid",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ACROBATICS",
+      "nameJa": "アクロバット",
+      "nameEn": "Acrobatics",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "AEGISLASH_CHARGE_PSYCHO_CUT",
+      "nameJa": "サイコカッター",
+      "nameEn": "Psycho Cut",
+      "nameReview": {
+        "status": "confirmed_base_name_variant_mapping",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        },
+        {
+          "url": "https://pokemongo.gamewith.jp/article/show/36219",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "ギルガルドのシールドフォルムとサイコカッターの習得名称を確認。数値表は特殊仕様を表さないため採用しない。"
+        }
+      ],
+      "variantLabelJa": "ギルガルド",
+      "variantEvidence": {
+        "baseMoveId": "PSYCHO_CUT",
+        "formId": "aegislash_shield",
+        "nameMapping": {
+          "status": "confirmed",
+          "checkedAt": "2026-11-28",
+          "url": "https://github.com/pvpoke/pvpoke/blob/797820327642f49deb8e9706492090ccac680bc7/src/data/gamemaster/moves.json#L4450",
+          "note": "独自IDのnameがPsycho Cutと一致。通常版性能に置換しない。"
+        },
+        "gameMechanics": {
+          "status": "community_observation_corrobated_not_directly_retested",
+          "checkedAt": "2026-11-28",
+          "urls": [
+            "https://www.reddit.com/r/TheSilphRoad/comments/1m7shhd/deep_dive_into_aegislash_forme_stats/",
+            "https://pokemongohub.net/post/meta/an-updated-pvp-analysis-on-aegislash/",
+            "https://pokemongo.gamewith.jp/article/show/36219"
+          ],
+          "note": "当事者観察と実戦分析はシールド中1回6獲得・技時間維持で一致。日本語攻略記事はフォーム変化と名称を確認。現行ゲームでの独立実測・公式数値確認は未実施。"
+        }
+      },
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "AIR_CUTTER",
+      "nameJa": "エアカッター",
+      "nameEn": "Air Cutter",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "AQUA_JET",
+      "nameJa": "アクアジェット",
+      "nameEn": "Aqua Jet",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/16/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "アクアジェット",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "AQUA_TAIL",
+      "nameJa": "アクアテール",
+      "nameEn": "Aqua Tail",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ASTONISH",
+      "nameJa": "おどろかす",
+      "nameEn": "Astonish",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "AURA_WHEEL_ELECTRIC",
+      "nameJa": "オーラぐるま",
+      "nameEn": "Aura Wheel",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/658/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "オーラぐるま(でんき)",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。見出しの(でんき)はタイプ識別であり、nameJaには基礎名称を保持する。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BEAK_BLAST",
+      "nameJa": "くちばしキャノン",
+      "nameEn": "Beak Blast",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BITE",
+      "nameJa": "かみつく",
+      "nameEn": "Bite",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/41/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "かみつく",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BODY_SLAM",
+      "nameJa": "のしかかり",
+      "nameEn": "Body Slam",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BONE_CLUB",
+      "nameJa": "ホネこんぼう",
+      "nameEn": "Bone Club",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BRAVE_BIRD",
+      "nameJa": "ブレイブバード",
+      "nameEn": "Brave Bird",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/54/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ブレイブバード",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BRICK_BREAK",
+      "nameJa": "かわらわり",
+      "nameEn": "Brick Break",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BRINE",
+      "nameJa": "しおみず",
+      "nameEn": "Brine",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/56/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "しおみず",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BRUTAL_SWING",
+      "nameJa": "ぶんまわす",
+      "nameEn": "Brutal Swing",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BUBBLE",
+      "nameJa": "あわ",
+      "nameEn": "Bubble",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/57/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "あわ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "BULLDOZE",
+      "nameJa": "じならし",
+      "nameEn": "Bulldoze",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/62/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "じならし",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "CHARM",
+      "nameJa": "あまえる",
+      "nameEn": "Charm",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "CHILLING_WATER",
+      "nameJa": "ひやみず",
+      "nameEn": "Chilling Water",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "CLANGING_SCALES",
+      "nameJa": "スケイルノイズ",
+      "nameEn": "Clanging Scales",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "CONFUSION",
+      "nameJa": "ねんりき",
+      "nameEn": "Confusion",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "CRUNCH",
+      "nameJa": "かみくだく",
+      "nameEn": "Crunch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DARK_PULSE",
+      "nameJa": "あくのはどう",
+      "nameEn": "Dark Pulse",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/101/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "あくのはどう",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DIG",
+      "nameJa": "あなをほる",
+      "nameEn": "Dig",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DISCHARGE",
+      "nameJa": "ほうでん",
+      "nameEn": "Discharge",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/113/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ほうでん",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DOUBLE_IRON_BASH",
+      "nameJa": "ダブルパンツァー",
+      "nameEn": "Double Iron Bash",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAGON_BREATH",
+      "nameJa": "りゅうのいぶき",
+      "nameEn": "Dragon Breath",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAGON_CLAW",
+      "nameJa": "ドラゴンクロー",
+      "nameEn": "Dragon Claw",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAGON_ENERGY",
+      "nameJa": "ドラゴンエナジー",
+      "nameEn": "Dragon Energy",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAGON_PULSE",
+      "nameJa": "りゅうのはどう",
+      "nameEn": "Dragon Pulse",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAGON_TAIL",
+      "nameJa": "ドラゴンテール",
+      "nameEn": "Dragon Tail",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRAIN_PUNCH",
+      "nameJa": "ドレインパンチ",
+      "nameEn": "Drain Punch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRILL_PECK",
+      "nameJa": "ドリルくちばし",
+      "nameEn": "Drill Peck",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRILL_RUN",
+      "nameJa": "ドリルライナー",
+      "nameEn": "Drill Run",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DRUM_BEATING",
+      "nameJa": "ドラムアタック",
+      "nameEn": "Drum Beating",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/673/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ドラムアタック",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "DYNAMIC_PUNCH",
+      "nameJa": "ばくれつパンチ",
+      "nameEn": "Dynamic Punch",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/137/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ばくれつパンチ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "EARTHQUAKE",
+      "nameJa": "じしん",
+      "nameEn": "Earthquake",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "EARTH_POWER",
+      "nameJa": "だいちのちから",
+      "nameEn": "Earth Power",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "EMBER",
+      "nameJa": "ひのこ",
+      "nameEn": "Ember",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ENERGY_BALL",
+      "nameJa": "エナジーボール",
+      "nameEn": "Energy Ball",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FAIRY_WIND",
+      "nameJa": "ようせいのかぜ",
+      "nameEn": "Fairy Wind",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FIRE_PUNCH",
+      "nameJa": "ほのおのパンチ",
+      "nameEn": "Fire Punch",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/173/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ほのおのパンチ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FLAMETHROWER",
+      "nameJa": "かえんほうしゃ",
+      "nameEn": "Flamethrower",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FLAME_CHARGE",
+      "nameJa": "ニトロチャージ",
+      "nameEn": "Flame Charge",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/178/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ニトロチャージ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FLAME_WHEEL",
+      "nameJa": "かえんぐるま",
+      "nameEn": "Flame Wheel",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FLASH_CANNON",
+      "nameJa": "ラスターカノン",
+      "nameEn": "Flash Cannon",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FLY",
+      "nameJa": "そらをとぶ",
+      "nameEn": "Fly",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FOCUS_BLAST",
+      "nameJa": "きあいだま",
+      "nameEn": "Focus Blast",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/189/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "きあいだま",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FOUL_PLAY",
+      "nameJa": "イカサマ",
+      "nameEn": "Foul Play",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "FURY_CUTTER",
+      "nameJa": "れんぞくぎり",
+      "nameEn": "Fury Cutter",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "GIGATON_HAMMER",
+      "nameJa": "デカハンマー",
+      "nameEn": "Gigaton Hammer",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/676/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "デカハンマー",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "GRASS_KNOT",
+      "nameJa": "くさむすび",
+      "nameEn": "Grass Knot",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/215/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "くさむすび",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "GYRO_BALL",
+      "nameJa": "ジャイロボール",
+      "nameEn": "Gyro Ball",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "HEX",
+      "nameJa": "たたりめ",
+      "nameEn": "Hex",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "HIGH_HORSEPOWER",
+      "nameJa": "１０まんばりき",
+      "nameEn": "High Horsepower",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/641/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "１０まんばりき",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "HURRICANE",
+      "nameJa": "ぼうふう",
+      "nameEn": "Hurricane",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "HYDRO_CANNON",
+      "nameJa": "ハイドロカノン",
+      "nameEn": "Hydro Cannon",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ICE_BEAM",
+      "nameJa": "れいとうビーム",
+      "nameEn": "Ice Beam",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/268/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "れいとうビーム",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ICE_PUNCH",
+      "nameJa": "れいとうパンチ",
+      "nameEn": "Ice Punch",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/271/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "れいとうパンチ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ICE_SHARD",
+      "nameJa": "こおりのつぶて",
+      "nameEn": "Ice Shard",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/272/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "こおりのつぶて",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ICICLE_SPEAR",
+      "nameJa": "つららばり",
+      "nameEn": "Icicle Spear",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ICY_WIND",
+      "nameJa": "こごえるかぜ",
+      "nameEn": "Icy Wind",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "INCINERATE",
+      "nameJa": "やきつくす",
+      "nameEn": "Incinerate",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "INFESTATION",
+      "nameJa": "まとわりつく",
+      "nameEn": "Infestation",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/279/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "まとわりつく",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "IRON_HEAD",
+      "nameJa": "アイアンヘッド",
+      "nameEn": "Iron Head",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/283/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "アイアンヘッド",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "LAST_RESORT",
+      "nameJa": "とっておき",
+      "nameEn": "Last Resort",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "LOCK_ON",
+      "nameJa": "ロックオン",
+      "nameEn": "Lock On",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "LOW_KICK",
+      "nameJa": "けたぐり",
+      "nameEn": "Low Kick",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "LUNGE",
+      "nameJa": "とびかかる",
+      "nameEn": "Lunge",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/625/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "とびかかる",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MEGAHORN",
+      "nameJa": "メガホーン",
+      "nameEn": "Megahorn",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/326/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "メガホーン",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "METAL_SOUND",
+      "nameJa": "きんぞくおん",
+      "nameEn": "Metal Sound",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "METEOR_BEAM",
+      "nameJa": "メテオビーム",
+      "nameEn": "Meteor Beam",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "METEOR_MASH",
+      "nameJa": "コメットパンチ",
+      "nameEn": "Meteor Mash",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MIRROR_COAT",
+      "nameJa": "ミラーコート",
+      "nameEn": "Mirror Coat",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/338/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ミラーコート",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MOONBLAST",
+      "nameJa": "ムーンフォース",
+      "nameEn": "Moonblast",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/344/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ムーンフォース",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MUD_BOMB",
+      "nameJa": "どろばくだん",
+      "nameEn": "Mud Bomb",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MUD_SHOT",
+      "nameJa": "マッドショット",
+      "nameEn": "Mud Shot",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "MUD_SLAP",
+      "nameJa": "どろかけ",
+      "nameEn": "Mud Slap",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "NIGHT_SHADE",
+      "nameJa": "ナイトヘッド",
+      "nameEn": "Night Shade",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "NIGHT_SLASH",
+      "nameJa": "つじぎり",
+      "nameEn": "Night Slash",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "OUTRAGE",
+      "nameJa": "げきりん",
+      "nameEn": "Outrage",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/368/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "げきりん",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "OVERHEAT",
+      "nameJa": "オーバーヒート",
+      "nameEn": "Overheat",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PARABOLIC_CHARGE",
+      "nameJa": "パラボラチャージ",
+      "nameEn": "Parabolic Charge",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PECK",
+      "nameJa": "つつく",
+      "nameEn": "Peck",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PLAY_ROUGH",
+      "nameJa": "じゃれつく",
+      "nameEn": "Play Rough",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "POISON_JAB",
+      "nameJa": "どくづき",
+      "nameEn": "Poison Jab",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/386/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "どくづき",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "POISON_STING",
+      "nameJa": "どくばり",
+      "nameEn": "Poison Sting",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "POWDER_SNOW",
+      "nameJa": "こなゆき",
+      "nameEn": "Powder Snow",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "POWER_GEM",
+      "nameJa": "パワージェム",
+      "nameEn": "Power Gem",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PSYCHIC_FANGS",
+      "nameJa": "サイコファング",
+      "nameEn": "Psychic Fangs",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2022",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PSYCHO_BOOST",
+      "nameJa": "サイコブースト",
+      "nameEn": "Psycho Boost",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PSYCHO_CUT",
+      "nameJa": "サイコカッター",
+      "nameEn": "Psycho Cut",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PSYSHOCK",
+      "nameJa": "サイコショック",
+      "nameEn": "Psyshock",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "PSYWAVE",
+      "nameJa": "サイコウェーブ",
+      "nameEn": "Psywave",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "RAGE_FIST",
+      "nameJa": "ふんどのこぶし",
+      "nameEn": "Rage Fist",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/660/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ふんどのこぶし",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ROCK_SLIDE",
+      "nameJa": "いわなだれ",
+      "nameEn": "Rock Slide",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ROCK_THROW",
+      "nameJa": "いわおとし",
+      "nameEn": "Rock Throw",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/442/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "いわおとし",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ROCK_TOMB",
+      "nameJa": "がんせきふうじ",
+      "nameEn": "Rock Tomb",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ROLLOUT",
+      "nameJa": "ころがる",
+      "nameEn": "Rollout",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SACRED_SWORD",
+      "nameJa": "せいなるつるぎ",
+      "nameEn": "Sacred Sword",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/452/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "せいなるつるぎ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SAND_ATTACK",
+      "nameJa": "すなかけ",
+      "nameEn": "Sand Attack",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-world-of-wonders",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-world-of-wonders",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SAND_TOMB",
+      "nameJa": "すなじごく",
+      "nameEn": "Sand Tomb",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SCORCHING_SANDS",
+      "nameJa": "ねっさのだいち",
+      "nameEn": "Scorching Sands",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SCRATCH",
+      "nameJa": "ひっかく",
+      "nameEn": "Scratch",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/459/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ひっかく",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SEED_BOMB",
+      "nameJa": "タネばくだん",
+      "nameEn": "Seed Bomb",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SHADOW_BALL",
+      "nameJa": "シャドーボール",
+      "nameEn": "Shadow Ball",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SHADOW_CLAW",
+      "nameJa": "シャドークロー",
+      "nameEn": "Shadow Claw",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SHADOW_PUNCH",
+      "nameJa": "シャドーパンチ",
+      "nameEn": "Shadow Punch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SHADOW_SNEAK",
+      "nameJa": "かげうち",
+      "nameEn": "Shadow Sneak",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SKULL_BASH",
+      "nameJa": "ロケットずつき",
+      "nameEn": "Skull Bash",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/484/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ロケットずつき",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SLUDGE_BOMB",
+      "nameJa": "ヘドロばくだん",
+      "nameEn": "Sludge Bomb",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/494/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ヘドロばくだん",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SLUDGE_WAVE",
+      "nameJa": "ヘドロウェーブ",
+      "nameEn": "Sludge Wave",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/495/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ヘドロウェーブ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SNARL",
+      "nameJa": "バークアウト",
+      "nameEn": "Snarl",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/combatrebalance-dec2019",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SOLAR_BEAM",
+      "nameJa": "ソーラービーム",
+      "nameEn": "Solar Beam",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/505/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ソーラービーム",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SPARKLING_ARIA",
+      "nameJa": "うたかたのアリア",
+      "nameEn": "Sparkling Aria",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/657/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "うたかたのアリア",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "STONE_EDGE",
+      "nameJa": "ストーンエッジ",
+      "nameEn": "Stone Edge",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/524/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ストーンエッジ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SUCKER_PUNCH",
+      "nameJa": "ふいうち",
+      "nameEn": "Sucker Punch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SUPER_POWER",
+      "nameJa": "ばかぢから",
+      "nameEn": "Superpower",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/community-day-december-2025",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SURF",
+      "nameJa": "なみのり",
+      "nameEn": "Surf",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "SWIFT",
+      "nameJa": "スピードスター",
+      "nameEn": "Swift",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "TAKE_DOWN",
+      "nameJa": "とっしん",
+      "nameEn": "Take Down",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/554/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "とっしん",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "THUNDERBOLT",
+      "nameJa": "１０まんボルト",
+      "nameEn": "Thunderbolt",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/568/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "１０まんボルト",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "THUNDER_FANG",
+      "nameJa": "かみなりのキバ",
+      "nameEn": "Thunder Fang",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/564/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "かみなりのキバ",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "THUNDER_PUNCH",
+      "nameJa": "かみなりパンチ",
+      "nameEn": "Thunder Punch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-forever-forward",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "THUNDER_SHOCK",
+      "nameJa": "でんきショック",
+      "nameEn": "Thunder Shock",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "TRAILBLAZE",
+      "nameJa": "くさわけ",
+      "nameEn": "Trailblaze",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "TWISTER",
+      "nameJa": "たつまき",
+      "nameEn": "Twister",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "UPPER_HAND",
+      "nameJa": "はやてがえし",
+      "nameEn": "Upper Hand",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/665/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "はやてがえし",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "VICE_GRIP",
+      "nameJa": "はさむ",
+      "nameEn": "Vise Grip",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-precious-paths",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "VOLT_SWITCH",
+      "nameJa": "ボルトチェンジ",
+      "nameEn": "Volt Switch",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "VOLT_TACKLE",
+      "nameJa": "ボルテッカー",
+      "nameEn": "Volt Tackle",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WATERFALL",
+      "nameJa": "たきのぼり",
+      "nameEn": "Waterfall",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WATER_PULSE",
+      "nameJa": "みずのはどう",
+      "nameEn": "Water Pulse",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WATER_SHURIKEN",
+      "nameJa": "みずしゅりけん",
+      "nameEn": "Water Shuriken",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/598/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "みずしゅりけん",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WEATHER_BALL_FIRE",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Fire)",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WEATHER_BALL_ICE",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Ice)",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WEATHER_BALL_ROCK",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Rock)",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WEATHER_BALL_WATER",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Water)",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-tales-of-transformation",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WILD_CHARGE",
+      "nameJa": "ワイルドボルト",
+      "nameEn": "Wild Charge",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/606/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "ワイルドボルト",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WING_ATTACK",
+      "nameJa": "つばさでうつ",
+      "nameEn": "Wing Attack",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-memories-in-motion",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "WRAP",
+      "nameJa": "まきつく",
+      "nameEn": "Wrap",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-delightful-days",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "X_SCISSOR",
+      "nameJa": "シザークロス",
+      "nameEn": "X-Scissor",
+      "nameReview": {
+        "status": "confirmed_japanese_go_database",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo-get.com/move/617/",
+          "checkedAt": "2026-11-28",
+          "sourceDisplayName": "シザークロス",
+          "evidenceNote": "日本語版ポケモンGOの個別技ページの見出しを確認。PvPokeの該当技IDへ対応。本文・画像・性能表・外部翻訳JSONは転載しない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://pokemongo-get.com/kiyaku/",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    },
+    {
+      "moveId": "ZAP_CANNON",
+      "nameJa": "でんじほう",
+      "nameEn": "Zap Cannon",
+      "nameReview": {
+        "status": "confirmed_official_bilingual",
+        "checkedAt": "2026-11-28"
+      },
+      "sources": [
+        {
+          "url": "https://pokemongo.com/ja/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "公式日英記事の同一わざ変更項目または同一ポケモンの習得技記述を対照。名称のみ確認し数値は転載しない。"
+        },
+        {
+          "url": "https://pokemongo.com/news/go-battle-league-max-out",
+          "checkedAt": "2026-11-28",
+          "evidenceNote": "英語版の同一項目をPvPoke nameEnと対照。英文からの独自翻訳はしていない。"
+        }
+      ],
+      "usageReview": {
+        "status": "accepted_personal_noncommercial",
+        "checkedAt": "2026-11-28",
+        "policyUrl": "https://explore.scopely.com/terms",
+        "note": "docs/phase4-data-policy.mdの用途限定・残存不確実性を参照。権利処理済みとの断定はしない。"
+      }
+    }
+  ]
+}

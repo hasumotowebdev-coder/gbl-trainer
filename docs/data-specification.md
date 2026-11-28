@@ -1,6 +1,6 @@
 # GBL Trainer データ仕様書
 
-版：1.2 / 2026-11-28（Phase 3レビュー・性能確認基準反映）。本書は今後の本番実装契約。既存phase2_probe.pyとresearch候補は旧方式の技術検証証跡であり、本番更新処理ではない。Phase 3では初回グループ生成・検証のみ実装済み。
+版：1.3 / 2026-11-28（Phase 4初回本番生成・配信検証）。phase2_probe.pyとresearch候補は旧方式の技術検証証跡であり、本番生成には使用しない。初回抽出・グループ生成・配信検証を実装し、更新差分・履歴移行はPhase 5へ残す。
 
 ## 1. 入力データと検証事項
 PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。毎回先端SHAを一度解決し、ランキングと技性能の両方を同一SHAのraw URLから取得し、URL・SHA・取得日時・ハッシュを記録する。
@@ -8,7 +8,7 @@ PvPokeの公開リポジトリから通常スーパーリーグ総合ランキ�
 - https://github.com/pvpoke/pvpoke
 - https://github.com/pvpoke/pvpoke/blob/master/src/data/rankings/all/overall/rankings-1500.json
 - https://github.com/pvpoke/pvpoke/blob/master/src/data/gamemaster/moves.json
-- 日本語名入力：独自管理の`data/move_names_ja.json`（個別調査済みの技ID対応表）。外部翻訳JSONを本番更新の入力にしない。
+- 日本語名入力：`data/move-names-ja.approved.json`（個別確認済み144件とユーザー承認の個人・非商用用途方針）。旧`data/move_names_ja.json`はGit除外の調査原本として保持し、本番生成には入力しない。外部翻訳JSONを本番更新の入力にしない。
 
 日本語名はPvPokeのmoveIdで結合する。未知技はID一覧を報告して更新停止。Codexが日本語版GOの実際の名称をWeb調査し、公式情報を優先、不足時は信頼できる攻略情報等を参照する。英語からの独自翻訳、類似技からの推測、再配布条件不明な外部翻訳JSONの単純転載を禁止する。シーズン更新では対応表を再利用し、未登録技だけ追加調査する。Actions内でAI・Web検索を実行しない。
 
@@ -50,6 +50,12 @@ questionGroupsは本番moves.json内に保持する。要素は`questionId, ques
 historyEpochが変わった場合は全履歴リセットを優先する。変わらない表示訂正・統合・分割では、統合先へ異なる旧questionIdの累積値を1回ずつ加算し、分割元の履歴は旧IDを保持する1グループだけへ引き継ぎ、他は未回答とする。各回答を複数技・複数子へ複製しない。移行処理の適用済みdataVersionを保存し再適用しない。長期間未利用端末のため、公開開始後の移行履歴を累積保持する。同名同値の統合だけでは履歴リセットを起こさない。
 
 ## 3. 出力データ契約
+
+Phase 4初回リリースはseasonId=`twilight-trails-2026`、dataVersion=1、historyEpoch=1、dataKind=`production`、seasonName=`黄昏の旅路（Twilight Trails）`。GBL開始・次季開始日時はdata/seasons.jsonに登録済みで、旧「識別子案」は登録前の経緯として扱う。
+
+固定SHA・原本ハッシュ・実取得日時・期待件数・独立名称表ハッシュ・変換後の内容ハッシュをdata/initial-release.jsonに保持する。41/103/117は初回承認版の検査値であり、将来の汎用更新仕様ではない。更新差分・移行はPhase 5で実装する。
+
+app/data/release.jsonはmoves.json・moves_previous.json・changed_moves.jsonのSHA-256とseasonId/dataVersion/historyEpochを持つ。生バイトと同一版を検証し、揃うまで出題しない。初回previous=null、changes=[]、questionMigrations=[]。名称表はURL/checkedAt、PvPokeはURL/revision/sha256/retrievedAt/commitDateを記録する。
 `app/data/moves.json`（UTF-8）。下記は構造説明用のフィクスチャであり、現行性能・採用数ではない。
 
 ```json
@@ -78,7 +84,8 @@ historyEpochが変わった場合は全履歴リセットを優先する。変�
 | seasonId | 手動指定するシーズン識別子。空文字不可。実際のシーズンを確認して入力 |
 | dataVersion | 公開データの改訂ごとに増加する整数。変更なしの場合は増やさない |
 | historyEpoch | 学習履歴リセット世代。シーズン切替または同一シーズンの正解変更時に増加 |
-| updatedAt | 実データを更新した時刻（UTC ISO 8601）。画面表示は日本時間 |
+| updatedAt | アプリの正式データを更新したUTC時刻。初回生成時に設定。PvPoke原本の取得日時ではない。画面表示は日本時間 |
+| generatedAt | 生成処理の実行日時（UTC）。初回はupdatedAtと同時刻 |
 | sources | 取得元URL、取得コミット等の再現可能な識別子、必要に応じ取得日時 |
 | fastMoves / chargedMoves | 技ID一意、各配列1件以上 |
 | energyGain / energyCost | 正の整数、最大999。実データ範囲はPhase 2で確認 |
@@ -87,9 +94,9 @@ historyEpochが変わった場合は全履歴リセットを優先する。変�
 | questionGroups | 上記契約の統合後の問題一覧。技マスターを置き換えず併存 |
 | questionMigrations | 旧questionIdから現行IDへの移行と適用dataVersion。回答複製不可 |
 
-schemaVersion 1は未公開の初期契約として上記項目を含める。旧research候補には新項目がないため本番マスターとしての流用不可。生成入力の出典・特殊対応の詳細はdata/move_names_ja.jsonで保存し、公開JSONのsourcesには公開可能な出典・版のみを含める。
+schemaVersion 1は未公開の初期契約として上記項目を含める。旧research候補には新項目がないため本番マスターとしての流用不可。生成入力の出典・特殊対応の詳細はdata/move-names-ja.approved.jsonで保存し、公開JSONのsourcesには公開可能な出典・版のみを含める。
 
-`moves_previous.json`：直前シーズンの最後に正常公開した技マスター。初回はnullまたは未配置（実装で統一する）。同一シーズンの再更新では変更しない。
+`moves_previous.json`：直前シーズンの最後に正常公開した技マスター。初回はJSONのnullを配置する。同一シーズンの再更新では変更しない。
 
 `changed_moves.json`：schemaVersion、seasonId、dataVersion、previousSeasonId（初回null）、changes配列。各要素はmoveId、questionType（fast/charged）、reason（value_changed/new_target）、oldValue（新規時null）、newValue。現行マスターと一致すること。初回は空配列、変更技モードは利用不可。技の威力・ターン数だけの変更、対象外になった技は出題しない。比較範囲は前シーズンの出題対象マスターとする。
 

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "seasonId": "twilight-trails-2026",
+  "dataVersion": 1,
+  "historyEpoch": 1,
+  "files": {
+    "moves.json": "b16ba3db1e3fcea0a47ea2e335b25ef11d6493b6e80f481252a2d7dda4495eb4",
+    "moves_previous.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+    "changed_moves.json": "e64dd89cc464e1a9905ef14df97c985a21f95b65d6bf5e55ec667d090add65ba"
+  }
+}

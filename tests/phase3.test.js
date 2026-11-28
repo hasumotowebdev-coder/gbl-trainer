@@ -2,7 +2,9 @@ import { prepareData } from '../app/js/data.js';
 import { createAuth, AUTH_KEY } from '../app/js/auth.js';
 import { mountApp } from '../app/js/app.js';
 import { runLogicTests } from './phase3.logic.mjs';
-const fixture = await (await fetch('/data/demo-moves.json')).json();
+import { runProductionTests } from './phase4.logic.mjs';
+import { loadData } from '../app/js/data.js';
+const fixture = await (await fetch('/__tests__/fixtures/phase3-demo-moves.json')).json();
 const data = prepareData(fixture), results = [];
 const assert = (condition, message = 'Assertion failed') => { if (!condition) throw new Error(message); };
 const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.stringify(expected), `${JSON.stringify(actual)} != ${JSON.stringify(expected)}`);
@@ -14,13 +16,17 @@ function report(result) {
 }
 async function test(name, fn) { try { await fn(); report({name,pass:true}); } catch(error) { report({name,pass:false,error:error.message}); } }
 await runLogicTests(fixture, report);
+const bundle = {};
+for (const name of ['moves.json','moves_previous.json','changed_moves.json','release.json']) bundle[name] = await (await fetch('/data/' + name)).text();
+await runProductionTests(bundle, bytes => crypto.subtle.digest('SHA-256', bytes), report);
+const productionData = await loadData();
 const html = (await (await fetch('/index.html')).text()).replace(/<script type="module"[^>]*><\/script>/g,'');
-async function makeUI(width=360,height=640,nativeStorage=false) {
+async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/') {
   const iframe=document.createElement('iframe'); iframe.width=width; iframe.height=height;
-  iframe.srcdoc=html.replace('<head>','<head><base href="/">');
+  iframe.srcdoc=html.replace('<head>',`<head><base href="${base}">`);
   const loaded=new Promise(resolve => iframe.onload=resolve); document.getElementById('fixtures').append(iframe); await loaded;
   const d=iframe.contentDocument, storage=nativeStorage ? iframe.contentWindow.sessionStorage : memoryStorage(); let time=0, queued=null;
-  const app=await mountApp(d,{data,auth:createAuth(() => storage),now:()=>time,frame:fn=>fn(),random:()=>0,
+  const app=await mountApp(d,{data:testData,loadData:loader,auth:createAuth(() => storage),now:()=>time,frame:fn=>fn(),random:()=>0,
     ticker:{schedule:fn=>(queued=fn,1),cancel:()=>{queued=null;}}});
   const byId=id=>d.getElementById(id);
   const key=key=>d.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -76,6 +82,46 @@ await test('UI: 360×640 / 390×844で横スクロールなし、テンキー44p
   }
 });
 
+await test('P4 UI: 正式データ4モード・各20問正解・本番表示・360×640', async () => {
+  const ui = await makeUI(360,640,false,productionData); ui.login('PIKACHU');
+  assert(!ui.byId('data-notice').textContent.includes('人工'));
+  assert(ui.byId('data-info').textContent.includes('Twilight Trails'));
+  for (const mode of ['fast','charged','calc','mixed']) {
+    ui.d.querySelector(`[data-mode="${mode}"]`).click();
+    for (let i=0;i<20;i++) {
+      const question = Object.values(productionData.pools).flat().find(q => q.displayNameJa === ui.byId('question-name').textContent);
+      for (const digit of String(question.answer)) ui.key(digit);
+      ui.key('Enter'); assert(ui.byId('feedback').textContent.startsWith('正解'));
+      ui.step(500);
+    }
+    assert(!ui.byId('result-view').hidden); equal(ui.byId('result-correct').textContent,'20 / 20'); ui.byId('home').click();
+  }
+  ui.d.querySelector('[data-mode="fast"]').click();
+  for (const question of [...productionData.pools.fast,...productionData.pools.charged,...productionData.pools.calc]) {
+    ui.byId('question-name').textContent = question.displayNameJa;
+    assert(ui.d.documentElement.scrollWidth<=360,'production name horizontal overflow');
+    assert(ui.d.documentElement.scrollHeight<=641,'production question vertical overflow');
+  }
+  ui.app.dispose(); ui.iframe.remove();
+});
+await test('P4 UI: 読込失敗時にエラー表示・全開始ボタン無効・デモへ戻らない', async () => {
+  const ui = await makeUI(360,640,false,null,() => loadData({fetcher:async()=>({ok:false})}));
+  ui.login('PIKACHU'); assert(!ui.byId('error-view').hidden);
+  assert([...ui.d.querySelectorAll('[data-mode]')].every(b=>b.disabled));
+  assert(ui.byId('data-error').textContent.includes('出題を停止'));
+  assert(!ui.byId('data-notice').textContent.includes('人工'));
+  ui.app.dispose(); ui.iframe.remove();
+});
+await test('P4 UI: Pages相当/gbl-trainer/から本番読込・CSS・出題', async () => {
+  const module = await import('/gbl-trainer/js/data.js');
+  const ui = await makeUI(390,844,false,null,module.loadData,'/gbl-trainer/');
+  ui.login('PIKACHU'); assert(!ui.byId('home-view').hidden);
+  ui.d.querySelector('[data-mode="charged"]').click(); assert(!ui.byId('quiz-view').hidden);
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  assert(ui.iframe.contentWindow.getComputedStyle(ui.byId('keypad')).display === 'grid','subpath stylesheet');
+  equal(ui.byId('progress').textContent,'1 / 20'); ui.app.dispose(); ui.iframe.remove();
+});
+
 const failures=results.filter(r=>!r.pass);
 document.getElementById('summary').textContent=`${results.length-failures.length} / ${results.length} 成功 · ${failures.length} 失敗`;
-document.title=`Phase 3 テスト ${failures.length ? 'FAIL' : 'PASS'} (${results.length})`;
+document.title=`Phase 3・4 テスト ${failures.length ? 'FAIL' : 'PASS'} (${results.length})`;

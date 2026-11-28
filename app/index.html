@@ -12,7 +12,7 @@
 <body>
 <div id="app">
   <header class="header"><span class="brand">GBL <strong>Trainer</strong></span><button id="logout" class="quiet" hidden>ログアウト</button></header>
-  <p class="data-notice">人工データで練習中 · 実戦用ではありません</p>
+  <p id="data-notice" class="data-notice">データを確認中…</p>
   <main>
     <section id="login-view" class="panel">
       <p class="eyebrow">エネルギー計算を、すばやく。</p><h1>GBL Trainer</h1>
@@ -35,7 +35,8 @@
         <button data-mode="mixed" class="primary"><strong>総合</strong><span>3種類をバランスよく</span></button>
       </div>
       <p id="pool-counts" class="secondary"></p>
-      <p class="secondary">出典：自作の人工フィクスチャ<br>シーズン：練習用（本番データ未適用）</p>
+      <p id="data-info" class="secondary"></p>
+      <a class="secondary" href="./credits.html">出典・利用上の注意</a>
     </section>
     <section id="quiz-view" class="quiz" aria-label="クイズ" hidden>
       <div class="quiz-top"><div><span id="mode-label"></span><strong id="progress"></strong></div><button id="quit" class="quiet">終了</button></div>

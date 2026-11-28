@@ -59,10 +59,45 @@ export function prepareData(master) {
   return Object.freeze({ master, pools: Object.freeze({ fast: Object.freeze(fast), charged: Object.freeze(charged), calc: Object.freeze(calc) }) });
 }
 
-export async function loadData() {
-  const response = await fetch(new URL('../data/demo-moves.json', import.meta.url), { cache: 'no-store' });
-  if (!response.ok) fail('練習データを読み込めませんでした。');
-  const master = await response.json();
-  if (master.dataKind !== 'synthetic') fail('Phase 3では人工データのみ使用できます。');
+export function prepareProduction(master, release, previous, changed) {
+  if (master?.dataKind !== 'production' || master.league !== 'great' || master.rankingLimit !== 150 ||
+      !text(master.seasonName) || !Number.isSafeInteger(master.dataVersion) || master.dataVersion < 1 ||
+      !Number.isSafeInteger(master.historyEpoch) || master.historyEpoch < 1 || !Number.isFinite(Date.parse(master.updatedAt)) ||
+      !Number.isFinite(Date.parse(master.generatedAt)) || !Array.isArray(master.sources) || master.sources.length < 2 ||
+      !Array.isArray(master.questionGroups) || !Array.isArray(master.questionMigrations)) fail('本番データの管理情報が不正です。');
+  if (release?.schemaVersion !== 1 || ['seasonId','dataVersion','historyEpoch'].some(key => master[key] !== release[key]) ||
+      changed?.schemaVersion !== 1 || changed.seasonId !== master.seasonId || changed.dataVersion !== master.dataVersion ||
+      !Array.isArray(changed.changes)) fail('データの版が一致しません。再読み込みしてください。');
+  // Phase 4 initial release only; the season-update lifecycle is Phase 5.
+  if (master.dataVersion !== 1 || master.historyEpoch !== 1 || previous !== null || changed.previousSeasonId !== null ||
+      changed.changes.length || master.questionMigrations.length) fail('初回データの構成が不正です。');
+  for (const source of master.sources.slice(0,2)) {
+    if (!/^https:\/\/raw\.githubusercontent\.com\/pvpoke\/pvpoke\/[a-f0-9]{40}\//.test(source.url) ||
+        !source.url.includes(`/${source.revision}/`) || !/^[a-f0-9]{40}$/.test(source.revision) ||
+        !/^[a-f0-9]{64}$/.test(source.sha256) || !Number.isFinite(Date.parse(source.retrievedAt))) fail('出典情報が不正です。');
+  }
+  if (master.sources[0].revision !== master.sources[1].revision) fail('取得元のSHAが一致しません。');
+  for (const move of [...master.fastMoves || [], ...master.chargedMoves || []]) {
+    if (!text(move.nameEn) || !Number.isInteger(move.recommendedPokemonCount) || move.recommendedPokemonCount < 1 || move.recommendedPokemonCount > 150) fail('技の管理情報が不正です。');
+  }
   return prepareData(master);
+}
+
+export async function loadData({ fetcher = fetch, digest = bytes => globalThis.crypto.subtle.digest('SHA-256', bytes) } = {}) {
+  async function request(name) {
+    const response = await fetcher(new URL(`../data/${name}`, import.meta.url), { cache: 'no-store' });
+    if (!response.ok) fail('本番データを読み込めませんでした。');
+    return response;
+  }
+  const release = await (await request('release.json')).json();
+  const names = ['moves.json','moves_previous.json','changed_moves.json'];
+  if (!release || Object.keys(release.files || {}).sort().join() !== [...names].sort().join()) fail('配信データ一覧が不正です。');
+  const documents = await Promise.all(names.map(async name => {
+    if (!/^[a-f0-9]{64}$/.test(release.files[name])) fail('データ検証情報が不正です。');
+    const bytes = await (await request(name)).arrayBuffer();
+    const hash = [...new Uint8Array(await digest(bytes))].map(b => b.toString(16).padStart(2,'0')).join('');
+    if (hash !== release.files[name]) fail('データが破損しているか、更新中です。再読み込みしてください。');
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  }));
+  return prepareProduction(documents[0], release, documents[1], documents[2]);
 }

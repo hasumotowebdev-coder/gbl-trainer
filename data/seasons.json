@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "seasons": [
+    {
+      "seasonId": "twilight-trails-2026",
+      "nameJa": "黄昏の旅路",
+      "nameEn": "Twilight Trails",
+      "startsAt": "2026-09-08T20:00:00Z",
+      "sourceUrl": "https://pokemongo.com/news/go-battle-league-twilight-trails",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "seasonId": "daydream-destinations-2026",
+      "nameEn": "Daydream Destinations",
+      "startsAt": "2026-12-01T21:00:00Z",
+      "sourceUrl": "https://pokemongo.com/news/go-battle-league-daydream-destinations",
+      "checkedAt": "2026-11-28"
+    }
+  ]
+}

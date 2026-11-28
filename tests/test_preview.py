@@ -37,6 +37,13 @@ class PreviewIsolationTests(unittest.TestCase):
         self.assertEqual(handler.guess_type('test.js'), 'text/javascript')
         self.assertEqual(handler.guess_type('test.mjs'), 'text/javascript')
 
+    def test_pages_subpath_and_repository_isolation(self):
+        handler = self.handler(True)
+        handler.base_path = '/gbl-trainer'
+        self.assertEqual(Path(handler.translate_path('/gbl-trainer/index.html')), ROOT / 'app/index.html')
+        self.assertEqual(Path(handler.translate_path('/gbl-trainer/js/main.js?v=123')), ROOT / 'app/js/main.js')
+        self.assertFalse(Path(handler.translate_path('/gbl-trainer/research/phase2/manifest.json')).is_file())
+
 
 if __name__ == '__main__':
     unittest.main()
