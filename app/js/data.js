@@ -68,9 +68,26 @@ export function prepareProduction(master, release, previous, changed) {
   if (release?.schemaVersion !== 1 || ['seasonId','dataVersion','historyEpoch'].some(key => master[key] !== release[key]) ||
       changed?.schemaVersion !== 1 || changed.seasonId !== master.seasonId || changed.dataVersion !== master.dataVersion ||
       !Array.isArray(changed.changes)) fail('データの版が一致しません。再読み込みしてください。');
-  // Phase 4 initial release only; the season-update lifecycle is Phase 5.
-  if (master.dataVersion !== 1 || master.historyEpoch !== 1 || previous !== null || changed.previousSeasonId !== null ||
-      changed.changes.length || master.questionMigrations.length) fail('初回データの構成が不正です。');
+  if (previous === null) {
+    if(changed.previousSeasonId!==null || changed.changes.length) fail('前シーズンデータがない変更技は使用できません。');
+  } else {
+    prepareData(previous);
+    if(previous.dataKind!=='production' || previous.seasonId===master.seasonId || previous.dataVersion>=master.dataVersion ||
+        previous.historyEpoch>=master.historyEpoch || changed.previousSeasonId!==previous.seasonId) fail('前シーズンの管理情報が不正です。');
+  }
+  let last=null;
+  for(const step of master.questionMigrations) {
+    if(!Number.isSafeInteger(step.fromDataVersion) || step.fromDataVersion<1 || step.toDataVersion!==step.fromDataVersion+1 ||
+        step.toDataVersion>master.dataVersion || last!==null && step.fromDataVersion!==last || !Array.isArray(step.mappings)) fail('問題移行の版が不正です。');
+    const ids=new Set();
+    for(const route of step.mappings) {
+      if(!text(route.fromQuestionId) || ids.has(route.fromQuestionId) || route.toQuestionId!==null &&
+          (!text(route.toQuestionId) || route.fromQuestionId.split(':')[0]!==route.toQuestionId.split(':')[0])) fail('問題移行の対応が不正です。');
+      ids.add(route.fromQuestionId);
+    }
+    last=step.toDataVersion;
+  }
+  if(last!==null && last!==master.dataVersion) fail('問題移行が途中で終了しています。');
   for (const source of master.sources.slice(0,2)) {
     if (!/^https:\/\/raw\.githubusercontent\.com\/pvpoke\/pvpoke\/[a-f0-9]{40}\//.test(source.url) ||
         !source.url.includes(`/${source.revision}/`) || !/^[a-f0-9]{40}$/.test(source.revision) ||
@@ -80,7 +97,20 @@ export function prepareProduction(master, release, previous, changed) {
   for (const move of [...master.fastMoves || [], ...master.chargedMoves || []]) {
     if (!text(move.nameEn) || !Number.isInteger(move.recommendedPokemonCount) || move.recommendedPokemonCount < 1 || move.recommendedPokemonCount > 150) fail('技の管理情報が不正です。');
   }
-  return prepareData(master);
+  const data=prepareData(master), expected=[];
+  if(previous!==null) {
+    const before=new Map([...previous.fastMoves.map(m=>[m.moveId,['fast',m.energyGain]]),...previous.chargedMoves.map(m=>[m.moveId,['charged',m.energyCost]])]);
+    for(const group of [...data.pools.fast,...data.pools.charged]) for(const mid of group.memberMoveIds) {
+      const old=before.get(mid);
+      if(old && old[0]!==group.questionType) fail('技分類が変わっています。');
+      if(!old || old[1]!==group.answer) expected.push({moveId:mid,questionType:group.questionType,reason:old?'value_changed':'new_target',oldValue:old?old[1]:null,newValue:group.answer,questionId:group.questionId});
+    }
+  }
+  if(expected.length!==changed.changes.length || changed.changes.some(change=>!expected.some(e=>Object.keys(e).every(k=>e[k]===change[k])) ) ||
+      new Set(changed.changes.map(c=>c.moveId)).size!==changed.changes.length) fail('変更技が前シーズン差分と一致しません。');
+  const changedIds=new Set(changed.changes.map(c=>c.questionId));
+  const pool=[...data.pools.fast,...data.pools.charged].filter(g=>changedIds.has(g.questionId));
+  return Object.freeze({...data,previous,changed,pools:Object.freeze({...data.pools,changed:Object.freeze(pool)})});
 }
 
 export async function loadData({ fetcher = fetch, digest = bytes => globalThis.crypto.subtle.digest('SHA-256', bytes) } = {}) {

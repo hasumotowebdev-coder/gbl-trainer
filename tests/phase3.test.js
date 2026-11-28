@@ -1,9 +1,12 @@
-import { prepareData } from '../app/js/data.js';
+import { prepareData,prepareProduction,buildQuestionGroups } from '../app/js/data.js';
 import { createAuth, AUTH_KEY } from '../app/js/auth.js';
 import { mountApp } from '../app/js/app.js';
 import { runLogicTests } from './phase3.logic.mjs';
 import { runProductionTests } from './phase4.logic.mjs';
 import { loadData } from '../app/js/data.js';
+import {runLearningTests,memoryStorage as learningMemory,migrationFixture} from './phase5.logic.mjs';
+import {createHistory,HISTORY_KEY} from '../app/js/storage.js';
+import {SETTINGS_KEY} from '../app/js/settings.js';
 const fixture = await (await fetch('/__tests__/fixtures/phase3-demo-moves.json')).json();
 const data = prepareData(fixture), results = [];
 const assert = (condition, message = 'Assertion failed') => { if (!condition) throw new Error(message); };
@@ -16,17 +19,18 @@ function report(result) {
 }
 async function test(name, fn) { try { await fn(); report({name,pass:true}); } catch(error) { report({name,pass:false,error:error.message}); } }
 await runLogicTests(fixture, report);
+await runLearningTests(report);
 const bundle = {};
 for (const name of ['moves.json','moves_previous.json','changed_moves.json','release.json']) bundle[name] = await (await fetch('/data/' + name)).text();
 await runProductionTests(bundle, bytes => crypto.subtle.digest('SHA-256', bytes), report);
 const productionData = await loadData();
 const html = (await (await fetch('/index.html')).text()).replace(/<script type="module"[^>]*><\/script>/g,'');
-async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/') {
+async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/',learningOverride=null) {
   const iframe=document.createElement('iframe'); iframe.width=width; iframe.height=height;
   iframe.srcdoc=html.replace('<head>',`<head><base href="${base}">`);
   const loaded=new Promise(resolve => iframe.onload=resolve); document.getElementById('fixtures').append(iframe); await loaded;
-  const d=iframe.contentDocument, storage=nativeStorage ? iframe.contentWindow.sessionStorage : memoryStorage(); let time=0, queued=null;
-  const app=await mountApp(d,{data:testData,loadData:loader,auth:createAuth(() => storage),now:()=>time,frame:fn=>fn(),random:()=>0,
+  const d=iframe.contentDocument, storage=nativeStorage ? iframe.contentWindow.sessionStorage : memoryStorage(), learningStorage=learningOverride || memoryStorage(); let time=0, queued=null;
+  const app=await mountApp(d,{data:testData,loadData:loader,localStorage:()=>learningStorage,auth:createAuth(() => storage),now:()=>time,frame:fn=>fn(),random:()=>0,
     ticker:{schedule:fn=>(queued=fn,1),cancel:()=>{queued=null;}}});
   const byId=id=>d.getElementById(id);
   const key=key=>d.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -34,7 +38,7 @@ async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loa
   const elapse=delta=>{time+=delta;};
   const hidden=value=>{Object.defineProperty(d,'hidden',{configurable:true,value}); d.dispatchEvent(new iframe.contentWindow.Event('visibilitychange'));};
   const login=password=>{byId('password').value=password; byId('login-form').dispatchEvent(new iframe.contentWindow.Event('submit',{bubbles:true,cancelable:true}));};
-  return {iframe,d,app,storage,byId,key,step,elapse,hidden,login};
+  return {iframe,d,app,storage,learningStorage,byId,key,step,elapse,hidden,login};
 }
 
 await test('UI: ログイン拒否/成功・キーボード/C/削除・クリック連打・終了・ログアウト', async () => {
@@ -64,7 +68,7 @@ await test('UI: 実sessionStorageでログイン状態を再初期化後も保�
   try {
     sessionStorage.removeItem(AUTH_KEY); ui=await makeUI(360,640,true); ui.login('PIKACHU');
     equal(sessionStorage.getItem(AUTH_KEY),'1'); ui.app.dispose();
-    remounted=await mountApp(ui.d,{data}); assert(!ui.byId('home-view').hidden);
+    remounted=await mountApp(ui.d,{data,localStorage:()=>ui.learningStorage}); assert(!ui.byId('home-view').hidden);
     ui.byId('logout').click(); equal(sessionStorage.getItem(AUTH_KEY),null); assert(!ui.byId('login-view').hidden);
   } finally {
     remounted?.dispose(); ui?.app.dispose(); ui?.iframe.remove();
@@ -87,7 +91,7 @@ await test('UI: 360×640 / 390×844で横スクロールなし、テンキー44p
 await test('P4 UI: 正式データ4モード・各20問正解・本番表示・360×640', async () => {
   const ui = await makeUI(360,640,false,productionData); ui.login('PIKACHU');
   assert(!ui.byId('data-notice').textContent.includes('人工'));
-  assert(ui.byId('data-info').textContent.includes('Twilight Trails'));
+  assert(ui.byId('data-info').textContent.includes(productionData.master.seasonName));
   for (const mode of ['fast','charged','calc','mixed']) {
     ui.d.querySelector(`[data-mode="${mode}"]`).click();
     for (let i=0;i<20;i++) {
@@ -160,6 +164,47 @@ await test('自動採点UI: バックグラウンド復帰時に採点・次問�
   ui.hidden(false); equal(ui.byId('progress').textContent,'2 / 20'); equal(ui.byId('answer').textContent,'—');
   ui.step(2999); equal(ui.byId('feedback').textContent,''); ui.step(1); assert(ui.byId('feedback').textContent.startsWith('時間切れ'));
   ui.app.dispose(); ui.iframe.remove();
+});
+
+await test('P5 UI: 実localStorageで自動採点を1回保存・再初期化後保持・設定復元',async()=>{
+  const disk=window.localStorage, prior=Object.fromEntries([HISTORY_KEY,SETTINGS_KEY].map(k=>[k,disk.getItem(k)])); let ui,remounted;
+  try {
+    disk.removeItem(HISTORY_KEY); disk.setItem(SETTINGS_KEY,JSON.stringify({count:10,limitMs:5000,incorrectMs:2000}));
+    ui=await makeUI(360,640,false,data,undefined,'/',disk); ui.login('PIKACHU');
+    assert(ui.byId('session-settings').textContent.includes('10問')); ui.d.querySelector('[data-mode="fast"]').click();
+    equal(ui.byId('progress').textContent,'1 / 10'); ui.key('9'); ui.step(4999); equal(ui.byId('feedback').textContent,''); ui.step(1);
+    ui.key('Enter'); ui.byId('submit-answer').click();
+    const saved=JSON.parse(disk.getItem(HISTORY_KEY)); equal(Object.values(saved.questions)[0].attempts,1); equal(Object.values(saved.questions)[0].totalResponseTimeMs,5000);
+    ui.app.dispose(); remounted=await mountApp(ui.d,{data,localStorage:()=>disk,auth:createAuth(()=>ui.storage)});
+    assert(ui.byId('history-summary').textContent.includes('1回答')); assert(ui.byId('session-settings').textContent.includes('5秒'));
+  } finally {remounted?.dispose();ui?.app.dispose();ui?.iframe.remove();for(const k of Object.keys(prior)) if(prior[k]===null) disk.removeItem(k);else disk.setItem(k,prior[k]);}
+});
+await test('P5 UI: シーズン/世代変更で履歴リセット表示・ユーザー設定維持',async()=>{
+  const disk=learningMemory(); disk.setItem(SETTINGS_KEY,JSON.stringify({count:10,limitMs:5000,incorrectMs:2000}));
+  createHistory(data,()=>disk).record({questionId:data.pools.fast[0].questionId,questionType:'fast',outcome:'correct',responseTimeMs:100});
+  const master=JSON.parse(JSON.stringify(data.master)); master.seasonId='P5_NEW_SEASON';master.historyEpoch=2;
+  const ui=await makeUI(360,640,false,prepareData(master),undefined,'/',disk);ui.login('PIKACHU');
+  assert(ui.byId('history-summary').textContent.includes('0回答')); assert(ui.byId('history-reset').textContent.includes('初期化'));
+  assert(ui.byId('session-settings').textContent.includes('10問')); ui.app.dispose();ui.iframe.remove();
+});
+await test('P5 UI: 変更技は通常と同じIDの履歴、空なら開始不可と理由',async()=>{
+  let ui=await makeUI();ui.login('PIKACHU');assert(ui.d.querySelector('[data-mode="changed"]').disabled);assert(ui.byId('changed-reason').textContent.includes('変更技はありません'));ui.app.dispose();ui.iframe.remove();
+  const previous=JSON.parse(bundle['moves.json']),master=JSON.parse(bundle['moves.json']);
+  previous.seasonId='P5_OLD';previous.dataVersion=1;previous.historyEpoch=1;previous.questionMigrations=[];
+  previous.fastMoves=[{moveId:'P5_F',nameJa:'人工通常技',nameEn:'Fixture Fast',energyGain:9,recommendedPokemonCount:1}];
+  previous.chargedMoves=[{moveId:'P5_C',nameJa:'人工ゲージ技',nameEn:'Fixture Charged',energyCost:35,recommendedPokemonCount:1}];
+  previous.questionGroups=buildQuestionGroups(previous);
+  master.fastMoves=JSON.parse(JSON.stringify(previous.fastMoves));master.chargedMoves=JSON.parse(JSON.stringify(previous.chargedMoves));master.questionMigrations=[];
+  master.seasonId='P5_SIMULATED';master.seasonName='人工更新試験';master.dataVersion=2;master.historyEpoch=2;
+  const move=master.fastMoves[0];move.energyGain++;
+  master.questionGroups=buildQuestionGroups(master);
+  const changed={schemaVersion:1,seasonId:master.seasonId,dataVersion:2,previousSeasonId:previous.seasonId,
+    changes:[{moveId:'P5_F',questionType:'fast',reason:'value_changed',oldValue:9,newValue:10,questionId:'fast:P5_F'}]};
+  const updated=prepareProduction(master,{schemaVersion:1,seasonId:master.seasonId,dataVersion:2,historyEpoch:2},previous,changed);
+  ui=await makeUI(360,640,false,updated);ui.login('PIKACHU');assert(!ui.d.querySelector('[data-mode="changed"]').disabled);
+  ui.d.querySelector('[data-mode="changed"]').click();ui.key('1');ui.key('0');ui.step(3000);assert(ui.byId('feedback').textContent.startsWith('正解'));
+  const saved=JSON.parse(ui.learningStorage.getItem(HISTORY_KEY));equal(saved.questions['fast:P5_F'].attempts,1);
+  ui.byId('quit').click();assert(ui.byId('history-summary').textContent.includes('1回答'));ui.app.dispose();ui.iframe.remove();
 });
 
 const failures=results.filter(r=>!r.pass);

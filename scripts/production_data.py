@@ -151,8 +151,54 @@ def validate_master(master):
             require(bool(re.fullmatch(r'\d{4}-\d\d-\d\d', source.get('checkedAt', ''))), 'missing name confirmation date')
         else:
             timestamp(source.get('retrievedAt'))
-    require(master.get('questionMigrations') == [], 'initial release migrations must be empty')
-    require(master.get('questionGroups') == groups_for(master), 'invalid initial question groups')
+    generated = groups_for(master)
+    groups = master.get('questionGroups')
+    require(isinstance(groups, list) and len(groups) == len(generated), 'invalid question group count')
+    seen, members = set(), set()
+    for group in groups:
+        qid = group.get('questionId')
+        require(nonempty(qid) and qid not in seen and qid.startswith(group['questionType'] + ':'), 'invalid question ID')
+        seen.add(qid)
+        match = [g for g in generated if all(g[k] == group[k] for k in ('questionType', 'displayNameJa', 'answer', 'memberMoveIds'))]
+        require(len(match) == 1 and not members.intersection(group['memberMoveIds']), 'invalid question groups')
+        members.update(group['memberMoveIds'])
+    migrations = master.get('questionMigrations')
+    require(isinstance(migrations, list), 'missing migrations')
+    last = None
+    for step in migrations:
+        start, end = step.get('fromDataVersion'), step.get('toDataVersion')
+        require(positive(start, 2**53-1) and end == start + 1 and end <= master['dataVersion'], 'invalid migration version')
+        require(last is None or start == last, 'migration chain gap')
+        last = end
+        require(isinstance(step.get('mappings'), list), 'missing migration mappings')
+        old_ids = set()
+        for mapping in step['mappings']:
+            old, new = mapping.get('fromQuestionId'), mapping.get('toQuestionId')
+            require(nonempty(old) and old not in old_ids and (new is None or nonempty(new)), 'invalid migration mapping')
+            require(new is None or old.split(':')[0] == new.split(':')[0], 'migration category mismatch')
+            old_ids.add(old)
+    require(last is None or last == master['dataVersion'], 'incomplete migration chain')
+    if migrations:
+        require(all(r['toQuestionId'] is None or r['toQuestionId'] in seen for r in migrations[-1]['mappings']), 'migration target missing')
+    retired = master.get('retiredQuestionIds', [])
+    require(isinstance(retired, list) and all(nonempty(q) for q in retired) and len(set(retired)) == len(retired) and not seen.intersection(retired), 'invalid retired question IDs')
+    entries = master.get('rankingEntries')
+    if entries is not None:
+        require(isinstance(entries, list) and len(entries) == 150 and len({r['speciesId'] for r in entries}) == 150, 'invalid preserved ranking')
+        values = move_values(master)
+        recommendations = Counter()
+        for row in entries:
+            require(nonempty(row['speciesId']) and isinstance(row['moveset'], list) and 2 <= len(row['moveset']) <= 4 and len(set(row['moveset'])) == len(row['moveset']), 'invalid preserved moveset')
+            for position, mid in enumerate(row['moveset']):
+                require(mid in values and values[mid][0] == ('fast' if position == 0 else 'charged'), 'preserved ranking category mismatch')
+                recommendations[mid] += 1
+        require(set(recommendations) == set(values), 'preserved ranking target mismatch')
+        require(all(recommendations[m['moveId']] == m['recommendedPokemonCount'] for key in ('fastMoves', 'chargedMoves') for m in master[key]), 'recommendation count mismatch')
+    sources_pvpoke = sources[:2]
+    require([s.get('path') for s in sources_pvpoke] == [RANKING, MOVES], 'wrong PvPoke source paths')
+    require(sources_pvpoke[0]['revision'] == sources_pvpoke[1]['revision'] and len(sources_pvpoke[0]['revision']) == 40, 'mixed source SHA')
+    for source in sources_pvpoke:
+        require(source['url'] == 'https://raw.githubusercontent.com/pvpoke/pvpoke/{}/{}'.format(source['revision'], source['path']), 'source URL/SHA mismatch')
     for cost in {m['energyCost'] for m in master['chargedMoves']}:
         for gain in {m['energyGain'] for m in master['fastMoves']}:
             require(positive((cost + gain - 1) // gain), 'invalid calculation answer')
@@ -160,6 +206,7 @@ def validate_master(master):
 
 def verify_initial(master, policy):
     validate_master(master)
+    require(master['questionMigrations'] == [] and master['questionGroups'] == groups_for(master), 'invalid initial groups/migrations')
     require(master['seasonId'] == policy['seasonId'] and master['seasonName'] == policy['seasonName'], 'season mismatch')
     require(master['dataVersion'] == 1 and master['historyEpoch'] == 1, 'not initial release')
     require(master['sources'][:2] == policy['sources'], 'unapproved source revision or acquisition')
@@ -226,16 +273,69 @@ def generate(snapshot, names_path, policy_path, output):
             'sourceRetrievedAt': policy['sources'][0]['retrievedAt']}
 
 
-def validate_bundle(folder, policy):
+def move_values(master):
+    return {m['moveId']: (kind, m[value]) for kind, key, value in
+            [('fast', 'fastMoves', 'energyGain'), ('charged', 'chargedMoves', 'energyCost')]
+            for m in master[key]}
+
+
+def changed_between(master, previous):
+    old = move_values(previous) if previous is not None else {}
+    membership = {mid: g['questionId'] for g in master['questionGroups'] for mid in g['memberMoveIds']}
+    changes = []
+    if previous is not None:
+        for mid, (kind, value) in sorted(move_values(master).items()):
+            require(mid not in old or old[mid][0] == kind, 'move category changed')
+            if mid not in old or old[mid][1] != value:
+                changes.append({'moveId': mid, 'questionType': kind,
+                                'reason': 'new_target' if mid not in old else 'value_changed',
+                                'oldValue': old[mid][1] if mid in old else None, 'newValue': value,
+                                'questionId': membership[mid]})
+    return {'schemaVersion': 1, 'seasonId': master['seasonId'], 'dataVersion': master['dataVersion'],
+            'previousSeasonId': previous['seasonId'] if previous else None, 'changes': changes}
+
+
+def validate_evidence(master):
+    if master['dataVersion'] == 1 and master['sources'][0]['revision'] == SHA:
+        verify_initial(master, read(ROOT / 'data/initial-release.json'))
+        return
+    evidence = master.get('seasonEvidence', {})
+    require(evidence.get('seasonId') == master['seasonId'] and evidence.get('revision') == master['sources'][0]['revision'], 'season evidence mismatch')
+    require(evidence.get('decision') == 'accepted' and nonempty(evidence.get('note')), 'season alignment not confirmed')
+    require(re.fullmatch(r'\d{4}-\d\d-\d\d', evidence.get('checkedAt', '')), 'invalid evidence date')
+    timestamp(evidence['checkedAt'] + 'T00:00:00Z')
+    require(all(evidence.get(k, '').startswith('https://') for k in ('officialUrl', 'pvpokeUrl')), 'missing season evidence URLs')
+
+
+def verify_registered_season(master, registry, now=None):
+    now = now or datetime.now(timezone.utc)
+    seasons = sorted(registry['seasons'], key=lambda s: timestamp(s['startsAt']))
+    require(len({s['seasonId'] for s in seasons}) == len(seasons), 'duplicate season ID')
+    require(len({s['startsAt'] for s in seasons}) == len(seasons), 'duplicate season start')
+    selected = [s for s in seasons if timestamp(s['startsAt']) <= now]
+    require(selected and selected[-1]['seasonId'] == master['seasonId'], 'unknown, past or future season')
+    return selected[-1]
+
+
+def validate_bundle(folder, policy=None):
     release = read(folder / 'release.json')
     require(release.get('schemaVersion') == 1 and set(release.get('files', {})) == {'moves.json', 'moves_previous.json', 'changed_moves.json'}, 'invalid release manifest')
     for name, expected in release['files'].items():
         require(digest((folder / name).read_bytes()) == expected, 'release hash mismatch: ' + name)
     master = read(folder / 'moves.json')
-    verify_initial(master, policy)
+    validate_master(master)
+    if policy is not None:
+        verify_initial(master, policy)
+    else:
+        validate_evidence(master)
     require(all(release[key] == master[key] for key in ('seasonId', 'dataVersion', 'historyEpoch')), 'release version mismatch')
-    require(read(folder / 'moves_previous.json') is None, 'initial previous must be null')
-    require(read(folder / 'changed_moves.json') == {'schemaVersion': 1, 'seasonId': master['seasonId'], 'dataVersion': 1, 'previousSeasonId': None, 'changes': []}, 'invalid initial changes')
+    previous = read(folder / 'moves_previous.json')
+    if previous is not None:
+        validate_master(previous)
+        require(previous['seasonId'] != master['seasonId'] and previous['dataVersion'] < master['dataVersion'] and previous['historyEpoch'] < master['historyEpoch'], 'invalid previous season')
+    if master['dataVersion'] == 1:
+        require(previous is None, 'initial previous must be null')
+    require(read(folder / 'changed_moves.json') == changed_between(master, previous), 'invalid changed moves')
     return counts(master)
 
 
@@ -254,8 +354,8 @@ if __name__ == '__main__':
     try:
         require(args.command is not None, 'choose generate or validate')
         if args.command == 'validate' and args.require_current_season:
-            verify_current_season(read(policy_path))
-        result = generate(args.snapshot, args.names, policy_path, args.output) if args.command == 'generate' else validate_bundle(args.folder, read(policy_path))
+            verify_registered_season(read(args.folder / 'moves.json'), read(ROOT / 'data/seasons.json'))
+        result = generate(args.snapshot, args.names, policy_path, args.output) if args.command == 'generate' else validate_bundle(args.folder)
         print(json.dumps(result))
     except (ValueError, KeyError, TypeError, OSError) as error:
         parser.exit(1, 'Validation failed: ' + str(error) + '\n')

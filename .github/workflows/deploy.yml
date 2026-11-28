@@ -28,11 +28,12 @@ jobs:
           package-manager-cache: false
       - name: Show Node.js version
         run: node --version
-      - name: Validate reviewed data and run Python tests
+      # Data is generated/reviewed locally. This workflow only validates/deploys.
+      - name: Validate current production data and run Python tests
         run: |
           python scripts/production_data.py validate --require-current-season
           python -m unittest discover -s tests -v
-      - name: Run synthetic and production JavaScript logic tests
+      - name: Run quiz and learning-history JavaScript tests
         run: node tests/phase4.node.mjs
       - name: Inspect app and version browser assets
         run: python scripts/pages.py --prepare

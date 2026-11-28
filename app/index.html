@@ -27,13 +27,17 @@
     </section>
     <section id="home-view" class="panel" hidden>
       <p class="eyebrow">ENERGY PRACTICE</p><h1>練習をはじめる</h1>
-      <p>20問 · 1問3秒 · 完全ランダム</p>
+      <p id="session-settings">20問 · 1問3秒 · 完全ランダム</p>
       <div class="modes">
         <button data-mode="fast"><strong>通常技</strong><span>1回のチャージ量</span></button>
         <button data-mode="charged"><strong>ゲージ技</strong><span>消費エネルギー</span></button>
         <button data-mode="calc"><strong>割り算</strong><span>必要な通常技の回数</span></button>
         <button data-mode="mixed" class="primary"><strong>総合</strong><span>3種類をバランスよく</span></button>
       </div>
+      <button data-mode="changed">変更技クイズ</button>
+      <p id="changed-reason" class="secondary"></p>
+      <p id="history-summary" class="secondary"></p>
+      <p id="history-reset" class="secondary" role="status"></p>
       <p id="pool-counts" class="secondary"></p>
       <p id="data-info" class="secondary"></p>
       <a class="secondary" href="./credits.html">出典・利用上の注意</a>
@@ -57,7 +61,7 @@
       <p class="score"><strong id="result-accuracy"></strong><span>正答率</span></p>
       <dl class="results"><div><dt>正解 / 回答</dt><dd id="result-correct"></dd></div><div><dt>不正解（時間切れ含む）</dt><dd id="result-incorrect"></dd></div><div><dt>時間切れ</dt><dd id="result-timeout"></dd></div><div><dt>平均回答時間</dt><dd id="result-average"></dd></div></dl>
       <button id="retry" class="primary">もう一度</button><button id="home" class="quiet">ホームへ</button>
-      <p class="secondary">このセッションの結果です。累積履歴の保存は後続フェーズで対応します。</p>
+      <p class="secondary">このセッションの結果です。累積履歴はこのブラウザに保存します。</p>
     </section>
     <section id="error-view" class="panel" hidden><h1>データを読み込めません</h1><p id="data-error" role="alert"></p><button id="reload" class="primary">再読み込み</button></section>
     <p id="storage-warning" class="error" role="status" hidden></p>

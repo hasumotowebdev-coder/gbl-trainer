@@ -7,6 +7,7 @@ from production_data import ROOT, read, require, validate_bundle
 
 FILES = {'index.html', 'credits.html', 'css/style.css', 'licenses/pvpoke-MIT.txt',
          'js/main.js', 'js/app.js', 'js/auth.js', 'js/data.js', 'js/quiz.js', 'js/timer.js',
+         'js/settings.js', 'js/storage.js', 'js/credits.js',
          'data/moves.json', 'data/moves_previous.json', 'data/changed_moves.json', 'data/release.json'}
 
 
@@ -18,7 +19,7 @@ def inspect(folder):
             require(path.stat().st_nlink == 1, 'artifact hard link: ' + path.name)
             actual.add(path.relative_to(folder).as_posix())
     require(actual == FILES, 'unexpected/missing artifact files: ' + str(sorted(actual ^ FILES)))
-    validate_bundle(folder / 'data', read(ROOT / 'data/initial-release.json'))
+    validate_bundle(folder / 'data')
     for name in actual:
         text = (folder / name).read_text(encoding='utf-8')
         require(not re.search(r'(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)', text), 'possible credential: ' + name)

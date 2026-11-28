@@ -1,14 +1,19 @@
 import { createAuth } from './auth.js';
-import { DEFAULTS, generateQuestions, QuizSession } from './quiz.js';
+import { generateQuestions, QuizSession } from './quiz.js';
 import { createTicker } from './timer.js';
 import { loadData } from './data.js';
+import { createHistory } from './storage.js';
+import { createSettings } from './settings.js';
 
-const LABELS = { fast: '通常技', charged: 'ゲージ技', calc: '割り算', mixed: '総合' };
+const LABELS = { fast: '通常技', charged: 'ゲージ技', calc: '割り算', mixed: '総合', changed:'変更技' };
 export async function mountApp(doc = document, options = {}) {
   const win = doc.defaultView;
   const now = options.now || (() => win.performance.now());
   const frame = options.frame || (callback => win.requestAnimationFrame(callback));
   const auth = options.auth || createAuth(() => win.sessionStorage);
+  const getLocalStorage=options.localStorage || (()=>win.localStorage);
+  const settings=createSettings(getLocalStorage);
+  let history=null;
   const byId = id => doc.getElementById(id);
   const views = ['login','home','quiz','result','error'];
   const listeners = [];
@@ -24,8 +29,16 @@ export async function mountApp(doc = document, options = {}) {
     view = name;
     for (const id of views) byId(`${id}-view`).hidden = id !== name;
     byId('logout').hidden = !auth.loggedIn;
-    byId('storage-warning').hidden = !auth.warning;
-    byId('storage-warning').textContent = auth.warning;
+    refreshStorage();
+  }
+  function refreshStorage() {
+    const message=[auth.warning,settings.warning,history?.warning].filter(Boolean).join(' ');
+    byId('storage-warning').hidden=!message; byId('storage-warning').textContent=message;
+    if(history && byId('history-summary')) {
+      const total=history.summary();
+      byId('history-summary').textContent=`累計 ${total.attempts}回答 · 正答率 ${total.accuracy.toFixed(0)}% · 平均 ${(total.averageMs/1000).toFixed(2)}秒`;
+      byId('history-reset').textContent=history.resetReason;
+    }
   }
   function updateInput() {
     byId('answer').textContent = input || '—';
@@ -41,7 +54,7 @@ export async function mountApp(doc = document, options = {}) {
     byId('question-name').textContent = session.current.displayNameJa;
     byId('question-prompt').textContent = { fast: '1回のチャージ量は？', charged: '消費エネルギーは？', calc: '何回で使える？（初期エネルギー0）' }[session.current.questionType];
     byId('feedback').textContent = ''; byId('feedback').className = 'feedback';
-    byId('remaining').textContent = '残り3.0秒'; byId('time-bar').style.transform = 'scaleX(1)';
+    byId('remaining').textContent = `残り${(session.config.limitMs/1000).toFixed(1)}秒`; byId('time-bar').style.transform = 'scaleX(1)';
     updateInput();
     frame(() => {
       if (!disposed && token === renderToken && session?.state === 'QUESTION' && !doc.hidden) { session.arm(now()); updateInput(); }
@@ -49,6 +62,7 @@ export async function mountApp(doc = document, options = {}) {
   }
   function renderFeedback() {
     const feedback = session.feedback;
+    history.record(feedback); refreshStorage();
     byId('feedback').className = `feedback ${feedback.outcome}`;
     const label = { correct: '正解', incorrect: '不正解', timeout: '時間切れ' }[feedback.outcome];
     byId('feedback').textContent = `${label} · 正解は ${feedback.answer}`;
@@ -73,13 +87,14 @@ export async function mountApp(doc = document, options = {}) {
     if (session.state === 'QUESTION' || session.state === 'FEEDBACK') {
       const remaining = session.remaining(time);
       byId('remaining').textContent = `残り${(remaining / 1000).toFixed(1)}秒`;
-      byId('time-bar').style.transform = `scaleX(${remaining / DEFAULTS.limitMs})`;
+      byId('time-bar').style.transform = `scaleX(${remaining / session.config.limitMs})`;
     }
   }
   function stop() { renderToken++; ticker.stop(); session?.stop(); session = null; input = ''; }
   function start(nextMode) {
     stop(); mode = nextMode;
-    session = new QuizSession(generateQuestions(data.pools, mode, DEFAULTS.count, options.random));
+    const config=settings.value;
+    session = new QuizSession(generateQuestions(data.pools, mode, config.count, options.random),config);
     renderQuestion(); ticker.start();
   }
   function enter(key) {
@@ -108,7 +123,7 @@ export async function mountApp(doc = document, options = {}) {
   on(byId('home'), 'click', () => { stop(); show('home'); });
   on(byId('retry'), 'click', () => start(mode));
   on(byId('reload'), 'click', () => win.location.reload());
-  for (const button of modeButtons) on(button, 'click', () => { if (auth.loggedIn && data) start(button.dataset.mode); });
+  for (const button of modeButtons) on(button, 'click', () => { if (!button.disabled && auth.loggedIn && data) start(button.dataset.mode); });
   for (const button of buttons) on(button, 'click', () => enter(button.dataset.key));
   on(byId('submit-answer'), 'click', () => enter('Enter'));
   on(doc, 'keydown', event => {
@@ -127,14 +142,18 @@ export async function mountApp(doc = document, options = {}) {
   try {
     data = options.data || await (options.loadData || loadData)();
     if (disposed) return;
+    history=createHistory(data,getLocalStorage,options.dateNow);
     const production = data.master.dataKind === 'production';
     byId('data-notice').textContent = production ? '非公式・個人学習用' : '人工データで練習中 · 実戦用ではありません';
     byId('data-info').textContent = production
       ? `${data.master.seasonName} · データ版 ${data.master.dataVersion}\nデータ更新：${new Date(data.master.updatedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}（日本時間）\n出典：PvPoke · 取得日 ${data.master.sources[0].retrievedAt.slice(0,10)}`
       : '出典：自作の人工フィクスチャ · シーズン：練習用';
-    for (const button of modeButtons) button.disabled = false;
+    for (const button of modeButtons) button.disabled = button.dataset.mode==='changed' && !data.pools.changed?.length;
+    byId('changed-reason').textContent=data.pools.changed?.length ? `前シーズンから変更された${data.pools.changed.length}問` : '変更技はありません（初回データ、または前シーズンとの差分なし）。';
+    byId('session-settings').textContent=`${settings.value.count}問 · 1問${settings.value.limitMs/1000}秒 · 完全ランダム`;
     byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問`;
     if (auth.loggedIn) show('home');
+    refreshStorage();
   } catch (error) {
     byId('data-notice').textContent = 'データ読込エラー';
     byId('data-error').textContent = `${error.message} 出題を停止しました。HTTP(S)経由で再読み込みしてください。`;

@@ -1,6 +1,6 @@
 # GBL Trainer データ仕様書
 
-版：1.3 / 2026-11-28（Phase 4初回本番生成・配信検証）。phase2_probe.pyとresearch候補は旧方式の技術検証証跡であり、本番生成には使用しない。初回抽出・グループ生成・配信検証を実装し、更新差分・履歴移行はPhase 5へ残す。
+版：1.5 / 2026-11-29（Phase 5ローカル更新・安定ID/移行）。旧phase2_probe.pyの外部翻訳JSON経路は本番に使わない。初回固有の検証を残し、将来版は汎用契約で検証する。
 
 ## 1. 入力データと検証事項
 PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。毎回先端SHAを一度解決し、ランキングと技性能の両方を同一SHAのraw URLから取得し、URL・SHA・取得日時・ハッシュを記録する。
@@ -53,7 +53,7 @@ historyEpochが変わった場合は全履歴リセットを優先する。変�
 
 Phase 4初回リリースはseasonId=`twilight-trails-2026`、dataVersion=1、historyEpoch=1、dataKind=`production`、seasonName=`黄昏の旅路（Twilight Trails）`。GBL開始・次季開始日時はdata/seasons.jsonに登録済みで、旧「識別子案」は登録前の経緯として扱う。
 
-固定SHA・原本ハッシュ・実取得日時・期待件数・独立名称表ハッシュ・変換後の内容ハッシュをdata/initial-release.jsonに保持する。41/103/117は初回承認版の検査値であり、将来の汎用更新仕様ではない。更新差分・移行はPhase 5で実装する。
+固定SHA・原本ハッシュ・実取得日時・期待件数・独立名称表ハッシュ・変換後の内容ハッシュをdata/initial-release.jsonに保持する。41/103/117は初回承認版の検査値であり、将来の汎用更新仕様ではない。Phase 5の更新差分・移行はupdate_data.pyへ実装した。
 
 app/data/release.jsonはmoves.json・moves_previous.json・changed_moves.jsonのSHA-256とseasonId/dataVersion/historyEpochを持つ。生バイトと同一版を検証し、揃うまで出題しない。初回previous=null、changes=[]、questionMigrations=[]。名称表はURL/checkedAt、PvPokeはURL/revision/sha256/retrievedAt/commitDateを記録する。
 `app/data/moves.json`（UTF-8）。下記は構造説明用のフィクスチャであり、現行性能・採用数ではない。
@@ -103,7 +103,7 @@ schemaVersion 1は未公開の初期契約として上記項目を含める。�
 changes要素に現行questionIdを付ける。差分はグループ統合前の技IDで計算するため、同名同値の別技が新規対象になった場合や、グループ内の一部だけ性能が変わった場合も検出する。出題時にquestionIdで重複排除し、グループに紐づく全変更理由を保持する。通常クイズと変更技クイズは同じ履歴を使う。履歴リセット用の直前公開版比較と、変更技出題用の前シーズン比較を混同しない。
 
 ## 4. シーズン更新
-GitHub Actions `workflow_dispatch`でseasonIdを入力して実行。定期スケジュールなし。`data/seasons.json`にseasonId、表示名、公式GBL開始日時startsAt（UTC ISO 8601）、公式出典URL・確認日を管理し、startsAtで順序を判定する。文字列ID・コミット日時では判定しない。未知ID、未来の開始前シーズン、現在公開版より古いシーズンへの通常更新を拒否する。
+ユーザーがCodexへ更新を指示し、Codexがローカルで公式シーズン・PvPoke反映・名称を調査してPythonスクリプトを実行する。詳細はoperation-guide.md。データ更新専用Workflowとブラウザ管理画面は作らない。data/seasons.jsonのseasonId・公式GBL startsAt・公式URL/checkedAtを使い、未知/未来/過去シーズンを通常更新として拒否する。ユーザーの手動コミット/push後に既存Pages Workflowを手動実行する。
 
 初回公開対象はTwilight Trails。公式GBL開始は2026-09-08T20:00:00Z。次のDaydream Destinationsは2026-12-01T21:00:00Z（日本時間12月2日06:00）。出典はPhase 2レポート記載の公式GBL記事、確認日2026-11-28。登録名は識別子案`twilight-trails-2026`/`daydream-destinations-2026`とし、実装時に上記レジストリへ正式登録する。ゲーム内シーズンの現地10時開始ではなくGBL開始を使う。
 
@@ -116,13 +116,21 @@ GitHub Actions `workflow_dispatch`でseasonIdを入力して実行。定期ス�
 正解変更の検出は直前正常公開版の既存moveIdごとに行う。グループ数・表示名・代表IDが同じでも1技のenergyGain/energyCostが変われば全履歴をリセットする。ユーザー設定は別保存して維持する。同一シーズン再更新でmoves_previous.jsonを更新しない。
 
 ## 5. 検証・安全な反映
+
+Phase 5の実装契約：update_data.pyのfetch → candidate → compare → applyを分離する。ローカルのreview.jsonに現行4ファイルのbaseline、対象SHA、前後件数、リセット判定、差分ハッシュを記録する。applyはbaselineとレビュー指紋を再検証し、新規バックアップ・排他ロック・全候補の再検証後にディレクトリを切り替え、通常の例外時は旧ディレクトリへ復元する。詳細はoperation-guide.md。
+
+追加管理項目はrankingEntries（speciesId/movesetの150掲載件）、selectionSource（同季で固定する元選定の取得根拠）、seasonEvidence（seasonId/revision/checkedAt/decision/officialUrl/pvpokeUrl/note）、retiredQuestionIds。sourcesのランキング/性能は同一取得SHAとし、同季の選定元SHAは別記する。初回公開済みのschemaVersion=1にはこれらがないが、SHA固定の初回承認記録で検証できる。将来版は初回SHA/件数に固定せず、実際の根拠と汎用契約で検証する。
+
+questionMigrationsは連続した更新ごとの配列。各要素はfromDataVersion、toDataVersion（+1）、mappings。mappingはfromQuestionId/toQuestionIdを持ち、削除先はnull。全旧グループを1回ずつ対応させ、統合先は複数可、分割元を複数先へ複製しない。新IDが廃止IDと衝突したら:v<dataVersion>を付ける。同じhistoryEpochのチェーンを累積保持し、変わる場合はリセットを優先する。
+
+履歴はschemaVersion/seasonId/historyEpoch/dataVersion/questionsを単一localStorageキーへ保存する。questionsのキーはquestionId。各行はquestionType/attempts/correctCount/incorrectCount/timeoutCount/totalResponseTimeMs/lastAnsweredAt。dataVersionを適用済み版として順次移行し、全チェーン適用後に1回保存する。統合時は異なる旧IDの値だけを合算、分割時は選ばれた子だけへ保持し、calcの数値ペアIDは存続するものを維持する。保存不能時は警告、破損・移行欠損時は保存物を上書きせずメモリで続ける。設定は別キーでリセットしない。
 - HTTP成功、JSON解析、期待する形式・単位、同一スナップショットを検証。
 - 新シーズンは上位150件を確保し、全推奨技を一意に解決。空の推奨構成や分類不能、翻訳欠損、不正値、ID重複、空プールは失敗とする。
 - 変更技リストと現行マスターの版・数値の整合性を検証。前シーズンの保存とhistoryEpochの単調増加を検証。
 - 件数減少は直前の正常公開版との通常技ID数・ゲージ技ID数を個別比較する。いずれかで`newCount * 5 <= oldCount * 4`（20%以上減少）なら自動反映停止。グループ統合後の問題数はこの判定に使わない。初回は比較対象なしと明示し、150掲載件等の他検証を行う。
 - 正常な環境変化と確認できた減少に限り、ユーザーが対象seasonId・取得SHA・前後件数・差分ハッシュを指定して明示承認した再実行を許可する。既定falseのallowCountDecrease等と承認記録を対応させ、差分が変われば再承認とする。包括的な検証無効化にしない。承認があっても翻訳・権利・シーズン・特殊仕様・版等の他検証はすべて必須。
 - 同一表示名で正解が異なる未識別技、日本語名対応表の欠損・出典/確認日欠損、想定外形式、シーズン不整合は停止する。sourceとvariant根拠を記録する。
-- 一時ディレクトリで生成し、全検証・テスト成功まで公開元を変更しない。検証済み候補をユーザーがレビューして手動で関連ファイルを1コミットにまとめpushし、別途承認された公開手順でPagesへ反映する。エージェント・更新Workflowは自動コミット/pushを行わない。同時更新・同時デプロイを直列化する。
-- 変更なしは正常終了・不要な再公開を避ける。失敗時はエラーと差分をActionsログに残す。既存の公開版を維持し、再実行または既知の正常版への復旧ができること。
+- 一時ディレクトリで生成し、全検証・テスト成功まで公開元を変更しない。検証済み候補をユーザーがレビューして手動で関連ファイルを1コミットにまとめpushし、別途承認された公開手順でPagesへ反映する。Codexはステージング・コミット/pushを自動で行わず、データ更新Workflowも作らない。同時更新・同時デプロイを直列化する。
+- 変更なしは正常終了・不要な再公開を避ける。失敗時はエラーと差分をローカルの作業ログへ残す。既存の公開版を維持し、再実行または既知の正常版への復旧ができること。
 
 データ取得の成功はゲームの最新シーズンとの一致を保証しない。運用者がシーズン切替とPvPoke側の反映を確認して起動する。確認できないときは更新を見送る。

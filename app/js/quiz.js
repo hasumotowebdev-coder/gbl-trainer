@@ -9,7 +9,7 @@ export function shuffle(values, random = Math.random) {
   return result;
 }
 export function generateQuestions(pools, mode, count = DEFAULTS.count, random = Math.random) {
-  if (!Number.isInteger(count) || count < 1 || ![...TYPES, 'mixed'].includes(mode)) throw new Error('出題設定が不正です。');
+  if (!Number.isInteger(count) || count < 1 || ![...TYPES, 'mixed','changed'].includes(mode)) throw new Error('出題設定が不正です。');
   let types;
   if (mode === 'mixed') {
     const extra = shuffle(TYPES, random).slice(0, count % 3);

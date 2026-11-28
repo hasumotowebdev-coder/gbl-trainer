@@ -2,7 +2,7 @@
 
 非公式・非商用の個人向けPokémon GO GBL学習アプリ。HTML/CSS/JavaScriptとPython標準ライブラリを使用します。
 
-Phase 3ローカル実装は完了。Phase 4は黄昏の旅路（Twilight Trails）の正式データへ切り替え、手動Pages Workflowを準備しました。実デプロイと公開先でのスマホ・PC確認は未実施です。
+Phase 4のPages公開・実機確認・期限自動採点改善はユーザー確認済み。Phase 5ではローカル技データ更新、学習履歴/設定保存、変更技クイズを実装しました。今回のPhase 5版のデプロイは未実施です。
 
 - [要件](docs/requirements.md)・[基本設計](docs/design.md)・[データ仕様](docs/data-specification.md)・[計画](docs/implementation-plan.md)
 - [Phase 4報告](docs/phase4-report.md)・[起動/公開手順](docs/pages-guide.md)・[データ利用方針](docs/phase4-data-policy.md)
@@ -22,10 +22,12 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 
 `python -m unittest discover -s tests -v`でPython試験、Node.jsが既にある環境では`node tests/phase4.node.mjs`でJavaScriptロジック試験を実行できます。ブラウザ試験にも同じロジック試験を含むため、ローカル開発のためにNode.jsを追加導入する必要はありません。原本依存の試験はresearch取得物がない環境では理由付きでスキップします。
 
-コミット・pushはユーザーが手動で行います。今回はステージング・Workflow実行・公開を行っていません。research/、旧名称調査原本、ローカル環境情報、秘密情報、キャッシュはGit対象外。Pages artifactはapp/の許可済み14ファイルだけです。
+コミット・pushはユーザーが手動で行います。今回はステージング・Workflow実行・公開を行っていません。research/、旧名称調査原本、ローカル環境情報、秘密情報、キャッシュはGit対象外。Pages artifactはapp/の許可済み17ファイルだけです。
 
 簡易ログインは本物の認証ではありません。PublicリポジトリとPagesは第三者も取得可能です。個人利用の意図と実際の配布範囲を公開前に確認してください。名称表の用途限定は、権利者の包括的再配布許諾取得を意味しません。詳細はデータ利用方針を参照してください。
 
 CIのJavaScript試験はactions/setup-node@v6でNode.js 24系を指定し、node --versionをログへ出力します。ルートのpackage.jsonはprivateとtype: moduleのみで、npm依存・npm install・実験的オプションは不要です。ローカルで同じ試験を実行する場合はNode.js 24系を使用してください。
 
-Phase 4の実利用改善として、全4モードで期限時点の入力を自動採点します。入力一致なら正解、不一致なら通常誤答、未入力だけ時間切れ。回答ボタン/Enterも維持し、入力一致だけでは採点しません。自動採点の回答時間は3秒として集計します（初期設定）。ブラウザ回帰試験は33項目です。
+Phase 4の実利用改善として、全4モードで期限時点の入力を自動採点します。入力一致なら正解、不一致なら通常誤答、未入力だけ時間切れ。回答ボタン/Enterも維持し、入力一致だけでは採点しません。自動採点の回答時間は3秒として集計します（初期設定）。ブラウザ回帰試験は45項目です。
+
+Phase 5の更新は[Codex向け運用手順](docs/operation-guide.md)に従います。データ更新専用Workflow・ブラウザ管理画面・自動コミット/push/デプロイはありません。初回は変更技が空のため理由を表示して開始不可。ホームの累計はlocalStorageへ保存し、シーズン/履歴世代変更でリセット、設定は別保存で維持します。詳細設定UIはPhase 7です。[Phase 5報告](docs/phase5-report.md)を参照してください。

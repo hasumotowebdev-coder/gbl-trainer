@@ -1,5 +1,6 @@
 # ローカル取得物・未確認データ（公開用マスターは審査後にapp/data/へ）
 /research/
+/app/.gbl-data-update.lock
 
 # ローカル環境の記録・IDE・キャッシュ
 /docs/development-environment.md

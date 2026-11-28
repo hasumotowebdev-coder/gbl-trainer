@@ -1,13 +1,13 @@
 # GBL Trainer 基本設計書
 
-版：1.4 / 2026-11-28（Phase 4期限自動採点改善）。要件定義書と併読する。
+版：1.5 / 2026-11-29（Phase 5ローカル更新・履歴/設定・変更技）。要件定義書と併読する。
 
 ## 1. 構成
-静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、GitHub Actionsによる手動更新・デプロイ。アプリの配信・実行にReact、Node.jsサーバー、DB、Service Workerは不要。CIのJavaScriptテストにはsetup-node@v6で指定したNode.js 24系を使い、実際の版をログへ出力する。ルートの最小package.jsonのtype: moduleで.jsをES Modulesとして解釈し、実験的オプションを使用しない。npm依存・インストール・ビルド処理は追加しない。package.jsonはapp/の外に置き、Pages成果物へ含めない。開発用のテストツール追加は必要性を報告して承認を得る。
+静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、Codexによるローカル更新とGitHub Actionsによるユーザーの手動デプロイ。アプリの配信・実行にReact、Node.jsサーバー、DB、Service Workerは不要。CIのJavaScriptテストにはsetup-node@v6で指定したNode.js 24系を使い、実際の版をログへ出力する。ルートの最小package.jsonのtype: moduleで.jsをES Modulesとして解釈し、実験的オプションを使用しない。npm依存・インストール・ビルド処理は追加しない。package.jsonはapp/の外に置き、Pages成果物へ含めない。開発用のテストツール追加は必要性を報告して承認を得る。
 
 ```mermaid
 flowchart TD
-  P[PvPoke・個別確認済み日本語名対応表] --> U[手動起動の更新Workflow]
+  P[PvPoke・個別確認済み日本語名対応表] --> U[Codex・ローカルPython]
   U --> V[生成・検証・テスト]
   V --> R[GitHubリポジトリ]
   R --> D[Pagesデプロイ]
@@ -67,7 +67,7 @@ QUESTION表示完了時に単調増加時計（performance.now）で期限を設
 
 期限到達時は保持入力を自動採点する。入力済み数値が一致ならcorrect、不一致ならincorrect、未入力だけtimeout。期限以降の編集・削除・クリアは採点前に拒否し、遅いsubmitの引数で保持値を置換しない。UIは1操作でperformance.nowを1回読み、編集前の期限判定と編集受理に同じ時刻を使う。セッション側もsetInput/submitで期限を確認するため、タイマーが遅延しても直前の受理値を確定できる。
 
-手動・自動は共通の採点処理で、状態を先にFEEDBACKへ遷移し二重採点を防ぐ。正解0.5秒、不正解・未入力時間切れは設定2/3/5秒（初期3秒）後に自動遷移する。表示中は入力無効。非表示中も期限は進行し、復帰時に期限超過なら保持入力を同じ規則で1回だけ採点する。フィードバック表示時間は採点処理時刻から確保し、非表示中の次問遷移を止める。次問表示後に新たに計時し、未表示問題を連続消化しない。画面離脱・終了時はタイマーを解除する。Phase 4ではセッション内だけに結果を記録し、累積保存はPhase 5対象。
+手動・自動は共通の採点処理で、状態を先にFEEDBACKへ遷移し二重採点を防ぐ。正解0.5秒、不正解・未入力時間切れは設定2/3/5秒（初期3秒）後に自動遷移する。表示中は入力無効。非表示中も期限は進行し、復帰時に期限超過なら保持入力を同じ規則で1回だけ採点する。フィードバック表示時間は採点処理時刻から確保し、非表示中の次問遷移を止める。次問表示後に新たに計時し、未表示問題を連続消化しない。画面離脱・終了時はタイマーを解除する。Phase 4ではセッション内だけに結果を記録し、累積保存はPhase 5でlocalStorageへ実装。
 
 ## 6. 保存・集計
 | キー | 用途 |
@@ -92,10 +92,10 @@ gbl-trainer/
   app/css/style.css
   app/js/{app,auth,quiz,timer,storage,settings,data}.js
   app/data/{moves,moves_previous,changed_moves}.json
-  scripts/{update_data,validate_data}.py
+  scripts/{update_data,production_data,pages}.py
   data/{move_names_ja,seasons}.json
   tests/
-  .github/workflows/{deploy,update_data}.yml
+  .github/workflows/deploy.yml
 ```
 `app.js` は画面・状態制御、`quiz.js` は純粋な問題生成・採点、`timer.js` は期限管理、`storage.js` は履歴・リセット、`settings.js` は設定検証、`data.js` は取得・整合性検証、`auth.js` は閲覧抑止。Pagesにはapp/のみ配信する。相対URL使用。公開時のJSONは通常キャッシュに留意し、起動時再検証・必要に応じてcache bustingを行う。複数ファイルの版不一致時は出題せず再取得を案内する。
 
@@ -109,7 +109,7 @@ Phase 3は基本クイズ・簡易認証、初期値と最低限のタイマー�
 
 Phase 4でloadDataを正式マスター専用へ切り替えた。release.jsonをno-storeで取得し、moves.json・moves_previous.json・changed_moves.jsonのSHA-256と版・シーズンを検証してから出題する。検証失敗時は開始不可とし、人工データへ戻さない。シーズン・更新日時・取得日をホームで表示し、出典・採用SHA・許諾文をcredits.htmlから確認できる。人工フィクスチャはtests/fixturesへ移し、アプリの配信対象から外す。
 
-生成はscripts/production_data.py、配信物検査とアセット版付けはscripts/pages.pyに分離する。生成は固定SHA原本のハッシュと独立名称表を検証し、既存出力を上書きしない新規候補ディレクトリへ全ファイルを出力する。全検証後にアプリへ配置する。初回previousはnull、changesとquestionMigrationsは空。将来の差分・履歴移行・シーズン更新処理はPhase 5へ残す。
+生成はscripts/production_data.py、配信物検査とアセット版付けはscripts/pages.pyに分離する。生成は固定SHA原本のハッシュと独立名称表を検証し、既存出力を上書きしない新規候補ディレクトリへ全ファイルを出力する。全検証後にアプリへ配置する。初回previousはnull、changesとquestionMigrationsは空。Phase 5ではupdate_data.pyで差分・安定ID/移行・シーズン更新を実装。現在の正式データを変えず隔離試験する。
 
 デプロイ前にapp/の許可リストを検査し、HTML・全JSの相対import・CSS参照へ同一の内容ハッシュクエリを付与する。新しいHTMLから古いモジュールグラフを参照するキャッシュ混在を避ける。JSONはno-store・releaseハッシュ・版の一致で保護し、配信途中の混在は出題停止と再読み込み案内で扱う。Service Workerは使用しない。
 
