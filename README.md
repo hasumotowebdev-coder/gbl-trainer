@@ -20,8 +20,10 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 
 採用PvPoke SHAは`797820327642f49deb8e9706492090ccac680bc7`。次シーズン調整を含みません。通常技41 ID・ゲージ技103 ID、出題は41/100/117の258問です。セッションは初期20問・完全ランダム・3秒、正解0.5秒/不正解・時間切れ3秒。人工フィクスチャはtests/fixtures/phase3-demo-moves.jsonに分離しました。本番データの読込失敗時は出題を停止します。
 
-`python -m unittest discover -s tests -v`でPython試験、Node.jsが既にある環境では`node --experimental-default-type=module tests/phase4.node.mjs`でJavaScriptロジック試験を実行できます。ブラウザ試験にも同じロジック試験を含むため、ローカル開発のためにNode.jsを追加導入する必要はありません。原本依存の試験はresearch取得物がない環境では理由付きでスキップします。
+`python -m unittest discover -s tests -v`でPython試験、Node.jsが既にある環境では`node tests/phase4.node.mjs`でJavaScriptロジック試験を実行できます。ブラウザ試験にも同じロジック試験を含むため、ローカル開発のためにNode.jsを追加導入する必要はありません。原本依存の試験はresearch取得物がない環境では理由付きでスキップします。
 
 コミット・pushはユーザーが手動で行います。今回はステージング・Workflow実行・公開を行っていません。research/、旧名称調査原本、ローカル環境情報、秘密情報、キャッシュはGit対象外。Pages artifactはapp/の許可済み14ファイルだけです。
 
 簡易ログインは本物の認証ではありません。PublicリポジトリとPagesは第三者も取得可能です。個人利用の意図と実際の配布範囲を公開前に確認してください。名称表の用途限定は、権利者の包括的再配布許諾取得を意味しません。詳細はデータ利用方針を参照してください。
+
+CIのJavaScript試験はactions/setup-node@v6でNode.js 24系を指定し、node --versionをログへ出力します。ルートのpackage.jsonはprivateとtype: moduleのみで、npm依存・npm install・実験的オプションは不要です。ローカルで同じ試験を実行する場合はNode.js 24系を使用してください。

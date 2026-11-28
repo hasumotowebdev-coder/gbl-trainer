@@ -22,12 +22,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Show Node.js version
+        run: node --version
       - name: Validate reviewed data and run Python tests
         run: |
           python scripts/production_data.py validate --require-current-season
           python -m unittest discover -s tests -v
       - name: Run synthetic and production JavaScript logic tests
-        run: node --experimental-default-type=module tests/phase4.node.mjs
+        run: node tests/phase4.node.mjs
       - name: Inspect app and version browser assets
         run: python scripts/pages.py --prepare
       - uses: actions/upload-pages-artifact@v4

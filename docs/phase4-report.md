@@ -120,3 +120,34 @@ licenses/pvpoke-MIT.txt
 対象シーズンの期限は2026-12-01T21:00:00Z（日本時間12月2日06:00）未満。初回公開が遅れた場合はWorkflowの期間検証で停止する。日程・対象を報告して方針を決め、勝手にDaydream Destinationsを反映しない。
 
 ローカル起動はpages-guide.mdの手順に従う。今回確認用の一時サーバーは作業終了時に停止するため、必要なら同手順で再起動する。Phase 4完全完了とPhase 5開始の判断は、実公開とスマホ・PC確認後の別途レビューに残す。
+
+## 初回デプロイ失敗の修正（2026-11-28）
+
+対象コミットは869f556ed63ef19f58ab222b28b6f1bd5f526c91。[実行46152198377](https://github.com/hasumotowebdev-coder/gbl-trainer/actions/runs/46152198377)について、ユーザー提供のログでは本番検証成功、Python18成功/4想定スキップの後、JavaScriptテスト起動が`node: bad option: --experimental-default-type=module`で終了し、artifact検査以降とdeployはスキップされた。この実行ログは今回こちらから独立取得していない。以前の本文にある「Workflow未実行」は当初の作業時点の記録であり、ユーザーによる今回の実行と区別する。
+
+開始時の作業ツリー・ステージは空、HEADは上記対象コミット。原因はテスト用Node.jsの版を指定せず、ランナーのnodeに実験的オプションを渡していたこと。エラーから版番号そのものは断定しない。Actions自身を動かすNodeと、runコマンドから呼ぶnodeの版は同一とは限らないため、テスト用環境を明示する。
+
+変更は次の6ファイルだけで、app/、技マスター、出題仕様、テスト内容、公開成果物14ファイルは変更しない。
+
+- .github/workflows/deploy.yml：公式actions/setup-node@v6、node-version: '24'、package-manager-cache: falseを追加。node --versionをログへ出力し、JavaScript試験コマンドを`node tests/phase4.node.mjs`へ変更。
+- package.json：ルートへprivate=trueとtype=moduleだけを追加。.mjsのテスト入口と、そこからimportするapp/js/*.jsをES Modulesとして解釈する。依存パッケージ、scripts、npmインストール、lockfileは追加しない。app/外なのでPagesには配信しない。
+- README.md、docs/pages-guide.md：新コマンド、Node.js 24系、修正後コミットからの新規手動実行を記載。
+- docs/design.md：ブラウザアプリの実行環境とCIのNode.js環境を区別し、ES Modules設定を追記。
+- docs/phase4-report.md：本節。
+
+採用根拠：[setup-node@v6公式README](https://github.com/actions/setup-node/tree/v6)はNodeの明示指定と24系の使用例、不要なパッケージキャッシュの無効化を案内している。[Node.js公式Packages仕様](https://nodejs.org/api/packages.html#type)に従い、.mjsはES Modules、最も近い親package.jsonにtype: moduleがある.jsもES Modulesとして扱う。24系の具体的なパッチ版は実行時に解決されるため、再実行のnode --versionログを実際の使用版として記録する。
+
+修正後のローカル検証：
+
+| 検証 | 結果 |
+|---|---|
+| Python全試験 | 22/22成功（原本のあるローカル環境）。fresh checkoutでは18成功/4想定スキップ |
+| 本番データ検証・期間検証 | 成功、144技ID・258問 |
+| JavaScriptテスト入口 | Node REPLでtests/phase4.node.mjs自体をimportし、既存人工11＋正式6の全17項目成功。実験的オプションは使用していない |
+| Node.js 24 CLIでの同一コマンド | 未実行。PATHおよび確認した標準インストール先にNode CLIがなく、追加インストールはしていない。REPLでの成功をNode 24 CLI/Actions実行成功とは扱わない |
+| 公開成果物 | scripts/pages.pyの14ファイル検査成功。app/の差分なし |
+| Git差分 | diff --check成功。ステージは空 |
+
+再デプロイ手順：ユーザーが6ファイルをレビューし、手動コミット・push後、ActionsのDeploy reviewed app to Pagesからmainを選びRun workflowで新規実行する。旧実行のRe-run jobsは旧コミットを再実行するため、修正反映の確認には使わない。[GitHub公式の再実行仕様](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)参照。Node版表示、JS17試験、成果物検査、アップロード、deployの成功後、公開URLでスマホ/PCを確認する。
+
+ステージング、コミット、push、Workflow実行、デプロイ、GitHub設定変更は今回も未実施。Phase 5には着手していない。次季開始の期間検証は維持し、Phase 4全体は実デプロイと公開先のスマホ/PC確認まで未完了。

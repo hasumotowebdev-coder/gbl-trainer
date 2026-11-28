@@ -41,7 +41,9 @@ python scripts/production_data.py validate --folder research/phase4/new-candidat
 5. 公開が別途承認された後、Actions → Deploy reviewed app to Pages → Run workflowでmainを選択して実行する。pushやPRでは実行されない。
 6. Workflowの検証・artifact一覧・deploy結果を確認し、公開URLをPCとスマホSafariで確認する。実URL：`https://hasumotowebdev-coder.github.io/gbl-trainer/`（今回は未公開・未確認）。
 
-WorkflowはGitHub公式のcheckout@v6、setup-python@v6、upload-pages-artifact@v4、configure-pages@v5、deploy-pages@v4を使用する。buildはcontents:readだけ、deployはpages:write/id-token:writeだけ。mainと指定リポジトリのworkflow_dispatchのみを許可する。Pagesの有効化はユーザー設定に任せ、configure-pagesのenablement=falseとする。設定不備なら自動で設定変更せず失敗する。
+WorkflowはGitHub公式のcheckout@v6、setup-python@v6、setup-node@v6、upload-pages-artifact@v4、configure-pages@v5、deploy-pages@v4を使用する。setup-nodeはnode-version: '24'とpackage-manager-cache: falseを指定し、node --versionをログへ出力する。24系のパッチ版は取得時の解決結果をログで確認する。JavaScript試験はnode tests/phase4.node.mjsで実行し、ルートのpackage.jsonのtype: moduleにより.jsもES Modulesとして解釈する。npm依存・npm install・実験的オプションは使用しない。buildはcontents:readだけ、deployはpages:write/id-token:writeだけ。mainと指定リポジトリのworkflow_dispatchのみを許可する。Pagesの有効化はユーザー設定に任せ、configure-pagesのenablement=falseとする。設定不備なら自動で設定変更せず失敗する。
+
+初回実行869f556の失敗後は、今回の修正（Workflowとルートpackage.jsonを含む）をユーザーがレビューして手動でコミット・pushし、新しいmainを対象にRun workflowで新規実行する。失敗した旧実行のRe-run jobsでは旧コミットのWorkflowが使われるため、修正は取り込まれない。Node.jsの版、JavaScript全17項目、成果物検査、artifactアップロード、deployの順に成功を確認し、公開URLをスマホ・PCで確認する。
 
 公開前にPython検証・テスト、JavaScriptロジック試験、app/の14ファイル許可リストと秘密情報パターン検査を実行する。全モジュール/CSSを同一内容ハッシュのクエリで参照するようランナー内だけで加工し、app/のみartifactへアップロードする。研究データ・tests・生成用data/はartifactに含めない。artifact保持は1日。自動コミット・データ取得・データ更新処理はない。
 

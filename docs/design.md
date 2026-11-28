@@ -3,7 +3,7 @@
 版：1.3 / 2026-11-28（Phase 4初回本番データ・公開準備）。要件定義書と併読する。
 
 ## 1. 構成
-静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、GitHub Actionsによる手動更新・デプロイ。React、Node.jsの実行環境、DB、サーバー、Service Workerは不要。開発用のテストツール追加は必要性を報告して承認を得る。
+静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、GitHub Actionsによる手動更新・デプロイ。アプリの配信・実行にReact、Node.jsサーバー、DB、Service Workerは不要。CIのJavaScriptテストにはsetup-node@v6で指定したNode.js 24系を使い、実際の版をログへ出力する。ルートの最小package.jsonのtype: moduleで.jsをES Modulesとして解釈し、実験的オプションを使用しない。npm依存・インストール・ビルド処理は追加しない。package.jsonはapp/の外に置き、Pages成果物へ含めない。開発用のテストツール追加は必要性を報告して承認を得る。
 
 ```mermaid
 flowchart TD
