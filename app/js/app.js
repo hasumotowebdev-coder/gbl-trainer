@@ -69,7 +69,7 @@ export async function mountApp(doc = document, options = {}) {
     updateInput();
   }
   function renderResult() {
-    ticker.stop(); const result = session.results(); show('result');
+    ticker.stop(); history.completeSession(mode,session); const result = session.results(); show('result');
     byId('result-accuracy').textContent = `${result.accuracy.toFixed(0)}%`;
     byId('result-correct').textContent = `${result.correct} / ${result.count}`;
     byId('result-incorrect').textContent = `${result.incorrect}問`;
@@ -94,7 +94,7 @@ export async function mountApp(doc = document, options = {}) {
   function start(nextMode) {
     stop(); mode = nextMode;
     const config=settings.value;
-    session = new QuizSession(generateQuestions(data.pools, mode, config.count, options.random),config);
+    session = new QuizSession(generateQuestions(data.pools, mode, {random:options.random,reviewIds:history.reviewCandidates(mode)}),config);
     renderQuestion(); ticker.start();
   }
   function enter(key) {
@@ -150,7 +150,7 @@ export async function mountApp(doc = document, options = {}) {
       : '出典：自作の人工フィクスチャ · シーズン：練習用';
     for (const button of modeButtons) button.disabled = button.dataset.mode==='changed' && !data.pools.changed?.length;
     byId('changed-reason').textContent=data.pools.changed?.length ? `前シーズンから変更された${data.pools.changed.length}問` : '変更技はありません（初回データ、または前シーズンとの差分なし）。';
-    byId('session-settings').textContent=`${settings.value.count}問 · 1問${settings.value.limitMs/1000}秒 · 完全ランダム`;
+    byId('session-settings').textContent=`20問固定・ランダム15問＋復習最大5問 · 1問${settings.value.limitMs/1000}秒`;
     byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問`;
     if (auth.loggedIn) show('home');
     refreshStorage();

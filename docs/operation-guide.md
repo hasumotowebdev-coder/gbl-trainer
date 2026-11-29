@@ -117,7 +117,7 @@ localStorageキーはgbl-trainer:history:v1とgbl-trainer:settings:v1。ホー�
 
 Python 3でscripts/serve_local.py --tests --base-path /gbl-trainerを起動し、/__tests__/phase3.htmlを開く。人工masterを使ったseasonId/historyEpoch変更、統合/分割、設定維持、再初期化後保持の試験を実行できる。実localStorageを使う試験は対象2キーを退避・復元する。app/dataを人工masterで上書きしない。
 
-通常利用では1問回答して再読み込みし、累計が保持されることを確認する。設定UIはPhase 7対象。Phase 5ではcount=10/20/50、limitMs=3000/5000/10000/15000、incorrectMs=2000/3000/5000、order=randomの保存・復元を実装済み。確認が必要なら開発者ツールの該当設定キーを上記の有効なJSONへ変更してリロードする。無関係なlocalStorageキーを消さない。
+通常利用では1問回答して再読み込みし、累計が保持されることを確認する。復習候補は20問を最後まで完了して結果画面へ進んだときだけ登録する。設定はcount=20固定・order=reviewへ正規化し、limitMs=3000/5000/10000/15000、incorrectMs=2000/3000/5000の保存・復元を維持する。出題数・出題順の選択UIは廃止。時間設定の確認が必要なら開発者ツールの該当キーを有効なJSONへ変更してリロードする。無関係なlocalStorageキーを消さない。
 
 採点済みfeedbackオブジェクトを1回だけ保存し、自動正解/誤答は通常カウンター、未入力だけtimeoutへ加算する。自動回答時間は制限時間、手動はperformance.nowによる実時間。保存不能は警告してメモリで続行し、破損や移行欠損は保存物を上書きせず警告する。別タブから新しい版の履歴を巻き戻さない。同じ版での複数タブ同時学習の完全な競合解決は保証しない。
 

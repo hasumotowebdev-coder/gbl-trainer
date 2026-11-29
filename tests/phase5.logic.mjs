@@ -48,7 +48,7 @@ export async function runLearningTests(onResult=()=>{}) {
       createHistory(migrationFixture(),()=>disk).record(answer());
       const m=JSON.parse(JSON.stringify(migrationFixture().master)); if(change==='season') m.seasonId='NEW'; else m.historyEpoch++;
       const h=createHistory(prepareData(m),()=>disk); equal(h.summary().attempts,0); assert(h.resetReason);
-      equal(createSettings(()=>disk).value,{count:10,limitMs:5000,incorrectMs:2000,order:'random'});
+      equal(createSettings(()=>disk).value,{count:20,limitMs:5000,incorrectMs:2000,order:'review'});
     }
   });
   await test('P5: 名称訂正で同じIDの履歴を維持',()=>{
@@ -79,13 +79,13 @@ export async function runLearningTests(onResult=()=>{}) {
   });
   await test('P5: 設定保存/復元・不正値初期化・保存不能警告',()=>{
     const disk=memoryStorage(); disk.setItem(SETTINGS_KEY,JSON.stringify({count:50,limitMs:10000,incorrectMs:5000}));
-    equal(createSettings(()=>disk).value.count,50); disk.setItem(SETTINGS_KEY,'broken'); equal(createSettings(()=>disk).value.count,20);
+    equal(createSettings(()=>disk).value.count,20); disk.setItem(SETTINGS_KEY,'broken'); equal(createSettings(()=>disk).value.count,20);
     assert(createSettings(()=>{throw new Error('denied');}).warning);
   });
   await test('P5: 変更技プールはID一意・通常と同じ履歴・空プール拒否',()=>{
     const data=migrationFixture(), disk=memoryStorage();
     const pools={...data.pools,changed:[data.pools.fast[0],data.pools.charged[0]]};
-    const questions=generateQuestions(pools,'changed',20); assert(questions.every(q=>pools.changed.includes(q)));
+    const questions=generateQuestions(pools,'changed'); assert(questions.every(q=>pools.changed.includes(q)));
     const h=createHistory({...data,pools},()=>disk); h.record(answer(questions[0].questionId)); equal(h.summary().attempts,1);
     let rejected=false;try{generateQuestions({...pools,changed:[]},'changed');}catch{rejected=true;}assert(rejected);
   });

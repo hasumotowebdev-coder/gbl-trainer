@@ -1,6 +1,6 @@
 # GBL Trainer データ仕様書
 
-版：1.5 / 2026-11-29（Phase 5ローカル更新・安定ID/移行）。旧phase2_probe.pyの外部翻訳JSON経路は本番に使わない。初回固有の検証を残し、将来版は汎用契約で検証する。
+版：1.6 / 2026-11-29（直近3完了セッションの復習履歴を追加）。正式JSON4ファイルは変更せず、localStorage契約を後方互換拡張する。
 
 ## 1. 入力データと検証事項
 PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。毎回先端SHAを一度解決し、ランキングと技性能の両方を同一SHAのraw URLから取得し、URL・SHA・取得日時・ハッシュを記録する。
@@ -102,7 +102,15 @@ schemaVersion 1は未公開の初期契約として上記項目を含める。�
 
 changes要素に現行questionIdを付ける。差分はグループ統合前の技IDで計算するため、同名同値の別技が新規対象になった場合や、グループ内の一部だけ性能が変わった場合も検出する。出題時にquestionIdで重複排除し、グループに紐づく全変更理由を保持する。通常クイズと変更技クイズは同じ履歴を使う。履歴リセット用の直前公開版比較と、変更技出題用の前シーズン比較を混同しない。
 
+## 3.1 復習用完了セッションとローカル履歴
+
+正式データ4ファイルの形式・値・版は今回変更しない。history:v1へ後方互換のreviewSessionsを追加する。5モードの配列を持ち、各配列の最新3要素はsessionId（非空一意）、completedAt（完了日時）、wrongQuestionIds（誤答・未入力時間切れの一意なquestionId）。空の誤答配列の完了も1セッションで、中断は追加しない。
+
+既存のquestions累積と同じseasonId/historyEpoch/dataVersionで管理する。旧履歴でreviewSessionsがない場合は累積を維持したまま空から開始する。全リセットでは両者を初期化し、設定は維持。questionMigrationsの各from/to版で累積と復習IDを同時に移行し、保存済みdataVersionによって再適用を防ぐ。削除はnullで除外、分割は1子へ、統合は重複IDを一意化。現在の対象モードに存在しないIDは復習候補にしない。
+
+復習部分の形式破損・重複セッションID・不正な移行IDは復習を空にして警告し、読める累積値は残す。履歴全体が読めない場合は保存物を上書きしない。settings:v1のcount/orderは20/reviewへ正規化し、limitMs/incorrectMsは既存の許可値を維持する。履歴スキーマ版は1のまま、既存累積履歴との互換性を保つ。
 ## 4. シーズン更新
+
 ユーザーがCodexへ更新を指示し、Codexがローカルで公式シーズン・PvPoke反映・名称を調査してPythonスクリプトを実行する。詳細はoperation-guide.md。データ更新専用Workflowとブラウザ管理画面は作らない。data/seasons.jsonのseasonId・公式GBL startsAt・公式URL/checkedAtを使い、未知/未来/過去シーズンを通常更新として拒否する。ユーザーの手動コミット/push後に既存Pages Workflowを手動実行する。
 
 初回公開対象はTwilight Trails。公式GBL開始は2026-09-08T20:00:00Z。次のDaydream Destinationsは2026-12-01T21:00:00Z（日本時間12月2日06:00）。出典はPhase 2レポート記載の公式GBL記事、確認日2026-11-28。登録名は識別子案`twilight-trails-2026`/`daydream-destinations-2026`とし、実装時に上記レジストリへ正式登録する。ゲーム内シーズンの現地10時開始ではなくGBL開始を使う。

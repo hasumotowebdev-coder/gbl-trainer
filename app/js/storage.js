@@ -1,4 +1,7 @@
 export const HISTORY_KEY = 'gbl-trainer:history:v1';
+export const REVIEW_MODES=Object.freeze(['fast','charged','calc','mixed','changed']);
+const emptyReviews=()=>Object.fromEntries(REVIEW_MODES.map(mode=>[mode,[]]));
+const completedSessions=new WeakSet();
 const fields=['attempts','correctCount','incorrectCount','timeoutCount','totalResponseTimeMs'];
 const clone=value=>JSON.parse(JSON.stringify(value));
 const emptyRow=type=>({questionType:type,attempts:0,correctCount:0,incorrectCount:0,timeoutCount:0,totalResponseTimeMs:0,lastAnsweredAt:null});
@@ -11,9 +14,31 @@ function validRow(row) {
 export function createHistory(data, getStorage = () => globalThis.localStorage, clock = () => new Date().toISOString()) {
   const {master,pools}=data, version=master.dataVersion || 1, epoch=master.historyEpoch || 1;
   const questions=new Map(Object.values(pools).flat().map(q=>[q.questionId,q]));
-  const fresh=()=>({schemaVersion:1,seasonId:master.seasonId,historyEpoch:epoch,dataVersion:version,questions:{}});
+  const modeIds=Object.fromEntries(REVIEW_MODES.map(mode=>[mode,new Set((mode==='mixed' ? ['fast','charged','calc'].flatMap(type=>pools[type] || []) : pools[mode] || []).map(q=>q.questionId))]));
+  const fresh=()=>({schemaVersion:1,seasonId:master.seasonId,historyEpoch:epoch,dataVersion:version,questions:{},reviewSessions:emptyReviews()});
   let state=fresh(), warning='', resetReason='', persistent=true;
   const recorded=new WeakSet();
+  const completed=completedSessions;
+  function readReviews(value) {
+    if(value===undefined) return emptyReviews(); // Backward compatible cumulative history.
+    if(!value || typeof value!=='object' || Array.isArray(value) || Object.keys(value).some(k=>!REVIEW_MODES.includes(k))) throw new Error('invalid review history');
+    const ids=new Set();
+    return Object.fromEntries(REVIEW_MODES.map(mode=>{
+      const sessions=value[mode] ?? [];
+      if(!Array.isArray(sessions)) throw new Error('invalid review sessions');
+      const normalized=sessions.map(entry=>{
+        if(!entry || typeof entry.sessionId!=='string' || !entry.sessionId || ids.has(entry.sessionId) ||
+            typeof entry.completedAt!=='string' || !Number.isFinite(Date.parse(entry.completedAt)) ||
+            !Array.isArray(entry.wrongQuestionIds) || entry.wrongQuestionIds.some(id=>typeof id!=='string' || !id)) throw new Error('invalid review session');
+        ids.add(entry.sessionId);
+        return {...entry,wrongQuestionIds:[...new Set(entry.wrongQuestionIds)]};
+      });
+      return [mode,normalized.slice(-3)];
+    }));
+  }
+  function pruneReviews() {
+    for(const mode of REVIEW_MODES) state.reviewSessions[mode]=state.reviewSessions[mode].map(entry=>({...entry,wrongQuestionIds:entry.wrongQuestionIds.filter(id=>modeIds[mode].has(id))}));
+  }
   function persist() {
     if(!persistent) return;
     try {
@@ -37,6 +62,8 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
         resetReason='シーズンまたは正解数値の更新により学習履歴を初期化しました。設定は維持しています。';
       } else {
         state=clone(saved);
+        try {state.reviewSessions=readReviews(saved.reviewSessions);}
+        catch {state.reviewSessions=emptyReviews();warning='復習履歴が破損しているため初期化しました。累積学習履歴は維持しています。';}
         while(state.dataVersion<version) {
           const step=(master.questionMigrations || []).find(s=>s.fromDataVersion===state.dataVersion);
           if(!step || step.toDataVersion!==state.dataVersion+1) throw new Error('missing migration chain');
@@ -53,8 +80,16 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
             next[target]=merged;
           }
           state.questions=next; state.dataVersion=step.toDataVersion;
+          try {
+            for(const mode of REVIEW_MODES) state.reviewSessions[mode]=state.reviewSessions[mode].map(entry=>({...entry,wrongQuestionIds:[...new Set(entry.wrongQuestionIds.map(id=>{
+              if(id.startsWith('calc:')) return id;
+              if(!routes.has(id)) throw new Error('missing review migration');
+              return routes.get(id);
+            }).filter(id=>id!==null))]}));
+          } catch {state.reviewSessions=emptyReviews();warning='復習履歴の移行情報が不正なため復習履歴だけを初期化しました。';}
         }
         state.questions=Object.fromEntries(Object.entries(state.questions).filter(([id,row])=>questions.has(id) && questions.get(id).questionType===row.questionType));
+        pruneReviews();
       }
     }
   } catch {
@@ -64,6 +99,22 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
   return {
     get warning(){return warning;}, get resetReason(){return resetReason;},
     snapshot:()=>clone(state),
+    reviewCandidates(mode) {
+      if(!REVIEW_MODES.includes(mode)) throw new Error('invalid review mode');
+      return [...new Set(state.reviewSessions[mode].flatMap(entry=>entry.wrongQuestionIds))].filter(id=>modeIds[mode].has(id));
+    },
+    completeSession(mode,session) {
+      if(!REVIEW_MODES.includes(mode)) throw new Error('invalid review mode');
+      if(session.state!=='RESULT' || !Array.isArray(session.answers) || session.answers.length!==20 || session.questions.length!==20) return false;
+      if(completed.has(session) || REVIEW_MODES.some(key=>state.reviewSessions[key].some(entry=>entry.sessionId===session.sessionId))) return false;
+      if(typeof session.sessionId!=='string' || !session.sessionId || session.answers.some((answer,i)=>!modeIds[mode].has(answer.questionId) ||
+          answer.questionId!==session.questions[i].questionId || !['correct','incorrect','timeout'].includes(answer.outcome))) throw new Error('invalid completed session');
+      const entry={sessionId:session.sessionId,completedAt:clock(),wrongQuestionIds:[...new Set(session.answers.filter(answer=>answer.outcome!=='correct').map(answer=>answer.questionId))]};
+      if(!Number.isFinite(Date.parse(entry.completedAt))) throw new Error('invalid completion date');
+      completed.add(session);
+      state.reviewSessions[mode]=[...state.reviewSessions[mode],entry].slice(-3);
+      persist(); return true;
+    },
     summary() {
       const total=Object.values(state.questions).reduce((acc,row)=>{for(const k of fields) acc[k]+=row[k]; return acc;},emptyRow('fast'));
       return {...total,accuracy:total.attempts ? total.correctCount/total.attempts*100 : 0,averageMs:total.attempts ? total.totalResponseTimeMs/total.attempts : 0};

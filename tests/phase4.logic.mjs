@@ -41,7 +41,7 @@ export async function runProductionTests(bundle, digest, onResult = () => {}) {
   });
   await test('P4: 正式データ4モードで20問生成・全問正解で結果', () => {
     for (const mode of ['fast','charged','calc','mixed']) {
-      const session = new QuizSession(generateQuestions(data.pools, mode, 20));
+      const session = new QuizSession(generateQuestions(data.pools, mode));
       for (let i = 0; i < 20; i++) { session.arm(i * 1000); session.submit(String(session.current.answer), i * 1000 + 1); session.tick(i * 1000 + 501, true); }
       assert(session.state === 'RESULT' && session.results().correct === 20);
     }

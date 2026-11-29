@@ -35,16 +35,16 @@ await test('T-03: 切り上げ35/9=4・40/8=5・45/13=4、数値ペア一意', (
   for (const [cost, gain, answer] of [[35,9,4],[40,8,5],[45,13,4]]) equal(data.pools.calc.find(q => q.questionId === `calc:${cost}:${gain}`).answer, answer);
   equal(new Set(data.pools.calc.map(q => q.questionId)).size, 16);
 });
-await test('T-04: 10/20/50問で種別差最大1、20問の余り配分が固定されない', () => {
+await test('T-04: 20問固定で7/7/6、6問の種類が固定されない', () => {
   const signatures = new Set();
-  for (const n of [10,20,50]) for (let seed = 1; seed <= 100; seed++) {
+  for (let seed = 1; seed <= 100; seed++) {
     let x = seed; const random = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
     // Warm up small consecutive seeds before using them for the first shuffle.
     for (let i=0; i<16; i++) random();
-    const qs = generateQuestions(data.pools, 'mixed', n, random); equal(qs.length,n);
+    const qs = generateQuestions(data.pools, 'mixed', {random}); equal(qs.length,20);
     const counts = ['fast','charged','calc'].map(type => qs.filter(q => q.questionType === type).length);
     assert(Math.max(...counts)-Math.min(...counts) <= 1);
-    if (n === 20) signatures.add(JSON.stringify(counts));
+    signatures.add(JSON.stringify(counts));
   }
   equal(signatures.size,3);
 });
@@ -107,7 +107,7 @@ await test('T-02/08: 自動正解/通常誤答/未入力時間切れの正答率
 });
 await test('T-08: 全4モードで20問を期限自動採点し結果集計', () => {
   for(const mode of ['fast','charged','calc','mixed']) {
-    const s=new QuizSession(generateQuestions(data.pools,mode,20));
+    const s=new QuizSession(generateQuestions(data.pools,mode));
     for(let i=0;i<20;i++) {
       const start=i*10000; s.arm(start); s.setInput(String(s.current.answer),start+2999);
       equal(s.state,'QUESTION'); s.tick(start+3000); equal(s.feedback.outcome,'correct'); s.tick(s.feedbackUntil);

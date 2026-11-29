@@ -8,17 +8,46 @@ export function shuffle(values, random = Math.random) {
   }
   return result;
 }
-export function generateQuestions(pools, mode, count = DEFAULTS.count, random = Math.random) {
-  if (!Number.isInteger(count) || count < 1 || ![...TYPES, 'mixed','changed'].includes(mode)) throw new Error('出題設定が不正です。');
-  let types;
-  if (mode === 'mixed') {
-    const extra = shuffle(TYPES, random).slice(0, count % 3);
-    types = shuffle(TYPES.flatMap(type => Array(Math.floor(count / 3) + Number(extra.includes(type))).fill(type)), random);
-  } else types = Array(count).fill(mode);
-  return types.map(type => {
-    if (!pools[type]?.length) throw new Error('問題プールが空です。');
-    return pools[type][Math.floor(random() * pools[type].length)];
-  });
+const uniqueQuestions = values => [...new Map(values.map(q => [q.questionId,q])).values()];
+function drawCycles(pool, count, random) {
+  if(count && !pool.length) throw new Error('問題プールが空です。');
+  const result=[];
+  while(result.length<count) result.push(...shuffle(pool,random).slice(0,count-result.length));
+  return result;
+}
+export function selectQuestionGroups(pools, mode, {random=Math.random,reviewIds=[]}={}) {
+  if(![...TYPES,'mixed','changed'].includes(mode)) throw new Error('出題設定が不正です。');
+  const types=mode==='mixed' ? TYPES : [mode];
+  const available=Object.fromEntries(types.map(type=>[type,uniqueQuestions(pools[type] || [])]));
+  if(types.some(type=>!available[type].length)) throw new Error('問題プールが空です。');
+  const quotas=mode==='mixed' ? Object.fromEntries(shuffle(TYPES,random).map((type,i)=>[type,i<2?7:6])) : {[mode]:20};
+  const index=new Map(Object.values(available).flat().map(q=>[q.questionId,q]));
+  const candidates=shuffle([...new Set(reviewIds)].map(id=>index.get(id)).filter(Boolean),random);
+  const review=[], used={...quotas};
+  for(const question of candidates) {
+    const type=mode==='mixed' ? question.questionType : mode;
+    if(review.length<5 && used[type]>0) {review.push(question);used[type]--;}
+  }
+  // Both draws use the full pool independently. Never exclude review IDs here.
+  const normal=types.flatMap(type=>drawCycles(available[type],used[type],random));
+  return {normal,review,quotas};
+}
+function avoidConsecutive(questions,random) {
+  if(!questions.some((q,i)=>i && questions[i-1].questionId===q.questionId)) return questions;
+  const buckets=new Map();
+  for(const q of questions) {if(!buckets.has(q.questionId)) buckets.set(q.questionId,[]); buckets.get(q.questionId).push(q);}
+  const result=[];
+  while(result.length<questions.length) {
+    const active=[...buckets.values()].filter(bucket=>bucket.length);
+    const alternatives=active.filter(bucket=>bucket[0].questionId!==result.at(-1)?.questionId);
+    const choices=shuffle(alternatives.length ? alternatives : active,random).sort((a,b)=>b.length-a.length);
+    result.push(choices[0].pop());
+  }
+  return result;
+}
+export function generateQuestions(pools, mode, options={}) {
+  const {normal,review}=selectQuestionGroups(pools,mode,options);
+  return avoidConsecutive(shuffle([...normal,...review],options.random || Math.random),options.random || Math.random);
 }
 
 export class QuizSession {
@@ -28,6 +57,7 @@ export class QuizSession {
     this.index = 0; this.state = 'QUESTION'; this.deadline = null; this.startedAt = null;
     this.feedbackUntil = null; this.answers = []; this.feedback = null;
     this.input = '';
+    this.sessionId=globalThis.crypto?.randomUUID?.() || `${Date.now()}-${++sessionSequence}-${Math.random().toString(36).slice(2)}`;
   }
   get current() { return this.questions[this.index]; }
   arm(now) {
@@ -78,3 +108,4 @@ export class QuizSession {
       averageMs: count ? this.answers.reduce((total,a) => total + a.responseTimeMs, 0) / count : 0 };
   }
 }
+let sessionSequence=0;
