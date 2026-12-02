@@ -1,9 +1,9 @@
 # GBL Trainer データ仕様書
 
-版：1.6 / 2026-11-29（直近3完了セッションの復習履歴を追加）。正式JSON4ファイルは変更せず、localStorage契約を後方互換拡張する。
+版：1.7 / 2026-12-02（2段階更新・選定元と性能元を分離）。schemaVersion=1の後方互換管理項目を追加。
 
 ## 1. 入力データと検証事項
-PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。毎回先端SHAを一度解決し、ランキングと技性能の両方を同一SHAのraw URLから取得し、URL・SHA・取得日時・ハッシュを記録する。
+PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。対象再選定時は採用SHAを固定し、ランキングと技性能を同一SHAのraw URLから取得する。性能のみ更新時は旧選定元を保持し、新性能SHAのmoves.jsonだけを取得する。各原本のURL・SHA・取得日時・ハッシュを記録する。
 
 - https://github.com/pvpoke/pvpoke
 - https://github.com/pvpoke/pvpoke/blob/master/src/data/rankings/all/overall/rankings-1500.json
@@ -20,7 +20,7 @@ PvPokeの公開リポジトリから通常スーパーリーグ総合ランキ�
 
 ### 性能・シーズンの採用確認基準
 
-性能の基準はPvPoke。同一SHAの対象150掲載件と全推奨技の性能を解決し、以下の根拠と確認範囲を記録する。
+性能の基準はPvPoke。更新方式に従う対象150掲載件と全推奨技の性能を解決し、以下の根拠と確認範囲を記録する。
 
 - 公式GBL開始日時と主要な技変更について、対応するPvPokeの変更後状態・増減方向との整合。
 - PvPokeの技・ランキングの更新履歴と採用SHAの時点。次季への先行反映を示す既知の差異がないこと。
@@ -32,7 +32,7 @@ PvPokeの公開リポジトリから通常スーパーリーグ総合ランキ�
 ## 2. 抽出・正規化
 1. score降順の安定ソートを行い、同点は元の配列順、先頭150掲載件を採用する。シャドウ・フォルム違いはPvPokeの掲載単位で保持し、同点の全件へ範囲を拡大しない。rating/editorScoreでは並べ替えない。
 2. 各掲載件のmovesetのみを抽出し、技IDの集合を作る。候補技一覧を出題対象へ加えない。同一技を複数掲載件が推奨してもマスターは1件とする。種別はmovesetの位置と性能の双方で検証する。
-3. 同一SHAの技性能と結合し、通常技はenergyGainを1回の獲得量、ゲージ技はenergyを正の消費量として採用する。通常のenergyとゲージのenergyGainは0であることを検証する。PvE値・EPT・ターン当たりの値は使わない。特殊技の性能を基礎技から補完しない。
+3. 対象再選定では同一SHA、性能更新では新性能SHAの技性能と結合し、通常技はenergyGainを1回の獲得量、ゲージ技はenergyを正の消費量として採用する。通常のenergyとゲージのenergyGainは0であることを検証する。PvE値・EPT・ターン当たりの値は使わない。特殊技の性能を基礎技から補完しない。
 4. 日本語名を結合。未解決のIDや欠損を黙って除外しない。
 5. 技ID順で安定ソート。推奨掲載件数は参考情報として数える（出題重みには使用しない）。
 6. 表示名と問題グループを下記に従って生成する。技ID数と問題グループ数を別集計する。41通常技/103ゲージ技/117割り算は検証時の観測値であり、固定値にしない。
@@ -93,6 +93,10 @@ app/data/release.jsonはmoves.json・moves_previous.json・changed_moves.jsonの
 | variantLabelJa | 技要素の任意項目。括弧を含めない識別語。通常は未設定。例：ギルガルド |
 | questionGroups | 上記契約の統合後の問題一覧。技マスターを置き換えず併存 |
 | questionMigrations | 旧questionIdから現行IDへの移行と適用dataVersion。回答複製不可 |
+| updateMode | season-energy / correction / targets。初回版は未設定 |
+| rankingEntries | 順序付き150掲載件のspeciesId/moveset |
+| selectionSource | 実採用ランキングの出典。sources[0]と一致 |
+| selectionProof | entriesSha256 / moveIdsSha256。掲載件と技ID集合の内容ハッシュ |
 
 schemaVersion 1は未公開の初期契約として上記項目を含める。旧research候補には新項目がないため本番マスターとしての流用不可。生成入力の出典・特殊対応の詳細はdata/move-names-ja.approved.jsonで保存し、公開JSONのsourcesには公開可能な出典・版のみを含める。
 
@@ -104,7 +108,7 @@ changes要素に現行questionIdを付ける。差分はグループ統合前の
 
 ## 3.1 復習用完了セッションとローカル履歴
 
-正式データ4ファイルの形式・値・版は今回変更しない。history:v1へ後方互換のreviewSessionsを追加する。5モードの配列を持ち、各配列の最新3要素はsessionId（非空一意）、completedAt（完了日時）、wrongQuestionIds（誤答・未入力時間切れの一意なquestionId）。空の誤答配列の完了も1セッションで、中断は追加しない。
+出題方式改善で追加したhistory:v1の契約：後方互換のreviewSessionsを追加する。5モードの配列を持ち、各配列の最新3要素はsessionId（非空一意）、completedAt（完了日時）、wrongQuestionIds（誤答・未入力時間切れの一意なquestionId）。空の誤答配列の完了も1セッションで、中断は追加しない。
 
 既存のquestions累積と同じseasonId/historyEpoch/dataVersionで管理する。旧履歴でreviewSessionsがない場合は累積を維持したまま空から開始する。全リセットでは両者を初期化し、設定は維持。questionMigrationsの各from/to版で累積と復習IDを同時に移行し、保存済みdataVersionによって再適用を防ぐ。削除はnullで除外、分割は1子へ、統合は重複IDを一意化。現在の対象モードに存在しないIDは復習候補にしない。
 
@@ -117,17 +121,19 @@ changes要素に現行questionIdを付ける。差分はグループ統合前の
 
 各実行で対象シーズンとPvPokeの反映状態を確認した証跡（対象SHA、確認日、公式変更点との照合、差異・判定）を記録する。未確認なら停止。次シーズンの開始を過ぎたら、Twilight Trailsを現行版として新規公開しない。初回リリースが間に合わない場合は実地試験の日程・対象をユーザーへ報告し、無断で差し替えない。
 
-シーズン切替時はランキングと性能を取得し直す。同一シーズンの訂正はランキング掲載件・推奨技IDの集合を維持し、既存対象の性能・名称だけ訂正する。未解決IDは停止し、再取得ランキングで対象をすり替えない。過去シーズンへの復旧は通常更新から分離し、個別指示で既知の正常版を復旧しつつhistoryEpochを巻き戻さない。
+シーズン開始はseason-energyで旧150掲載件・moveset・全技IDを固定し、新シーズンの性能のみ更新する。同季性能訂正はcorrectionで同じ固定範囲を使う。後日の別指示でtargetsを実行し、同一SHAのランキング・性能から上位150掲載件を再選定する。未解決IDは停止し、再取得ランキングで対象をすり替えない。過去シーズンへの復旧は通常更新から分離し、個別指示で既知の正常版を復旧しつつhistoryEpochを巻き戻さない。
 
 新シーズンでは旧マスターを前シーズン用に退避し、historyEpochを増加。同一シーズンでは既存問題の正解値が変わった場合のみhistoryEpochを増加する。名称・取得日時だけの変更では履歴リセットしない。変更技リストは前シーズンを基準に毎回再生成する。正解変更が元に戻った場合も更新ごとに世代を進めることで古い履歴を復活させない。
 
 正解変更の検出は直前正常公開版の既存moveIdごとに行う。グループ数・表示名・代表IDが同じでも1技のenergyGain/energyCostが変われば全履歴をリセットする。ユーザー設定は別保存して維持する。同一シーズン再更新でmoves_previous.jsonを更新しない。
 
+初回版にrankingEntriesがない場合、--original-snapshotの旧SHA・旧記録ハッシュを確認して復元する。候補だけにselection-origin.json原本を保存し、compare/applyでも旧ハッシュと150掲載件を再照合する。この原本は公開しない。性能のみ更新で技ID・分類・選定範囲が変われば停止。targets時の新規対象は名称を解決し、継続する問題IDを移行して履歴を維持する。
+
 ## 5. 検証・安全な反映
 
 Phase 5の実装契約：update_data.pyのfetch → candidate → compare → applyを分離する。ローカルのreview.jsonに現行4ファイルのbaseline、対象SHA、前後件数、リセット判定、差分ハッシュを記録する。applyはbaselineとレビュー指紋を再検証し、新規バックアップ・排他ロック・全候補の再検証後にディレクトリを切り替え、通常の例外時は旧ディレクトリへ復元する。詳細はoperation-guide.md。
 
-追加管理項目はrankingEntries（speciesId/movesetの150掲載件）、selectionSource（同季で固定する元選定の取得根拠）、seasonEvidence（seasonId/revision/checkedAt/decision/officialUrl/pvpokeUrl/note）、retiredQuestionIds。sourcesのランキング/性能は同一取得SHAとし、同季の選定元SHAは別記する。初回公開済みのschemaVersion=1にはこれらがないが、SHA固定の初回承認記録で検証できる。将来版は初回SHA/件数に固定せず、実際の根拠と汎用契約で検証する。
+追加管理項目はrankingEntries（speciesId/movesetの150掲載件）、selectionSource（実採用の元選定取得根拠、sources[0]と完全一致）、seasonEvidence（seasonId/revision/checkedAt/decision/officialUrl/pvpokeUrl/note）、retiredQuestionIds。sources[0]は選定に実使用したランキング、sources[1]は性能。seasonEvidence.revisionは性能SHAと一致する。updateModeはseason-energy/correction/targets。targetsでは両SHA同一、性能固定更新では異なるSHAを条件付き許容する。selectionProof.entriesSha256はencoded(rankingEntries)、moveIdsSha256はencoded(全対象IDの辞書順配列)のSHA-256。encodedはUTF-8・日本語非エスケープ・2空白インデントJSON＋末尾LF。rankingEntriesの150掲載件、各movesetの分類、対象ID集合、recommendedPokemonCountと証明ハッシュを検証する。初回公開済みのschemaVersion=1にはこれらがないが、SHA固定の初回承認記録で検証できる。将来版は初回SHA/件数に固定せず、実際の根拠と汎用契約で検証する。
 
 questionMigrationsは連続した更新ごとの配列。各要素はfromDataVersion、toDataVersion（+1）、mappings。mappingはfromQuestionId/toQuestionIdを持ち、削除先はnull。全旧グループを1回ずつ対応させ、統合先は複数可、分割元を複数先へ複製しない。新IDが廃止IDと衝突したら:v<dataVersion>を付ける。同じhistoryEpochのチェーンを累積保持し、変わる場合はリセットを優先する。
 

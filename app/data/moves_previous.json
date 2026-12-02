@@ -1,1 +1,2325 @@
-null
+{
+  "fastMoves": [
+    {
+      "moveId": "ACID",
+      "nameJa": "ようかいえき",
+      "nameEn": "Acid",
+      "energyGain": 8,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "AEGISLASH_CHARGE_PSYCHO_CUT",
+      "nameJa": "サイコカッター",
+      "nameEn": "Psycho Cut",
+      "energyGain": 6,
+      "recommendedPokemonCount": 1,
+      "variantLabelJa": "ギルガルド"
+    },
+    {
+      "moveId": "ASTONISH",
+      "nameJa": "おどろかす",
+      "nameEn": "Astonish",
+      "energyGain": 10,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "BITE",
+      "nameJa": "かみつく",
+      "nameEn": "Bite",
+      "energyGain": 4,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "BUBBLE",
+      "nameJa": "あわ",
+      "nameEn": "Bubble",
+      "energyGain": 11,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "CHARM",
+      "nameJa": "あまえる",
+      "nameEn": "Charm",
+      "energyGain": 8,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "CONFUSION",
+      "nameJa": "ねんりき",
+      "nameEn": "Confusion",
+      "energyGain": 14,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "DRAGON_BREATH",
+      "nameJa": "りゅうのいぶき",
+      "nameEn": "Dragon Breath",
+      "energyGain": 4,
+      "recommendedPokemonCount": 16
+    },
+    {
+      "moveId": "DRAGON_TAIL",
+      "nameJa": "ドラゴンテール",
+      "nameEn": "Dragon Tail",
+      "energyGain": 12,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "EMBER",
+      "nameJa": "ひのこ",
+      "nameEn": "Ember",
+      "energyGain": 9,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "FAIRY_WIND",
+      "nameJa": "ようせいのかぜ",
+      "nameEn": "Fairy Wind",
+      "energyGain": 9,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "FURY_CUTTER",
+      "nameJa": "れんぞくぎり",
+      "nameEn": "Fury Cutter",
+      "energyGain": 4,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "HEX",
+      "nameJa": "たたりめ",
+      "nameEn": "Hex",
+      "energyGain": 13,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "ICE_SHARD",
+      "nameJa": "こおりのつぶて",
+      "nameEn": "Ice Shard",
+      "energyGain": 10,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "INCINERATE",
+      "nameJa": "やきつくす",
+      "nameEn": "Incinerate",
+      "energyGain": 20,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "INFESTATION",
+      "nameJa": "まとわりつく",
+      "nameEn": "Infestation",
+      "energyGain": 12,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "LOCK_ON",
+      "nameJa": "ロックオン",
+      "nameEn": "Lock On",
+      "energyGain": 5,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "LOW_KICK",
+      "nameJa": "けたぐり",
+      "nameEn": "Low Kick",
+      "energyGain": 8,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "METAL_SOUND",
+      "nameJa": "きんぞくおん",
+      "nameEn": "Metal Sound",
+      "energyGain": 8,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "MUD_SHOT",
+      "nameJa": "マッドショット",
+      "nameEn": "Mud Shot",
+      "energyGain": 9,
+      "recommendedPokemonCount": 8
+    },
+    {
+      "moveId": "MUD_SLAP",
+      "nameJa": "どろかけ",
+      "nameEn": "Mud Slap",
+      "energyGain": 10,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "PECK",
+      "nameJa": "つつく",
+      "nameEn": "Peck",
+      "energyGain": 8,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "POISON_JAB",
+      "nameJa": "どくづき",
+      "nameEn": "Poison Jab",
+      "energyGain": 7,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "POISON_STING",
+      "nameJa": "どくばり",
+      "nameEn": "Poison Sting",
+      "energyGain": 9,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "POWDER_SNOW",
+      "nameJa": "こなゆき",
+      "nameEn": "Powder Snow",
+      "energyGain": 8,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "PSYCHO_CUT",
+      "nameJa": "サイコカッター",
+      "nameEn": "Psycho Cut",
+      "energyGain": 9,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "PSYWAVE",
+      "nameJa": "サイコウェーブ",
+      "nameEn": "Psywave",
+      "energyGain": 4,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "ROCK_THROW",
+      "nameJa": "いわおとし",
+      "nameEn": "Rock Throw",
+      "energyGain": 5,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "ROLLOUT",
+      "nameJa": "ころがる",
+      "nameEn": "Rollout",
+      "energyGain": 13,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "SAND_ATTACK",
+      "nameJa": "すなかけ",
+      "nameEn": "Sand Attack",
+      "energyGain": 4,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "SCRATCH",
+      "nameJa": "ひっかく",
+      "nameEn": "Scratch",
+      "energyGain": 4,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "SHADOW_CLAW",
+      "nameJa": "シャドークロー",
+      "nameEn": "Shadow Claw",
+      "energyGain": 8,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "SNARL",
+      "nameJa": "バークアウト",
+      "nameEn": "Snarl",
+      "energyGain": 13,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "SUCKER_PUNCH",
+      "nameJa": "ふいうち",
+      "nameEn": "Sucker Punch",
+      "energyGain": 7,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "TAKE_DOWN",
+      "nameJa": "とっしん",
+      "nameEn": "Take Down",
+      "energyGain": 9,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "THUNDER_FANG",
+      "nameJa": "かみなりのキバ",
+      "nameEn": "Thunder Fang",
+      "energyGain": 6,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "THUNDER_SHOCK",
+      "nameJa": "でんきショック",
+      "nameEn": "Thunder Shock",
+      "energyGain": 9,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "VOLT_SWITCH",
+      "nameJa": "ボルトチェンジ",
+      "nameEn": "Volt Switch",
+      "energyGain": 16,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "WATERFALL",
+      "nameJa": "たきのぼり",
+      "nameEn": "Waterfall",
+      "energyGain": 10,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "WATER_SHURIKEN",
+      "nameJa": "みずしゅりけん",
+      "nameEn": "Water Shuriken",
+      "energyGain": 14,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "WING_ATTACK",
+      "nameJa": "つばさでうつ",
+      "nameEn": "Wing Attack",
+      "energyGain": 8,
+      "recommendedPokemonCount": 4
+    }
+  ],
+  "chargedMoves": [
+    {
+      "moveId": "ACROBATICS",
+      "nameJa": "アクロバット",
+      "nameEn": "Acrobatics",
+      "energyCost": 55,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "AIR_CUTTER",
+      "nameJa": "エアカッター",
+      "nameEn": "Air Cutter",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "AQUA_JET",
+      "nameJa": "アクアジェット",
+      "nameEn": "Aqua Jet",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "AQUA_TAIL",
+      "nameJa": "アクアテール",
+      "nameEn": "Aqua Tail",
+      "energyCost": 35,
+      "recommendedPokemonCount": 9
+    },
+    {
+      "moveId": "AURA_WHEEL_ELECTRIC",
+      "nameJa": "オーラぐるま",
+      "nameEn": "Aura Wheel",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "BEAK_BLAST",
+      "nameJa": "くちばしキャノン",
+      "nameEn": "Beak Blast",
+      "energyCost": 55,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "BODY_SLAM",
+      "nameJa": "のしかかり",
+      "nameEn": "Body Slam",
+      "energyCost": 40,
+      "recommendedPokemonCount": 10
+    },
+    {
+      "moveId": "BONE_CLUB",
+      "nameJa": "ホネこんぼう",
+      "nameEn": "Bone Club",
+      "energyCost": 35,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "BRAVE_BIRD",
+      "nameJa": "ブレイブバード",
+      "nameEn": "Brave Bird",
+      "energyCost": 55,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "BRICK_BREAK",
+      "nameJa": "かわらわり",
+      "nameEn": "Brick Break",
+      "energyCost": 40,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "BRINE",
+      "nameJa": "しおみず",
+      "nameEn": "Brine",
+      "energyCost": 60,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "BRUTAL_SWING",
+      "nameJa": "ぶんまわす",
+      "nameEn": "Brutal Swing",
+      "energyCost": 35,
+      "recommendedPokemonCount": 8
+    },
+    {
+      "moveId": "BULLDOZE",
+      "nameJa": "じならし",
+      "nameEn": "Bulldoze",
+      "energyCost": 55,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "CHILLING_WATER",
+      "nameJa": "ひやみず",
+      "nameEn": "Chilling Water",
+      "energyCost": 45,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "CLANGING_SCALES",
+      "nameJa": "スケイルノイズ",
+      "nameEn": "Clanging Scales",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "CRUNCH",
+      "nameJa": "かみくだく",
+      "nameEn": "Crunch",
+      "energyCost": 45,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "DARK_PULSE",
+      "nameJa": "あくのはどう",
+      "nameEn": "Dark Pulse",
+      "energyCost": 45,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "DIG",
+      "nameJa": "あなをほる",
+      "nameEn": "Dig",
+      "energyCost": 50,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "DISCHARGE",
+      "nameJa": "ほうでん",
+      "nameEn": "Discharge",
+      "energyCost": 40,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "DOUBLE_IRON_BASH",
+      "nameJa": "ダブルパンツァー",
+      "nameEn": "Double Iron Bash",
+      "energyCost": 35,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "DRAGON_CLAW",
+      "nameJa": "ドラゴンクロー",
+      "nameEn": "Dragon Claw",
+      "energyCost": 50,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "DRAGON_ENERGY",
+      "nameJa": "ドラゴンエナジー",
+      "nameEn": "Dragon Energy",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "DRAGON_PULSE",
+      "nameJa": "りゅうのはどう",
+      "nameEn": "Dragon Pulse",
+      "energyCost": 55,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "DRAIN_PUNCH",
+      "nameJa": "ドレインパンチ",
+      "nameEn": "Drain Punch",
+      "energyCost": 40,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "DRILL_PECK",
+      "nameJa": "ドリルくちばし",
+      "nameEn": "Drill Peck",
+      "energyCost": 40,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "DRILL_RUN",
+      "nameJa": "ドリルライナー",
+      "nameEn": "Drill Run",
+      "energyCost": 40,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "DRUM_BEATING",
+      "nameJa": "ドラムアタック",
+      "nameEn": "Drum Beating",
+      "energyCost": 35,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "DYNAMIC_PUNCH",
+      "nameJa": "ばくれつパンチ",
+      "nameEn": "Dynamic Punch",
+      "energyCost": 45,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "EARTHQUAKE",
+      "nameJa": "じしん",
+      "nameEn": "Earthquake",
+      "energyCost": 65,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "EARTH_POWER",
+      "nameJa": "だいちのちから",
+      "nameEn": "Earth Power",
+      "energyCost": 50,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "ENERGY_BALL",
+      "nameJa": "エナジーボール",
+      "nameEn": "Energy Ball",
+      "energyCost": 45,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "FIRE_PUNCH",
+      "nameJa": "ほのおのパンチ",
+      "nameEn": "Fire Punch",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "FLAMETHROWER",
+      "nameJa": "かえんほうしゃ",
+      "nameEn": "Flamethrower",
+      "energyCost": 55,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "FLAME_CHARGE",
+      "nameJa": "ニトロチャージ",
+      "nameEn": "Flame Charge",
+      "energyCost": 50,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "FLAME_WHEEL",
+      "nameJa": "かえんぐるま",
+      "nameEn": "Flame Wheel",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "FLASH_CANNON",
+      "nameJa": "ラスターカノン",
+      "nameEn": "Flash Cannon",
+      "energyCost": 65,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "FLY",
+      "nameJa": "そらをとぶ",
+      "nameEn": "Fly",
+      "energyCost": 45,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "FOCUS_BLAST",
+      "nameJa": "きあいだま",
+      "nameEn": "Focus Blast",
+      "energyCost": 75,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "FOUL_PLAY",
+      "nameJa": "イカサマ",
+      "nameEn": "Foul Play",
+      "energyCost": 40,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "GIGATON_HAMMER",
+      "nameJa": "デカハンマー",
+      "nameEn": "Gigaton Hammer",
+      "energyCost": 60,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "GRASS_KNOT",
+      "nameJa": "くさむすび",
+      "nameEn": "Grass Knot",
+      "energyCost": 50,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "GYRO_BALL",
+      "nameJa": "ジャイロボール",
+      "nameEn": "Gyro Ball",
+      "energyCost": 50,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "HIGH_HORSEPOWER",
+      "nameJa": "１０まんばりき",
+      "nameEn": "High Horsepower",
+      "energyCost": 55,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "HURRICANE",
+      "nameJa": "ぼうふう",
+      "nameEn": "Hurricane",
+      "energyCost": 60,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "HYDRO_CANNON",
+      "nameJa": "ハイドロカノン",
+      "nameEn": "Hydro Cannon",
+      "energyCost": 40,
+      "recommendedPokemonCount": 9
+    },
+    {
+      "moveId": "ICE_BEAM",
+      "nameJa": "れいとうビーム",
+      "nameEn": "Ice Beam",
+      "energyCost": 55,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "ICE_PUNCH",
+      "nameJa": "れいとうパンチ",
+      "nameEn": "Ice Punch",
+      "energyCost": 40,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "ICICLE_SPEAR",
+      "nameJa": "つららばり",
+      "nameEn": "Icicle Spear",
+      "energyCost": 40,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "ICY_WIND",
+      "nameJa": "こごえるかぜ",
+      "nameEn": "Icy Wind",
+      "energyCost": 45,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "IRON_HEAD",
+      "nameJa": "アイアンヘッド",
+      "nameEn": "Iron Head",
+      "energyCost": 50,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "LAST_RESORT",
+      "nameJa": "とっておき",
+      "nameEn": "Last Resort",
+      "energyCost": 55,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "LUNGE",
+      "nameJa": "とびかかる",
+      "nameEn": "Lunge",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "MEGAHORN",
+      "nameJa": "メガホーン",
+      "nameEn": "Megahorn",
+      "energyCost": 55,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "METEOR_BEAM",
+      "nameJa": "メテオビーム",
+      "nameEn": "Meteor Beam",
+      "energyCost": 60,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "METEOR_MASH",
+      "nameJa": "コメットパンチ",
+      "nameEn": "Meteor Mash",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "MIRROR_COAT",
+      "nameJa": "ミラーコート",
+      "nameEn": "Mirror Coat",
+      "energyCost": 45,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "MOONBLAST",
+      "nameJa": "ムーンフォース",
+      "nameEn": "Moonblast",
+      "energyCost": 50,
+      "recommendedPokemonCount": 7
+    },
+    {
+      "moveId": "MUD_BOMB",
+      "nameJa": "どろばくだん",
+      "nameEn": "Mud Bomb",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "NIGHT_SHADE",
+      "nameJa": "ナイトヘッド",
+      "nameEn": "Night Shade",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "NIGHT_SLASH",
+      "nameJa": "つじぎり",
+      "nameEn": "Night Slash",
+      "energyCost": 35,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "OUTRAGE",
+      "nameJa": "げきりん",
+      "nameEn": "Outrage",
+      "energyCost": 60,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "OVERHEAT",
+      "nameJa": "オーバーヒート",
+      "nameEn": "Overheat",
+      "energyCost": 55,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "PARABOLIC_CHARGE",
+      "nameJa": "パラボラチャージ",
+      "nameEn": "Parabolic Charge",
+      "energyCost": 50,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "PLAY_ROUGH",
+      "nameJa": "じゃれつく",
+      "nameEn": "Play Rough",
+      "energyCost": 60,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "POWER_GEM",
+      "nameJa": "パワージェム",
+      "nameEn": "Power Gem",
+      "energyCost": 50,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "PSYCHIC_FANGS",
+      "nameJa": "サイコファング",
+      "nameEn": "Psychic Fangs",
+      "energyCost": 35,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "PSYCHO_BOOST",
+      "nameJa": "サイコブースト",
+      "nameEn": "Psycho Boost",
+      "energyCost": 35,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "PSYSHOCK",
+      "nameJa": "サイコショック",
+      "nameEn": "Psyshock",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "RAGE_FIST",
+      "nameJa": "ふんどのこぶし",
+      "nameEn": "Rage Fist",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "ROCK_SLIDE",
+      "nameJa": "いわなだれ",
+      "nameEn": "Rock Slide",
+      "energyCost": 45,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "ROCK_TOMB",
+      "nameJa": "がんせきふうじ",
+      "nameEn": "Rock Tomb",
+      "energyCost": 50,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "SACRED_SWORD",
+      "nameJa": "せいなるつるぎ",
+      "nameEn": "Sacred Sword",
+      "energyCost": 35,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SAND_TOMB",
+      "nameJa": "すなじごく",
+      "nameEn": "Sand Tomb",
+      "energyCost": 45,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "SCORCHING_SANDS",
+      "nameJa": "ねっさのだいち",
+      "nameEn": "Scorching Sands",
+      "energyCost": 50,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SEED_BOMB",
+      "nameJa": "タネばくだん",
+      "nameEn": "Seed Bomb",
+      "energyCost": 40,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "SHADOW_BALL",
+      "nameJa": "シャドーボール",
+      "nameEn": "Shadow Ball",
+      "energyCost": 50,
+      "recommendedPokemonCount": 10
+    },
+    {
+      "moveId": "SHADOW_PUNCH",
+      "nameJa": "シャドーパンチ",
+      "nameEn": "Shadow Punch",
+      "energyCost": 35,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "SHADOW_SNEAK",
+      "nameJa": "かげうち",
+      "nameEn": "Shadow Sneak",
+      "energyCost": 50,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "SKULL_BASH",
+      "nameJa": "ロケットずつき",
+      "nameEn": "Skull Bash",
+      "energyCost": 75,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SLUDGE_BOMB",
+      "nameJa": "ヘドロばくだん",
+      "nameEn": "Sludge Bomb",
+      "energyCost": 50,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SLUDGE_WAVE",
+      "nameJa": "ヘドロウェーブ",
+      "nameEn": "Sludge Wave",
+      "energyCost": 65,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SOLAR_BEAM",
+      "nameJa": "ソーラービーム",
+      "nameEn": "Solar Beam",
+      "energyCost": 80,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "SPARKLING_ARIA",
+      "nameJa": "うたかたのアリア",
+      "nameEn": "Sparkling Aria",
+      "energyCost": 45,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "STONE_EDGE",
+      "nameJa": "ストーンエッジ",
+      "nameEn": "Stone Edge",
+      "energyCost": 55,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "SUPER_POWER",
+      "nameJa": "ばかぢから",
+      "nameEn": "Superpower",
+      "energyCost": 40,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "SURF",
+      "nameJa": "なみのり",
+      "nameEn": "Surf",
+      "energyCost": 45,
+      "recommendedPokemonCount": 6
+    },
+    {
+      "moveId": "SWIFT",
+      "nameJa": "スピードスター",
+      "nameEn": "Swift",
+      "energyCost": 35,
+      "recommendedPokemonCount": 5
+    },
+    {
+      "moveId": "THUNDERBOLT",
+      "nameJa": "１０まんボルト",
+      "nameEn": "Thunderbolt",
+      "energyCost": 55,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "THUNDER_PUNCH",
+      "nameJa": "かみなりパンチ",
+      "nameEn": "Thunder Punch",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "TRAILBLAZE",
+      "nameJa": "くさわけ",
+      "nameEn": "Trailblaze",
+      "energyCost": 45,
+      "recommendedPokemonCount": 4
+    },
+    {
+      "moveId": "TWISTER",
+      "nameJa": "たつまき",
+      "nameEn": "Twister",
+      "energyCost": 40,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "UPPER_HAND",
+      "nameJa": "はやてがえし",
+      "nameEn": "Upper Hand",
+      "energyCost": 40,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "VICE_GRIP",
+      "nameJa": "はさむ",
+      "nameEn": "Vise Grip",
+      "energyCost": 40,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "VOLT_TACKLE",
+      "nameJa": "ボルテッカー",
+      "nameEn": "Volt Tackle",
+      "energyCost": 40,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "WATER_PULSE",
+      "nameJa": "みずのはどう",
+      "nameEn": "Water Pulse",
+      "energyCost": 50,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "WEATHER_BALL_FIRE",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Fire)",
+      "energyCost": 35,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "WEATHER_BALL_ICE",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Ice)",
+      "energyCost": 35,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "WEATHER_BALL_ROCK",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Rock)",
+      "energyCost": 35,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "WEATHER_BALL_WATER",
+      "nameJa": "ウェザーボール",
+      "nameEn": "Weather Ball (Water)",
+      "energyCost": 35,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "WILD_CHARGE",
+      "nameJa": "ワイルドボルト",
+      "nameEn": "Wild Charge",
+      "energyCost": 45,
+      "recommendedPokemonCount": 1
+    },
+    {
+      "moveId": "WRAP",
+      "nameJa": "まきつく",
+      "nameEn": "Wrap",
+      "energyCost": 45,
+      "recommendedPokemonCount": 2
+    },
+    {
+      "moveId": "X_SCISSOR",
+      "nameJa": "シザークロス",
+      "nameEn": "X-Scissor",
+      "energyCost": 40,
+      "recommendedPokemonCount": 3
+    },
+    {
+      "moveId": "ZAP_CANNON",
+      "nameJa": "でんじほう",
+      "nameEn": "Zap Cannon",
+      "energyCost": 80,
+      "recommendedPokemonCount": 1
+    }
+  ],
+  "questionGroups": [
+    {
+      "questionId": "charged:ACROBATICS",
+      "questionType": "charged",
+      "displayNameJa": "アクロバット",
+      "answer": 55,
+      "memberMoveIds": [
+        "ACROBATICS"
+      ]
+    },
+    {
+      "questionId": "charged:AIR_CUTTER",
+      "questionType": "charged",
+      "displayNameJa": "エアカッター",
+      "answer": 40,
+      "memberMoveIds": [
+        "AIR_CUTTER"
+      ]
+    },
+    {
+      "questionId": "charged:AQUA_JET",
+      "questionType": "charged",
+      "displayNameJa": "アクアジェット",
+      "answer": 40,
+      "memberMoveIds": [
+        "AQUA_JET"
+      ]
+    },
+    {
+      "questionId": "charged:AQUA_TAIL",
+      "questionType": "charged",
+      "displayNameJa": "アクアテール",
+      "answer": 35,
+      "memberMoveIds": [
+        "AQUA_TAIL"
+      ]
+    },
+    {
+      "questionId": "charged:AURA_WHEEL_ELECTRIC",
+      "questionType": "charged",
+      "displayNameJa": "オーラぐるま",
+      "answer": 45,
+      "memberMoveIds": [
+        "AURA_WHEEL_ELECTRIC"
+      ]
+    },
+    {
+      "questionId": "charged:BEAK_BLAST",
+      "questionType": "charged",
+      "displayNameJa": "くちばしキャノン",
+      "answer": 55,
+      "memberMoveIds": [
+        "BEAK_BLAST"
+      ]
+    },
+    {
+      "questionId": "charged:BODY_SLAM",
+      "questionType": "charged",
+      "displayNameJa": "のしかかり",
+      "answer": 40,
+      "memberMoveIds": [
+        "BODY_SLAM"
+      ]
+    },
+    {
+      "questionId": "charged:BONE_CLUB",
+      "questionType": "charged",
+      "displayNameJa": "ホネこんぼう",
+      "answer": 35,
+      "memberMoveIds": [
+        "BONE_CLUB"
+      ]
+    },
+    {
+      "questionId": "charged:BRAVE_BIRD",
+      "questionType": "charged",
+      "displayNameJa": "ブレイブバード",
+      "answer": 55,
+      "memberMoveIds": [
+        "BRAVE_BIRD"
+      ]
+    },
+    {
+      "questionId": "charged:BRICK_BREAK",
+      "questionType": "charged",
+      "displayNameJa": "かわらわり",
+      "answer": 40,
+      "memberMoveIds": [
+        "BRICK_BREAK"
+      ]
+    },
+    {
+      "questionId": "charged:BRINE",
+      "questionType": "charged",
+      "displayNameJa": "しおみず",
+      "answer": 60,
+      "memberMoveIds": [
+        "BRINE"
+      ]
+    },
+    {
+      "questionId": "charged:BRUTAL_SWING",
+      "questionType": "charged",
+      "displayNameJa": "ぶんまわす",
+      "answer": 35,
+      "memberMoveIds": [
+        "BRUTAL_SWING"
+      ]
+    },
+    {
+      "questionId": "charged:BULLDOZE",
+      "questionType": "charged",
+      "displayNameJa": "じならし",
+      "answer": 55,
+      "memberMoveIds": [
+        "BULLDOZE"
+      ]
+    },
+    {
+      "questionId": "charged:CHILLING_WATER",
+      "questionType": "charged",
+      "displayNameJa": "ひやみず",
+      "answer": 45,
+      "memberMoveIds": [
+        "CHILLING_WATER"
+      ]
+    },
+    {
+      "questionId": "charged:CLANGING_SCALES",
+      "questionType": "charged",
+      "displayNameJa": "スケイルノイズ",
+      "answer": 45,
+      "memberMoveIds": [
+        "CLANGING_SCALES"
+      ]
+    },
+    {
+      "questionId": "charged:CRUNCH",
+      "questionType": "charged",
+      "displayNameJa": "かみくだく",
+      "answer": 45,
+      "memberMoveIds": [
+        "CRUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:DARK_PULSE",
+      "questionType": "charged",
+      "displayNameJa": "あくのはどう",
+      "answer": 45,
+      "memberMoveIds": [
+        "DARK_PULSE"
+      ]
+    },
+    {
+      "questionId": "charged:DIG",
+      "questionType": "charged",
+      "displayNameJa": "あなをほる",
+      "answer": 50,
+      "memberMoveIds": [
+        "DIG"
+      ]
+    },
+    {
+      "questionId": "charged:DISCHARGE",
+      "questionType": "charged",
+      "displayNameJa": "ほうでん",
+      "answer": 40,
+      "memberMoveIds": [
+        "DISCHARGE"
+      ]
+    },
+    {
+      "questionId": "charged:DOUBLE_IRON_BASH",
+      "questionType": "charged",
+      "displayNameJa": "ダブルパンツァー",
+      "answer": 35,
+      "memberMoveIds": [
+        "DOUBLE_IRON_BASH"
+      ]
+    },
+    {
+      "questionId": "charged:DRAGON_CLAW",
+      "questionType": "charged",
+      "displayNameJa": "ドラゴンクロー",
+      "answer": 50,
+      "memberMoveIds": [
+        "DRAGON_CLAW"
+      ]
+    },
+    {
+      "questionId": "charged:DRAGON_ENERGY",
+      "questionType": "charged",
+      "displayNameJa": "ドラゴンエナジー",
+      "answer": 45,
+      "memberMoveIds": [
+        "DRAGON_ENERGY"
+      ]
+    },
+    {
+      "questionId": "charged:DRAGON_PULSE",
+      "questionType": "charged",
+      "displayNameJa": "りゅうのはどう",
+      "answer": 55,
+      "memberMoveIds": [
+        "DRAGON_PULSE"
+      ]
+    },
+    {
+      "questionId": "charged:DRAIN_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "ドレインパンチ",
+      "answer": 40,
+      "memberMoveIds": [
+        "DRAIN_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:DRILL_PECK",
+      "questionType": "charged",
+      "displayNameJa": "ドリルくちばし",
+      "answer": 40,
+      "memberMoveIds": [
+        "DRILL_PECK"
+      ]
+    },
+    {
+      "questionId": "charged:DRILL_RUN",
+      "questionType": "charged",
+      "displayNameJa": "ドリルライナー",
+      "answer": 40,
+      "memberMoveIds": [
+        "DRILL_RUN"
+      ]
+    },
+    {
+      "questionId": "charged:DRUM_BEATING",
+      "questionType": "charged",
+      "displayNameJa": "ドラムアタック",
+      "answer": 35,
+      "memberMoveIds": [
+        "DRUM_BEATING"
+      ]
+    },
+    {
+      "questionId": "charged:DYNAMIC_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "ばくれつパンチ",
+      "answer": 45,
+      "memberMoveIds": [
+        "DYNAMIC_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:EARTHQUAKE",
+      "questionType": "charged",
+      "displayNameJa": "じしん",
+      "answer": 65,
+      "memberMoveIds": [
+        "EARTHQUAKE"
+      ]
+    },
+    {
+      "questionId": "charged:EARTH_POWER",
+      "questionType": "charged",
+      "displayNameJa": "だいちのちから",
+      "answer": 50,
+      "memberMoveIds": [
+        "EARTH_POWER"
+      ]
+    },
+    {
+      "questionId": "charged:ENERGY_BALL",
+      "questionType": "charged",
+      "displayNameJa": "エナジーボール",
+      "answer": 45,
+      "memberMoveIds": [
+        "ENERGY_BALL"
+      ]
+    },
+    {
+      "questionId": "charged:FIRE_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "ほのおのパンチ",
+      "answer": 40,
+      "memberMoveIds": [
+        "FIRE_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:FLAMETHROWER",
+      "questionType": "charged",
+      "displayNameJa": "かえんほうしゃ",
+      "answer": 55,
+      "memberMoveIds": [
+        "FLAMETHROWER"
+      ]
+    },
+    {
+      "questionId": "charged:FLAME_CHARGE",
+      "questionType": "charged",
+      "displayNameJa": "ニトロチャージ",
+      "answer": 50,
+      "memberMoveIds": [
+        "FLAME_CHARGE"
+      ]
+    },
+    {
+      "questionId": "charged:FLAME_WHEEL",
+      "questionType": "charged",
+      "displayNameJa": "かえんぐるま",
+      "answer": 45,
+      "memberMoveIds": [
+        "FLAME_WHEEL"
+      ]
+    },
+    {
+      "questionId": "charged:FLASH_CANNON",
+      "questionType": "charged",
+      "displayNameJa": "ラスターカノン",
+      "answer": 65,
+      "memberMoveIds": [
+        "FLASH_CANNON"
+      ]
+    },
+    {
+      "questionId": "charged:FLY",
+      "questionType": "charged",
+      "displayNameJa": "そらをとぶ",
+      "answer": 45,
+      "memberMoveIds": [
+        "FLY"
+      ]
+    },
+    {
+      "questionId": "charged:FOCUS_BLAST",
+      "questionType": "charged",
+      "displayNameJa": "きあいだま",
+      "answer": 75,
+      "memberMoveIds": [
+        "FOCUS_BLAST"
+      ]
+    },
+    {
+      "questionId": "charged:FOUL_PLAY",
+      "questionType": "charged",
+      "displayNameJa": "イカサマ",
+      "answer": 40,
+      "memberMoveIds": [
+        "FOUL_PLAY"
+      ]
+    },
+    {
+      "questionId": "charged:GIGATON_HAMMER",
+      "questionType": "charged",
+      "displayNameJa": "デカハンマー",
+      "answer": 60,
+      "memberMoveIds": [
+        "GIGATON_HAMMER"
+      ]
+    },
+    {
+      "questionId": "charged:GRASS_KNOT",
+      "questionType": "charged",
+      "displayNameJa": "くさむすび",
+      "answer": 50,
+      "memberMoveIds": [
+        "GRASS_KNOT"
+      ]
+    },
+    {
+      "questionId": "charged:GYRO_BALL",
+      "questionType": "charged",
+      "displayNameJa": "ジャイロボール",
+      "answer": 50,
+      "memberMoveIds": [
+        "GYRO_BALL"
+      ]
+    },
+    {
+      "questionId": "charged:HIGH_HORSEPOWER",
+      "questionType": "charged",
+      "displayNameJa": "１０まんばりき",
+      "answer": 55,
+      "memberMoveIds": [
+        "HIGH_HORSEPOWER"
+      ]
+    },
+    {
+      "questionId": "charged:HURRICANE",
+      "questionType": "charged",
+      "displayNameJa": "ぼうふう",
+      "answer": 60,
+      "memberMoveIds": [
+        "HURRICANE"
+      ]
+    },
+    {
+      "questionId": "charged:HYDRO_CANNON",
+      "questionType": "charged",
+      "displayNameJa": "ハイドロカノン",
+      "answer": 40,
+      "memberMoveIds": [
+        "HYDRO_CANNON"
+      ]
+    },
+    {
+      "questionId": "charged:ICE_BEAM",
+      "questionType": "charged",
+      "displayNameJa": "れいとうビーム",
+      "answer": 55,
+      "memberMoveIds": [
+        "ICE_BEAM"
+      ]
+    },
+    {
+      "questionId": "charged:ICE_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "れいとうパンチ",
+      "answer": 40,
+      "memberMoveIds": [
+        "ICE_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:ICICLE_SPEAR",
+      "questionType": "charged",
+      "displayNameJa": "つららばり",
+      "answer": 40,
+      "memberMoveIds": [
+        "ICICLE_SPEAR"
+      ]
+    },
+    {
+      "questionId": "charged:ICY_WIND",
+      "questionType": "charged",
+      "displayNameJa": "こごえるかぜ",
+      "answer": 45,
+      "memberMoveIds": [
+        "ICY_WIND"
+      ]
+    },
+    {
+      "questionId": "charged:IRON_HEAD",
+      "questionType": "charged",
+      "displayNameJa": "アイアンヘッド",
+      "answer": 50,
+      "memberMoveIds": [
+        "IRON_HEAD"
+      ]
+    },
+    {
+      "questionId": "charged:LAST_RESORT",
+      "questionType": "charged",
+      "displayNameJa": "とっておき",
+      "answer": 55,
+      "memberMoveIds": [
+        "LAST_RESORT"
+      ]
+    },
+    {
+      "questionId": "charged:LUNGE",
+      "questionType": "charged",
+      "displayNameJa": "とびかかる",
+      "answer": 45,
+      "memberMoveIds": [
+        "LUNGE"
+      ]
+    },
+    {
+      "questionId": "charged:MEGAHORN",
+      "questionType": "charged",
+      "displayNameJa": "メガホーン",
+      "answer": 55,
+      "memberMoveIds": [
+        "MEGAHORN"
+      ]
+    },
+    {
+      "questionId": "charged:METEOR_BEAM",
+      "questionType": "charged",
+      "displayNameJa": "メテオビーム",
+      "answer": 60,
+      "memberMoveIds": [
+        "METEOR_BEAM"
+      ]
+    },
+    {
+      "questionId": "charged:METEOR_MASH",
+      "questionType": "charged",
+      "displayNameJa": "コメットパンチ",
+      "answer": 45,
+      "memberMoveIds": [
+        "METEOR_MASH"
+      ]
+    },
+    {
+      "questionId": "charged:MIRROR_COAT",
+      "questionType": "charged",
+      "displayNameJa": "ミラーコート",
+      "answer": 45,
+      "memberMoveIds": [
+        "MIRROR_COAT"
+      ]
+    },
+    {
+      "questionId": "charged:MOONBLAST",
+      "questionType": "charged",
+      "displayNameJa": "ムーンフォース",
+      "answer": 50,
+      "memberMoveIds": [
+        "MOONBLAST"
+      ]
+    },
+    {
+      "questionId": "charged:MUD_BOMB",
+      "questionType": "charged",
+      "displayNameJa": "どろばくだん",
+      "answer": 45,
+      "memberMoveIds": [
+        "MUD_BOMB"
+      ]
+    },
+    {
+      "questionId": "charged:NIGHT_SHADE",
+      "questionType": "charged",
+      "displayNameJa": "ナイトヘッド",
+      "answer": 45,
+      "memberMoveIds": [
+        "NIGHT_SHADE"
+      ]
+    },
+    {
+      "questionId": "charged:NIGHT_SLASH",
+      "questionType": "charged",
+      "displayNameJa": "つじぎり",
+      "answer": 35,
+      "memberMoveIds": [
+        "NIGHT_SLASH"
+      ]
+    },
+    {
+      "questionId": "charged:OUTRAGE",
+      "questionType": "charged",
+      "displayNameJa": "げきりん",
+      "answer": 60,
+      "memberMoveIds": [
+        "OUTRAGE"
+      ]
+    },
+    {
+      "questionId": "charged:OVERHEAT",
+      "questionType": "charged",
+      "displayNameJa": "オーバーヒート",
+      "answer": 55,
+      "memberMoveIds": [
+        "OVERHEAT"
+      ]
+    },
+    {
+      "questionId": "charged:PARABOLIC_CHARGE",
+      "questionType": "charged",
+      "displayNameJa": "パラボラチャージ",
+      "answer": 50,
+      "memberMoveIds": [
+        "PARABOLIC_CHARGE"
+      ]
+    },
+    {
+      "questionId": "charged:PLAY_ROUGH",
+      "questionType": "charged",
+      "displayNameJa": "じゃれつく",
+      "answer": 60,
+      "memberMoveIds": [
+        "PLAY_ROUGH"
+      ]
+    },
+    {
+      "questionId": "charged:POWER_GEM",
+      "questionType": "charged",
+      "displayNameJa": "パワージェム",
+      "answer": 50,
+      "memberMoveIds": [
+        "POWER_GEM"
+      ]
+    },
+    {
+      "questionId": "charged:PSYCHIC_FANGS",
+      "questionType": "charged",
+      "displayNameJa": "サイコファング",
+      "answer": 35,
+      "memberMoveIds": [
+        "PSYCHIC_FANGS"
+      ]
+    },
+    {
+      "questionId": "charged:PSYCHO_BOOST",
+      "questionType": "charged",
+      "displayNameJa": "サイコブースト",
+      "answer": 35,
+      "memberMoveIds": [
+        "PSYCHO_BOOST"
+      ]
+    },
+    {
+      "questionId": "charged:PSYSHOCK",
+      "questionType": "charged",
+      "displayNameJa": "サイコショック",
+      "answer": 40,
+      "memberMoveIds": [
+        "PSYSHOCK"
+      ]
+    },
+    {
+      "questionId": "charged:RAGE_FIST",
+      "questionType": "charged",
+      "displayNameJa": "ふんどのこぶし",
+      "answer": 40,
+      "memberMoveIds": [
+        "RAGE_FIST"
+      ]
+    },
+    {
+      "questionId": "charged:ROCK_SLIDE",
+      "questionType": "charged",
+      "displayNameJa": "いわなだれ",
+      "answer": 45,
+      "memberMoveIds": [
+        "ROCK_SLIDE"
+      ]
+    },
+    {
+      "questionId": "charged:ROCK_TOMB",
+      "questionType": "charged",
+      "displayNameJa": "がんせきふうじ",
+      "answer": 50,
+      "memberMoveIds": [
+        "ROCK_TOMB"
+      ]
+    },
+    {
+      "questionId": "charged:SACRED_SWORD",
+      "questionType": "charged",
+      "displayNameJa": "せいなるつるぎ",
+      "answer": 35,
+      "memberMoveIds": [
+        "SACRED_SWORD"
+      ]
+    },
+    {
+      "questionId": "charged:SAND_TOMB",
+      "questionType": "charged",
+      "displayNameJa": "すなじごく",
+      "answer": 45,
+      "memberMoveIds": [
+        "SAND_TOMB"
+      ]
+    },
+    {
+      "questionId": "charged:SCORCHING_SANDS",
+      "questionType": "charged",
+      "displayNameJa": "ねっさのだいち",
+      "answer": 50,
+      "memberMoveIds": [
+        "SCORCHING_SANDS"
+      ]
+    },
+    {
+      "questionId": "charged:SEED_BOMB",
+      "questionType": "charged",
+      "displayNameJa": "タネばくだん",
+      "answer": 40,
+      "memberMoveIds": [
+        "SEED_BOMB"
+      ]
+    },
+    {
+      "questionId": "charged:SHADOW_BALL",
+      "questionType": "charged",
+      "displayNameJa": "シャドーボール",
+      "answer": 50,
+      "memberMoveIds": [
+        "SHADOW_BALL"
+      ]
+    },
+    {
+      "questionId": "charged:SHADOW_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "シャドーパンチ",
+      "answer": 35,
+      "memberMoveIds": [
+        "SHADOW_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:SHADOW_SNEAK",
+      "questionType": "charged",
+      "displayNameJa": "かげうち",
+      "answer": 50,
+      "memberMoveIds": [
+        "SHADOW_SNEAK"
+      ]
+    },
+    {
+      "questionId": "charged:SKULL_BASH",
+      "questionType": "charged",
+      "displayNameJa": "ロケットずつき",
+      "answer": 75,
+      "memberMoveIds": [
+        "SKULL_BASH"
+      ]
+    },
+    {
+      "questionId": "charged:SLUDGE_BOMB",
+      "questionType": "charged",
+      "displayNameJa": "ヘドロばくだん",
+      "answer": 50,
+      "memberMoveIds": [
+        "SLUDGE_BOMB"
+      ]
+    },
+    {
+      "questionId": "charged:SLUDGE_WAVE",
+      "questionType": "charged",
+      "displayNameJa": "ヘドロウェーブ",
+      "answer": 65,
+      "memberMoveIds": [
+        "SLUDGE_WAVE"
+      ]
+    },
+    {
+      "questionId": "charged:SOLAR_BEAM",
+      "questionType": "charged",
+      "displayNameJa": "ソーラービーム",
+      "answer": 80,
+      "memberMoveIds": [
+        "SOLAR_BEAM"
+      ]
+    },
+    {
+      "questionId": "charged:SPARKLING_ARIA",
+      "questionType": "charged",
+      "displayNameJa": "うたかたのアリア",
+      "answer": 45,
+      "memberMoveIds": [
+        "SPARKLING_ARIA"
+      ]
+    },
+    {
+      "questionId": "charged:STONE_EDGE",
+      "questionType": "charged",
+      "displayNameJa": "ストーンエッジ",
+      "answer": 55,
+      "memberMoveIds": [
+        "STONE_EDGE"
+      ]
+    },
+    {
+      "questionId": "charged:SUPER_POWER",
+      "questionType": "charged",
+      "displayNameJa": "ばかぢから",
+      "answer": 40,
+      "memberMoveIds": [
+        "SUPER_POWER"
+      ]
+    },
+    {
+      "questionId": "charged:SURF",
+      "questionType": "charged",
+      "displayNameJa": "なみのり",
+      "answer": 45,
+      "memberMoveIds": [
+        "SURF"
+      ]
+    },
+    {
+      "questionId": "charged:SWIFT",
+      "questionType": "charged",
+      "displayNameJa": "スピードスター",
+      "answer": 35,
+      "memberMoveIds": [
+        "SWIFT"
+      ]
+    },
+    {
+      "questionId": "charged:THUNDERBOLT",
+      "questionType": "charged",
+      "displayNameJa": "１０まんボルト",
+      "answer": 55,
+      "memberMoveIds": [
+        "THUNDERBOLT"
+      ]
+    },
+    {
+      "questionId": "charged:THUNDER_PUNCH",
+      "questionType": "charged",
+      "displayNameJa": "かみなりパンチ",
+      "answer": 40,
+      "memberMoveIds": [
+        "THUNDER_PUNCH"
+      ]
+    },
+    {
+      "questionId": "charged:TRAILBLAZE",
+      "questionType": "charged",
+      "displayNameJa": "くさわけ",
+      "answer": 45,
+      "memberMoveIds": [
+        "TRAILBLAZE"
+      ]
+    },
+    {
+      "questionId": "charged:TWISTER",
+      "questionType": "charged",
+      "displayNameJa": "たつまき",
+      "answer": 40,
+      "memberMoveIds": [
+        "TWISTER"
+      ]
+    },
+    {
+      "questionId": "charged:UPPER_HAND",
+      "questionType": "charged",
+      "displayNameJa": "はやてがえし",
+      "answer": 40,
+      "memberMoveIds": [
+        "UPPER_HAND"
+      ]
+    },
+    {
+      "questionId": "charged:VICE_GRIP",
+      "questionType": "charged",
+      "displayNameJa": "はさむ",
+      "answer": 40,
+      "memberMoveIds": [
+        "VICE_GRIP"
+      ]
+    },
+    {
+      "questionId": "charged:VOLT_TACKLE",
+      "questionType": "charged",
+      "displayNameJa": "ボルテッカー",
+      "answer": 40,
+      "memberMoveIds": [
+        "VOLT_TACKLE"
+      ]
+    },
+    {
+      "questionId": "charged:WATER_PULSE",
+      "questionType": "charged",
+      "displayNameJa": "みずのはどう",
+      "answer": 50,
+      "memberMoveIds": [
+        "WATER_PULSE"
+      ]
+    },
+    {
+      "questionId": "charged:WEATHER_BALL_FIRE",
+      "questionType": "charged",
+      "displayNameJa": "ウェザーボール",
+      "answer": 35,
+      "memberMoveIds": [
+        "WEATHER_BALL_FIRE",
+        "WEATHER_BALL_ICE",
+        "WEATHER_BALL_ROCK",
+        "WEATHER_BALL_WATER"
+      ]
+    },
+    {
+      "questionId": "charged:WILD_CHARGE",
+      "questionType": "charged",
+      "displayNameJa": "ワイルドボルト",
+      "answer": 45,
+      "memberMoveIds": [
+        "WILD_CHARGE"
+      ]
+    },
+    {
+      "questionId": "charged:WRAP",
+      "questionType": "charged",
+      "displayNameJa": "まきつく",
+      "answer": 45,
+      "memberMoveIds": [
+        "WRAP"
+      ]
+    },
+    {
+      "questionId": "charged:X_SCISSOR",
+      "questionType": "charged",
+      "displayNameJa": "シザークロス",
+      "answer": 40,
+      "memberMoveIds": [
+        "X_SCISSOR"
+      ]
+    },
+    {
+      "questionId": "charged:ZAP_CANNON",
+      "questionType": "charged",
+      "displayNameJa": "でんじほう",
+      "answer": 80,
+      "memberMoveIds": [
+        "ZAP_CANNON"
+      ]
+    },
+    {
+      "questionId": "fast:ACID",
+      "questionType": "fast",
+      "displayNameJa": "ようかいえき",
+      "answer": 8,
+      "memberMoveIds": [
+        "ACID"
+      ]
+    },
+    {
+      "questionId": "fast:AEGISLASH_CHARGE_PSYCHO_CUT",
+      "questionType": "fast",
+      "displayNameJa": "サイコカッター（ギルガルド）",
+      "answer": 6,
+      "memberMoveIds": [
+        "AEGISLASH_CHARGE_PSYCHO_CUT"
+      ]
+    },
+    {
+      "questionId": "fast:ASTONISH",
+      "questionType": "fast",
+      "displayNameJa": "おどろかす",
+      "answer": 10,
+      "memberMoveIds": [
+        "ASTONISH"
+      ]
+    },
+    {
+      "questionId": "fast:BITE",
+      "questionType": "fast",
+      "displayNameJa": "かみつく",
+      "answer": 4,
+      "memberMoveIds": [
+        "BITE"
+      ]
+    },
+    {
+      "questionId": "fast:BUBBLE",
+      "questionType": "fast",
+      "displayNameJa": "あわ",
+      "answer": 11,
+      "memberMoveIds": [
+        "BUBBLE"
+      ]
+    },
+    {
+      "questionId": "fast:CHARM",
+      "questionType": "fast",
+      "displayNameJa": "あまえる",
+      "answer": 8,
+      "memberMoveIds": [
+        "CHARM"
+      ]
+    },
+    {
+      "questionId": "fast:CONFUSION",
+      "questionType": "fast",
+      "displayNameJa": "ねんりき",
+      "answer": 14,
+      "memberMoveIds": [
+        "CONFUSION"
+      ]
+    },
+    {
+      "questionId": "fast:DRAGON_BREATH",
+      "questionType": "fast",
+      "displayNameJa": "りゅうのいぶき",
+      "answer": 4,
+      "memberMoveIds": [
+        "DRAGON_BREATH"
+      ]
+    },
+    {
+      "questionId": "fast:DRAGON_TAIL",
+      "questionType": "fast",
+      "displayNameJa": "ドラゴンテール",
+      "answer": 12,
+      "memberMoveIds": [
+        "DRAGON_TAIL"
+      ]
+    },
+    {
+      "questionId": "fast:EMBER",
+      "questionType": "fast",
+      "displayNameJa": "ひのこ",
+      "answer": 9,
+      "memberMoveIds": [
+        "EMBER"
+      ]
+    },
+    {
+      "questionId": "fast:FAIRY_WIND",
+      "questionType": "fast",
+      "displayNameJa": "ようせいのかぜ",
+      "answer": 9,
+      "memberMoveIds": [
+        "FAIRY_WIND"
+      ]
+    },
+    {
+      "questionId": "fast:FURY_CUTTER",
+      "questionType": "fast",
+      "displayNameJa": "れんぞくぎり",
+      "answer": 4,
+      "memberMoveIds": [
+        "FURY_CUTTER"
+      ]
+    },
+    {
+      "questionId": "fast:HEX",
+      "questionType": "fast",
+      "displayNameJa": "たたりめ",
+      "answer": 13,
+      "memberMoveIds": [
+        "HEX"
+      ]
+    },
+    {
+      "questionId": "fast:ICE_SHARD",
+      "questionType": "fast",
+      "displayNameJa": "こおりのつぶて",
+      "answer": 10,
+      "memberMoveIds": [
+        "ICE_SHARD"
+      ]
+    },
+    {
+      "questionId": "fast:INCINERATE",
+      "questionType": "fast",
+      "displayNameJa": "やきつくす",
+      "answer": 20,
+      "memberMoveIds": [
+        "INCINERATE"
+      ]
+    },
+    {
+      "questionId": "fast:INFESTATION",
+      "questionType": "fast",
+      "displayNameJa": "まとわりつく",
+      "answer": 12,
+      "memberMoveIds": [
+        "INFESTATION"
+      ]
+    },
+    {
+      "questionId": "fast:LOCK_ON",
+      "questionType": "fast",
+      "displayNameJa": "ロックオン",
+      "answer": 5,
+      "memberMoveIds": [
+        "LOCK_ON"
+      ]
+    },
+    {
+      "questionId": "fast:LOW_KICK",
+      "questionType": "fast",
+      "displayNameJa": "けたぐり",
+      "answer": 8,
+      "memberMoveIds": [
+        "LOW_KICK"
+      ]
+    },
+    {
+      "questionId": "fast:METAL_SOUND",
+      "questionType": "fast",
+      "displayNameJa": "きんぞくおん",
+      "answer": 8,
+      "memberMoveIds": [
+        "METAL_SOUND"
+      ]
+    },
+    {
+      "questionId": "fast:MUD_SHOT",
+      "questionType": "fast",
+      "displayNameJa": "マッドショット",
+      "answer": 9,
+      "memberMoveIds": [
+        "MUD_SHOT"
+      ]
+    },
+    {
+      "questionId": "fast:MUD_SLAP",
+      "questionType": "fast",
+      "displayNameJa": "どろかけ",
+      "answer": 10,
+      "memberMoveIds": [
+        "MUD_SLAP"
+      ]
+    },
+    {
+      "questionId": "fast:PECK",
+      "questionType": "fast",
+      "displayNameJa": "つつく",
+      "answer": 8,
+      "memberMoveIds": [
+        "PECK"
+      ]
+    },
+    {
+      "questionId": "fast:POISON_JAB",
+      "questionType": "fast",
+      "displayNameJa": "どくづき",
+      "answer": 7,
+      "memberMoveIds": [
+        "POISON_JAB"
+      ]
+    },
+    {
+      "questionId": "fast:POISON_STING",
+      "questionType": "fast",
+      "displayNameJa": "どくばり",
+      "answer": 9,
+      "memberMoveIds": [
+        "POISON_STING"
+      ]
+    },
+    {
+      "questionId": "fast:POWDER_SNOW",
+      "questionType": "fast",
+      "displayNameJa": "こなゆき",
+      "answer": 8,
+      "memberMoveIds": [
+        "POWDER_SNOW"
+      ]
+    },
+    {
+      "questionId": "fast:PSYCHO_CUT",
+      "questionType": "fast",
+      "displayNameJa": "サイコカッター",
+      "answer": 9,
+      "memberMoveIds": [
+        "PSYCHO_CUT"
+      ]
+    },
+    {
+      "questionId": "fast:PSYWAVE",
+      "questionType": "fast",
+      "displayNameJa": "サイコウェーブ",
+      "answer": 4,
+      "memberMoveIds": [
+        "PSYWAVE"
+      ]
+    },
+    {
+      "questionId": "fast:ROCK_THROW",
+      "questionType": "fast",
+      "displayNameJa": "いわおとし",
+      "answer": 5,
+      "memberMoveIds": [
+        "ROCK_THROW"
+      ]
+    },
+    {
+      "questionId": "fast:ROLLOUT",
+      "questionType": "fast",
+      "displayNameJa": "ころがる",
+      "answer": 13,
+      "memberMoveIds": [
+        "ROLLOUT"
+      ]
+    },
+    {
+      "questionId": "fast:SAND_ATTACK",
+      "questionType": "fast",
+      "displayNameJa": "すなかけ",
+      "answer": 4,
+      "memberMoveIds": [
+        "SAND_ATTACK"
+      ]
+    },
+    {
+      "questionId": "fast:SCRATCH",
+      "questionType": "fast",
+      "displayNameJa": "ひっかく",
+      "answer": 4,
+      "memberMoveIds": [
+        "SCRATCH"
+      ]
+    },
+    {
+      "questionId": "fast:SHADOW_CLAW",
+      "questionType": "fast",
+      "displayNameJa": "シャドークロー",
+      "answer": 8,
+      "memberMoveIds": [
+        "SHADOW_CLAW"
+      ]
+    },
+    {
+      "questionId": "fast:SNARL",
+      "questionType": "fast",
+      "displayNameJa": "バークアウト",
+      "answer": 13,
+      "memberMoveIds": [
+        "SNARL"
+      ]
+    },
+    {
+      "questionId": "fast:SUCKER_PUNCH",
+      "questionType": "fast",
+      "displayNameJa": "ふいうち",
+      "answer": 7,
+      "memberMoveIds": [
+        "SUCKER_PUNCH"
+      ]
+    },
+    {
+      "questionId": "fast:TAKE_DOWN",
+      "questionType": "fast",
+      "displayNameJa": "とっしん",
+      "answer": 9,
+      "memberMoveIds": [
+        "TAKE_DOWN"
+      ]
+    },
+    {
+      "questionId": "fast:THUNDER_FANG",
+      "questionType": "fast",
+      "displayNameJa": "かみなりのキバ",
+      "answer": 6,
+      "memberMoveIds": [
+        "THUNDER_FANG"
+      ]
+    },
+    {
+      "questionId": "fast:THUNDER_SHOCK",
+      "questionType": "fast",
+      "displayNameJa": "でんきショック",
+      "answer": 9,
+      "memberMoveIds": [
+        "THUNDER_SHOCK"
+      ]
+    },
+    {
+      "questionId": "fast:VOLT_SWITCH",
+      "questionType": "fast",
+      "displayNameJa": "ボルトチェンジ",
+      "answer": 16,
+      "memberMoveIds": [
+        "VOLT_SWITCH"
+      ]
+    },
+    {
+      "questionId": "fast:WATERFALL",
+      "questionType": "fast",
+      "displayNameJa": "たきのぼり",
+      "answer": 10,
+      "memberMoveIds": [
+        "WATERFALL"
+      ]
+    },
+    {
+      "questionId": "fast:WATER_SHURIKEN",
+      "questionType": "fast",
+      "displayNameJa": "みずしゅりけん",
+      "answer": 14,
+      "memberMoveIds": [
+        "WATER_SHURIKEN"
+      ]
+    },
+    {
+      "questionId": "fast:WING_ATTACK",
+      "questionType": "fast",
+      "displayNameJa": "つばさでうつ",
+      "answer": 8,
+      "memberMoveIds": [
+        "WING_ATTACK"
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "dataKind": "production",
+  "seasonId": "twilight-trails-2026",
+  "seasonName": "黄昏の旅路（Twilight Trails）",
+  "dataVersion": 1,
+  "historyEpoch": 1,
+  "league": "great",
+  "rankingLimit": 150,
+  "updatedAt": "2026-11-28T13:38:39.175585Z",
+  "generatedAt": "2026-11-28T13:38:39.175585Z",
+  "sources": [
+    {
+      "path": "src/data/rankings/all/overall/rankings-1500.json",
+      "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/797820327642f49deb8e9706492090ccac680bc7/src/data/rankings/all/overall/rankings-1500.json",
+      "sha256": "5a77353e0b7c9f479a916e517217e8535ac410b87e403c75918e2220e65bc56a",
+      "revision": "797820327642f49deb8e9706492090ccac680bc7",
+      "retrievedAt": "2026-11-28T08:44:21.830657+00:00",
+      "commitDate": "2026-11-24T16:02:44Z"
+    },
+    {
+      "path": "src/data/gamemaster/moves.json",
+      "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/797820327642f49deb8e9706492090ccac680bc7/src/data/gamemaster/moves.json",
+      "sha256": "af29e99757003ec5b2a7e505fd91bd05fab611d6f9a1cb2c7dfc4b8da7587489",
+      "revision": "797820327642f49deb8e9706492090ccac680bc7",
+      "retrievedAt": "2026-11-28T08:44:21.830657+00:00",
+      "commitDate": "2026-11-24T16:02:44Z"
+    },
+    {
+      "url": "https://github.com/hasumotowebdev-coder/gbl-trainer/blob/main/docs/phase4-data-policy.md",
+      "revision": "bb5d82b45a846ece71551f9943213a9bf0469ff48c06f39163fb11a73ac98033",
+      "sha256": "bb5d82b45a846ece71551f9943213a9bf0469ff48c06f39163fb11a73ac98033",
+      "checkedAt": "2026-11-28",
+      "kind": "independent-name-registry"
+    }
+  ],
+  "questionMigrations": []
+}

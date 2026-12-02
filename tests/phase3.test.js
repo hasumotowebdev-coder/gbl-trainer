@@ -1,13 +1,14 @@
-import { prepareData,prepareProduction,buildQuestionGroups } from '../app/js/data.js';
+import { prepareData } from '../app/js/data.js';
 import { createAuth, AUTH_KEY } from '../app/js/auth.js';
 import { mountApp } from '../app/js/app.js';
 import { runLogicTests } from './phase3.logic.mjs';
 import { runProductionTests } from './phase4.logic.mjs';
 import { loadData } from '../app/js/data.js';
-import {runLearningTests,memoryStorage as learningMemory,migrationFixture} from './phase5.logic.mjs';
+import {runLearningTests,memoryStorage as learningMemory,migrationFixture,changedFixture} from './phase5.logic.mjs';
 import {createHistory,HISTORY_KEY} from '../app/js/storage.js';
 import {SETTINGS_KEY} from '../app/js/settings.js';
 import {runSelectionTests,selectionData,finishSession} from './selection.logic.mjs';
+import {runSeasonTests} from './phase6.logic.mjs';
 const fixture = await (await fetch('/__tests__/fixtures/phase3-demo-moves.json')).json();
 const data = prepareData(fixture), results = [];
 const fixedFastData={...data,pools:{...data.pools,fast:[data.pools.fast.find(q=>q.answer===9)]}};
@@ -26,6 +27,7 @@ await runSelectionTests(report);
 const bundle = {};
 for (const name of ['moves.json','moves_previous.json','changed_moves.json','release.json']) bundle[name] = await (await fetch('/data/' + name)).text();
 await runProductionTests(bundle, bytes => crypto.subtle.digest('SHA-256', bytes), report);
+await runSeasonTests(bundle,report);
 const productionData = await loadData();
 const html = (await (await fetch('/index.html')).text()).replace(/<script type="module"[^>]*><\/script>/g,'');
 async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/',learningOverride=null) {
@@ -91,11 +93,11 @@ await test('UI: 360×640 / 390×844で横スクロールなし、テンキー44p
   }
 });
 
-await test('P4 UI: 正式データ4モード・各20問正解・本番表示・360×640', async () => {
+await test('P4/6 UI: 正式データ全利用可能モード・各20問正解・本番表示・360×640', async () => {
   const ui = await makeUI(360,640,false,productionData); ui.login('PIKACHU');
   assert(!ui.byId('data-notice').textContent.includes('人工'));
   assert(ui.byId('data-info').textContent.includes(productionData.master.seasonName));
-  for (const mode of ['fast','charged','calc','mixed']) {
+  for (const mode of ['fast','charged','calc','mixed',...(productionData.pools.changed.length?['changed']:[])]) {
     ui.d.querySelector(`[data-mode="${mode}"]`).click();
     for (let i=0;i<20;i++) {
       const question = Object.values(productionData.pools).flat().find(q => q.displayNameJa === ui.byId('question-name').textContent);
@@ -192,18 +194,7 @@ await test('P5 UI: シーズン/世代変更で履歴リセット表示・ユー
 });
 await test('P5 UI: 変更技は通常と同じIDの履歴、空なら開始不可と理由',async()=>{
   let ui=await makeUI();ui.login('PIKACHU');assert(ui.d.querySelector('[data-mode="changed"]').disabled);assert(ui.byId('changed-reason').textContent.includes('変更技はありません'));ui.app.dispose();ui.iframe.remove();
-  const previous=JSON.parse(bundle['moves.json']),master=JSON.parse(bundle['moves.json']);
-  previous.seasonId='P5_OLD';previous.dataVersion=1;previous.historyEpoch=1;previous.questionMigrations=[];
-  previous.fastMoves=[{moveId:'P5_F',nameJa:'人工通常技',nameEn:'Fixture Fast',energyGain:9,recommendedPokemonCount:1}];
-  previous.chargedMoves=[{moveId:'P5_C',nameJa:'人工ゲージ技',nameEn:'Fixture Charged',energyCost:35,recommendedPokemonCount:1}];
-  previous.questionGroups=buildQuestionGroups(previous);
-  master.fastMoves=JSON.parse(JSON.stringify(previous.fastMoves));master.chargedMoves=JSON.parse(JSON.stringify(previous.chargedMoves));master.questionMigrations=[];
-  master.seasonId='P5_SIMULATED';master.seasonName='人工更新試験';master.dataVersion=2;master.historyEpoch=2;
-  const move=master.fastMoves[0];move.energyGain++;
-  master.questionGroups=buildQuestionGroups(master);
-  const changed={schemaVersion:1,seasonId:master.seasonId,dataVersion:2,previousSeasonId:previous.seasonId,
-    changes:[{moveId:'P5_F',questionType:'fast',reason:'value_changed',oldValue:9,newValue:10,questionId:'fast:P5_F'}]};
-  const updated=prepareProduction(master,{schemaVersion:1,seasonId:master.seasonId,dataVersion:2,historyEpoch:2},previous,changed);
+  const updated=await changedFixture();
   ui=await makeUI(360,640,false,updated);ui.login('PIKACHU');assert(!ui.d.querySelector('[data-mode="changed"]').disabled);
   ui.d.querySelector('[data-mode="changed"]').click();ui.key('1');ui.key('0');ui.step(3000);assert(ui.byId('feedback').textContent.startsWith('正解'));
   const saved=JSON.parse(ui.learningStorage.getItem(HISTORY_KEY));equal(saved.questions['fast:P5_F'].attempts,1);

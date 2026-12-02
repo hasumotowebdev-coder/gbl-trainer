@@ -40,11 +40,11 @@ def write_new_directory(output, writer):
         os.rename(str(candidate), str(output))
 
 
-def fetch_snapshot(revision, output, opener=urllib.request.urlopen):
+def fetch_snapshot(revision, output, opener=urllib.request.urlopen, moves_only=False):
     require(bool(re.fullmatch('[0-9a-f]{40}', revision)), 'full commit SHA required')
     def writer(folder):
         sources = []
-        for path in (RANKING, MOVES):
+        for path in ((MOVES,) if moves_only else (RANKING, MOVES)):
             url = 'https://raw.githubusercontent.com/pvpoke/pvpoke/{}/{}'.format(revision, path)
             request = urllib.request.Request(url, headers={'User-Agent': 'GBL-Trainer-local-update'})
             with opener(request, timeout=45) as response:
@@ -70,8 +70,8 @@ def snapshot_inputs(folder):
     else:
         sources = manifest['sources']
         require(all(s['revision'] == manifest['revision'] for s in sources), 'snapshot revision mismatch')
-    require([s['path'] for s in sources] == [RANKING, MOVES], 'snapshot path mismatch')
-    require(sources[0]['revision'] == sources[1]['revision'], 'mixed snapshot SHA')
+    require([s['path'] for s in sources] in ([RANKING, MOVES], [MOVES]), 'snapshot path mismatch')
+    require(len({s['revision'] for s in sources}) == 1, 'mixed snapshot SHA')
     documents = []
     for source in sources:
         require(re.fullmatch('[0-9a-f]{40}', source['revision']), 'invalid source SHA')
@@ -80,7 +80,7 @@ def snapshot_inputs(folder):
         require(digest(content) == source['sha256'], 'snapshot hash mismatch')
         timestamp(source['retrievedAt'])
         documents.append(json.loads(content.decode('utf-8')))
-    return documents[0], documents[1], sources
+    return (documents[0], documents[1], sources) if len(documents) == 2 else (None, documents[0], sources)
 
 
 def preserve_group_ids(master, old, version):
@@ -125,23 +125,34 @@ def selection_from_old(old, snapshot, explicit=None):
         entries = sorted(rankings, key=lambda r: -r['score'])[:150]
     require(len(entries) == 150, 'original selection missing')
     # Freeze species and recommended move IDs, even if current rankings changed.
-    return [{'speciesId': row['speciesId'], 'moveset': row['moveset'], 'score': 150-i} for i, row in enumerate(entries)]
+    return [dict(speciesId=row['speciesId'], moveset=copy.deepcopy(row['moveset']), score=150-i) for i, row in enumerate(entries)]
 
 
 def build_update(old, previous, rankings, moves, names, sources, evidence, registry,
-                 now=None, original_selection=None):
+                 now=None, original_selection=None, mode=None):
     now = now or datetime.now(timezone.utc)
     validate_master(old)
     season = verify_registered_season({'seasonId': evidence['seasonId']}, registry, now)
     old_season = next((s for s in registry['seasons'] if s['seasonId'] == old['seasonId']), None)
     require(old_season is not None and timestamp(season['startsAt']) >= timestamp(old_season['startsAt']), 'past season update')
-    require(evidence['revision'] == sources[0]['revision'] == sources[1]['revision'], 'evidence/source SHA mismatch')
+    require(evidence['revision'] == sources[-1]['revision'] and all(s['revision'] == sources[-1]['revision'] for s in sources), 'evidence/source SHA mismatch')
     require(evidence.get('officialUrl') == season['sourceUrl'], 'official season evidence mismatch')
     require(isinstance(evidence.get('checkedAt'), str) and evidence['checkedAt'] <= (now + timedelta(hours=9)).date().isoformat(), 'future evidence date')
     require(names.get('usagePolicy', {}).get('status') == 'accepted_personal_noncommercial', 'name usage policy not accepted')
     same = old['seasonId'] == season['seasonId']
-    if same:
+    # Legacy Python callers retain their former policy; CLI must choose explicitly.
+    mode = mode or ('correction' if same else 'targets')
+    require(mode in ('season-energy', 'correction', 'targets'), 'invalid update mode')
+    require(mode != 'correction' or same, 'correction requires the same season')
+    preserved = mode != 'targets'
+    if preserved:
         rankings = original_selection if original_selection is not None else selection_from_old(old, None)
+        require([{'speciesId': r['speciesId'], 'moveset': r['moveset']} for r in rankings] ==
+                old.get('rankingEntries', [{'speciesId': r['speciesId'], 'moveset': r['moveset']} for r in rankings]), 'preserved ranking drift')
+        adopted_sources = [copy.deepcopy(old.get('selectionSource', old['sources'][0])), copy.deepcopy(sources[-1])]
+    else:
+        require(rankings is not None and len(sources) == 2, 'target selection requires same-SHA ranking and moves')
+        adopted_sources = copy.deepcopy(sources)
     known = {m['moveId'] for m in names['moves']}
     source_names = {m['moveId']: m['name'] for m in moves}
     selected = sorted(rankings, key=lambda r: -r['score'])[:150]
@@ -150,8 +161,9 @@ def build_update(old, previous, rankings, moves, names, sources, evidence, regis
     used_ids = {mid for row in selected for mid in row['moveset']}
     require(all(entry.get('usageReview', {}).get('status') == 'accepted_personal_noncommercial' for entry in names['moves'] if entry['moveId'] in used_ids), 'individual name usage review missing')
     master, selected = convert(rankings, moves, names)
-    if same:
-        require(set(move_values(master)) == set(move_values(old)), 'same-season target changed')
+    if preserved:
+        require(set(move_values(master)) == set(move_values(old)), 'preserved target changed')
+    require(all(mid not in move_values(old) or move_values(old)[mid][0] == value[0] for mid,value in move_values(master).items()), 'move category changed')
     version = old['dataVersion'] + 1
     mapping = preserve_group_ids(master, old, version)
     old_values, new_values = move_values(old), move_values(master)
@@ -161,17 +173,20 @@ def build_update(old, previous, rankings, moves, names, sources, evidence, regis
                    'seasonName': (season.get('nameJa') + ' (' + season['nameEn'] + ')') if season.get('nameJa') else season['nameEn'],
                    'dataVersion': version, 'historyEpoch': old['historyEpoch'] + int(reset),
                    'league': 'great', 'rankingLimit': 150, 'updatedAt': when, 'generatedAt': when,
-                   'sources': copy.deepcopy(sources), 'seasonEvidence': copy.deepcopy(evidence),
-                   'selectionSource': copy.deepcopy(old.get('selectionSource', old['sources'][0]) if same else sources[0]),
+                   'sources': adopted_sources, 'seasonEvidence': copy.deepcopy(evidence),
+                   'updateMode': mode, 'selectionSource': copy.deepcopy(adopted_sources[0]),
                    'rankingEntries': [{'speciesId': r['speciesId'], 'moveset': r['moveset']} for r in selected],
                    'questionMigrations': [] if reset else old['questionMigrations'] + [mapping]})
+    master['selectionProof'] = {'entriesSha256': digest(encoded(master['rankingEntries'])),
+                                'moveIdsSha256': digest(encoded(sorted(move_values(master))))}
     master['sources'].append({'url': names['usagePolicy']['recordUrl'], 'revision': digest(encoded(names)),
                               'sha256': digest(encoded(names)), 'checkedAt': names['checkedAt'], 'kind': 'independent-name-registry'})
     validate_master(master)
     validate_evidence(master)
-    compare_keys = ('fastMoves', 'chargedMoves', 'questionGroups')
-    if same and all(master[k] == old[k] for k in compare_keys):
+    compare_keys = ('fastMoves', 'chargedMoves', 'questionGroups', 'rankingEntries')
+    if same and all(master[k] == old.get(k) for k in compare_keys):
         return None
+    require(mode != 'season-energy' or not same, 'changed same-season performance requires correction mode')
     saved_previous = previous if same else copy.deepcopy(old)
     return master, saved_previous, changed_between(master, saved_previous), reset
 
@@ -188,19 +203,20 @@ def write_bundle(folder, master, previous, changed):
 
 
 def candidate(snapshot, current, names_path, evidence_path, registry_path, output,
-              original=None, approval=None, now=None):
+              original=None, approval=None, now=None, mode=None):
     validate_bundle(current)
     baseline = bundle_fingerprint(current)
     rankings, moves, sources = snapshot_inputs(snapshot)
     old, previous = read(current / 'moves.json'), read(current / 'moves_previous.json')
     evidence, registry, names = read(evidence_path), read(registry_path), read(names_path)
-    frozen = selection_from_old(old, snapshot, original) if old['seasonId'] == evidence['seasonId'] else None
-    result = build_update(old, previous, rankings, moves, names, sources, evidence, registry, now, frozen)
+    mode = mode or ('correction' if old['seasonId'] == evidence['seasonId'] else 'targets')
+    frozen = selection_from_old(old, snapshot, original) if mode != 'targets' else None
+    result = build_update(old, previous, rankings, moves, names, sources, evidence, registry, now, frozen, mode)
     if result is None:
         return {'status': 'unchanged', 'baseline': baseline}
     master, previous, changed, reset = result
     master['sources'][-1]['revision'] = master['sources'][-1]['sha256'] = digest(names_path.read_bytes())
-    difference = {'seasonId': master['seasonId'], 'revision': sources[0]['revision'], 'baseline': baseline,
+    difference = {'seasonId': master['seasonId'], 'revision': sources[-1]['revision'], 'updateMode': mode, 'baseline': baseline,
                   'oldCounts': counts(old), 'newCounts': counts(master), 'resetHistory': reset,
                   'valueChanges': [{'moveId': mid, 'old': list(move_values(old)[mid]), 'new': list(value)}
                                    for mid, value in sorted(move_values(master).items()) if mid in move_values(old) and move_values(old)[mid] != value],
@@ -216,6 +232,8 @@ def candidate(snapshot, current, names_path, evidence_path, registry_path, outpu
         write_bundle(folder, master, previous, changed)
         validate_bundle(folder)
         (folder / 'review.json').write_bytes(encoded(difference))
+        if mode != 'targets' and old.get('rankingEntries') is None:
+            shutil.copyfile(str(original / 'pvpoke' / RANKING), str(folder / 'selection-origin.json'))
         if decreased:
             (folder / 'count-approval.json').write_bytes(encoded(read(approval)))
     write_new_directory(output, writer)
@@ -239,11 +257,22 @@ def compare_transition(current, candidate_folder):
     mapping = preserve_group_ids(expected, old, master['dataVersion'])
     require(master['questionGroups'] == expected['questionGroups'] and master.get('retiredQuestionIds') == expected['retiredQuestionIds'], 'question ID transition mismatch')
     require(master['questionMigrations'] == ([] if reset else old['questionMigrations'] + [mapping]), 'migration transition mismatch')
-    if master['seasonId'] == old['seasonId']:
+    mode = master.get('updateMode')
+    require(mode == report.get('updateMode') and mode in ('season-energy', 'correction', 'targets'), 'review mode mismatch')
+    same = master['seasonId'] == old['seasonId']
+    require(mode != 'season-energy' or not same, 'season-energy requires new season')
+    require(mode != 'correction' or same, 'correction requires same season')
+    if mode != 'targets':
+        require(set(move_values(master)) == set(move_values(old)), 'preserved target drift')
+        require(master['sources'][0] == old.get('selectionSource', old['sources'][0]), 'preserved source drift')
+        entries = old.get('rankingEntries')
+        if entries is None:
+            raw = (candidate_folder / 'selection-origin.json').read_bytes()
+            require(digest(raw) == old['sources'][0]['sha256'], 'legacy selection hash mismatch')
+            entries = [{'speciesId': r['speciesId'], 'moveset': r['moveset']} for r in sorted(json.loads(raw.decode('utf-8')), key=lambda r: -r['score'])[:150]]
+        require(master['rankingEntries'] == entries, 'preserved ranking drift')
+    if same:
         require(read(candidate_folder / 'moves_previous.json') == read(current / 'moves_previous.json'), 'previous season overwritten')
-        require(set(move_values(master)) == set(move_values(old)), 'same-season target drift')
-        if old.get('rankingEntries') is not None:
-            require(master.get('rankingEntries') == old['rankingEntries'], 'same-season ranking drift')
     else:
         require(read(candidate_folder / 'moves_previous.json') == old, 'previous master not preserved')
     if any(len(master[key]) * 5 <= len(old[key]) * 4 for key in ('fastMoves', 'chargedMoves')):
@@ -300,8 +329,10 @@ def main():
     fetch = commands.add_parser('fetch')
     fetch.add_argument('--sha', required=True)
     fetch.add_argument('--output', type=Path, required=True)
+    fetch.add_argument('--moves-only', action='store_true')
     build = commands.add_parser('candidate')
     build.add_argument('--snapshot', type=Path, required=True)
+    build.add_argument('--mode', required=True, choices=['season-energy', 'correction', 'targets'])
     build.add_argument('--current', type=Path, default=ROOT / 'app/data')
     build.add_argument('--names', type=Path, default=ROOT / 'data/move-names-ja.approved.json')
     build.add_argument('--evidence', type=Path, required=True)
@@ -321,9 +352,9 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'fetch':
-            fetch_snapshot(args.sha, args.output); result = {'status': 'fetched', 'revision': args.sha}
+            fetch_snapshot(args.sha, args.output, moves_only=args.moves_only); result = {'status': 'fetched', 'revision': args.sha}
         elif args.command == 'candidate':
-            result = candidate(args.snapshot, args.current, args.names, args.evidence, args.seasons, args.output, args.original_snapshot, args.count_approval)
+            result = candidate(args.snapshot, args.current, args.names, args.evidence, args.seasons, args.output, args.original_snapshot, args.count_approval, mode=args.mode)
         elif args.command == 'compare':
             result = compare_transition(args.current, args.candidate)
         elif args.command == 'apply':

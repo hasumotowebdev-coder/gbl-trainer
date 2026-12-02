@@ -93,11 +93,34 @@ export function prepareProduction(master, release, previous, changed) {
         !source.url.includes(`/${source.revision}/`) || !/^[a-f0-9]{40}$/.test(source.revision) ||
         !/^[a-f0-9]{64}$/.test(source.sha256) || !Number.isFinite(Date.parse(source.retrievedAt))) fail('出典情報が不正です。');
   }
-  if (master.sources[0].revision !== master.sources[1].revision) fail('取得元のSHAが一致しません。');
+  if (master.updateMode !== undefined) {
+    if (!['season-energy','correction','targets'].includes(master.updateMode) || !Array.isArray(master.rankingEntries) ||
+        master.rankingEntries.length !== 150 || JSON.stringify(master.selectionSource) !== JSON.stringify(master.sources[0]) ||
+        !/^[a-f0-9]{64}$/.test(master.selectionProof?.entriesSha256) ||
+        !/^[a-f0-9]{64}$/.test(master.selectionProof?.moveIdsSha256)) fail('選定範囲の管理情報が不正です。');
+  }
+  if (master.sources[0].revision !== master.sources[1].revision &&
+      !['season-energy','correction'].includes(master.updateMode)) fail('取得元のSHAが一致しません。');
+  if (master.seasonEvidence && master.seasonEvidence.revision !== master.sources[1].revision) fail('性能のシーズン根拠が一致しません。');
   for (const move of [...master.fastMoves || [], ...master.chargedMoves || []]) {
     if (!text(move.nameEn) || !Number.isInteger(move.recommendedPokemonCount) || move.recommendedPokemonCount < 1 || move.recommendedPokemonCount > 150) fail('技の管理情報が不正です。');
   }
   const data=prepareData(master), expected=[];
+  if (master.updateMode !== undefined) {
+    const entries=master.rankingEntries, counts=new Map(), categories=new Map();
+    if (new Set(entries.map(row=>row.speciesId)).size!==150) fail('選定掲載件が重複しています。');
+    for(const row of entries) {
+      if(!text(row.speciesId) || !Array.isArray(row.moveset) || row.moveset.length<2 || row.moveset.length>4 ||
+          new Set(row.moveset).size!==row.moveset.length) fail('推奨技の記録が不正です。');
+      row.moveset.forEach((mid,i)=>{
+        const kind=i===0?'fast':'charged';
+        if(categories.has(mid) && categories.get(mid)!==kind) fail('選定技の分類が不正です。');
+        categories.set(mid,kind);counts.set(mid,(counts.get(mid)||0)+1);
+      });
+    }
+    const all=[...master.fastMoves.map(m=>[m,'fast']),...master.chargedMoves.map(m=>[m,'charged'])];
+    if(counts.size!==all.length || all.some(([m,kind])=>categories.get(m.moveId)!==kind || counts.get(m.moveId)!==m.recommendedPokemonCount)) fail('選定範囲と技が一致しません。');
+  }
   if(previous!==null) {
     const before=new Map([...previous.fastMoves.map(m=>[m.moveId,['fast',m.energyGain]]),...previous.chargedMoves.map(m=>[m.moveId,['charged',m.energyCost]])]);
     for(const group of [...data.pools.fast,...data.pools.charged]) for(const mid of group.memberMoveIds) {
@@ -129,5 +152,14 @@ export async function loadData({ fetcher = fetch, digest = bytes => globalThis.c
     if (hash !== release.files[name]) fail('データが破損しているか、更新中です。再読み込みしてください。');
     return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   }));
-  return prepareProduction(documents[0], release, documents[1], documents[2]);
+  const master=documents[0];
+  if(master.updateMode!==undefined) {
+    const hashes=[master.rankingEntries,[...master.fastMoves,...master.chargedMoves].map(m=>m.moveId).sort()];
+    for(const [i,key] of ['entriesSha256','moveIdsSha256'].entries()) {
+      const bytes=new TextEncoder().encode(JSON.stringify(hashes[i],null,2)+'\n');
+      const hash=[...new Uint8Array(await digest(bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      if(hash!==master.selectionProof?.[key]) fail('選定範囲の検証に失敗しました。');
+    }
+  }
+  return prepareProduction(master, release, documents[1], documents[2]);
 }

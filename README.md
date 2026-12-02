@@ -2,7 +2,7 @@
 
 非公式・非商用の個人向けPokémon GO GBL学習アプリ。HTML/CSS/JavaScriptとPython標準ライブラリを使用します。
 
-Phase 4のPages公開・実機確認・期限自動採点改善はユーザー確認済み。Phase 5ではローカル技データ更新、学習履歴/設定保存、変更技クイズを実装しました。今回のPhase 5版のデプロイは未実施です。
+Phase 4のPages公開・実機確認・期限自動採点改善はユーザー確認済み。Phase 5ではローカル技データ更新、学習履歴/設定保存、変更技クイズを実装しました。Phase 6で新シーズンの性能のみをローカル反映しました。今回の版は未デプロイです。
 
 - [要件](docs/requirements.md)・[基本設計](docs/design.md)・[データ仕様](docs/data-specification.md)・[計画](docs/implementation-plan.md)
 - [Phase 4報告](docs/phase4-report.md)・[起動/公開手順](docs/pages-guide.md)・[データ利用方針](docs/phase4-data-policy.md)
@@ -18,7 +18,7 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 
 アプリ：[http://127.0.0.1:8000/gbl-trainer/](http://127.0.0.1:8000/gbl-trainer/)。簡易パスワードは`PIKACHU`。ブラウザ試験：[http://127.0.0.1:8000/__tests__/phase3.html](http://127.0.0.1:8000/__tests__/phase3.html)。停止はCtrl+C。
 
-採用PvPoke SHAは`797820327642f49deb8e9706492090ccac680bc7`。次シーズン調整を含みません。通常技41 ID・ゲージ技103 ID、出題は41/100/117の258問です。セッションは20問固定・通常15問＋復習最大5問・初期3秒、正解0.5秒/不正解・時間切れ3秒。人工フィクスチャはtests/fixtures/phase3-demo-moves.jsonに分離しました。本番データの読込失敗時は出題を停止します。
+現行ローカルデータは「うたた寝の途（Daydream Destinations）」、dataVersion=2/historyEpoch=2。性能SHAは`a977965d47354ab67c060e4c5941a56e5d13c4f6`、選定元SHAは`797820327642f49deb8e9706492090ccac680bc7`。旧150掲載件・moveset・144技IDを維持し、エネルギー変更4技を反映しました。通常技41 ID・ゲージ技103 ID、出題は41/100/117の258問です。セッションは20問固定・通常15問＋復習最大5問・初期3秒、正解0.5秒/不正解・時間切れ3秒。人工フィクスチャはtests/fixtures/phase3-demo-moves.jsonに分離しました。本番データの読込失敗時は出題を停止します。
 
 `python -m unittest discover -s tests -v`でPython試験、Node.jsが既にある環境では`node tests/phase4.node.mjs`でJavaScriptロジック試験を実行できます。ブラウザ試験にも同じロジック試験を含むため、ローカル開発のためにNode.jsを追加導入する必要はありません。原本依存の試験はresearch取得物がない環境では理由付きでスキップします。
 
@@ -28,8 +28,10 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 
 CIのJavaScript試験はactions/setup-node@v6でNode.js 24系を指定し、node --versionをログへ出力します。ルートのpackage.jsonはprivateとtype: moduleのみで、npm依存・npm install・実験的オプションは不要です。ローカルで同じ試験を実行する場合はNode.js 24系を使用してください。
 
-Phase 4の実利用改善として、全4モードで期限時点の入力を自動採点します。入力一致なら正解、不一致なら通常誤答、未入力だけ時間切れ。回答ボタン/Enterも維持し、入力一致だけでは採点しません。自動採点の回答時間は3秒として集計します（初期設定）。ブラウザ回帰試験は63項目です。
+Phase 4の実利用改善として、全4モードで期限時点の入力を自動採点します。入力一致なら正解、不一致なら通常誤答、未入力だけ時間切れ。回答ボタン/Enterも維持し、入力一致だけでは採点しません。自動採点の回答時間は3秒として集計します（初期設定）。ブラウザ回帰試験は67項目です。
 
-Phase 5の更新は[Codex向け運用手順](docs/operation-guide.md)に従います。データ更新専用Workflow・ブラウザ管理画面・自動コミット/push/デプロイはありません。初回は変更技が空のため理由を表示して開始不可。ホームの累計はlocalStorageへ保存し、シーズン/履歴世代変更でリセット、設定は別保存で維持します。詳細設定UIはPhase 7です。[Phase 5報告](docs/phase5-report.md)を参照してください。
+Phase 5の更新は[Codex向け運用手順](docs/operation-guide.md)に従います。データ更新専用Workflow・ブラウザ管理画面・自動コミット/push/デプロイはありません。初回版は変更技が空でしたが、現行版は4技が対象です。ホームの累計はlocalStorageへ保存し、シーズン/履歴世代変更でリセット、設定は別保存で維持します。詳細設定UIはPhase 7です。[Phase 5報告](docs/phase5-report.md)を参照してください。
 
 出題方式は通常/復習を独立抽出するため、両グループの同一問題は残します。復習はモード別の直近3完了セッションの誤答・未入力時間切れから選び、中断は累積だけ記録します。旧10問/50問と出題順選択は廃止し、既存累積履歴・時間設定は維持します。[改善報告](docs/question-selection-report.md)を参照してください。
+
+更新はシーズン開始に性能のみ、後日の別指示で対象再選定する2段階方式です。[Phase 6報告](docs/phase6-report.md)を参照してください。

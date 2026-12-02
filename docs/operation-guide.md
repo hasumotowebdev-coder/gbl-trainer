@@ -1,6 +1,6 @@
 # Codex向けローカル技データ更新手順
 
-更新：2026-11-29。ユーザーが「GBL Trainerの技データを最新シーズンに更新してください」と依頼した際の手順。調査・取得・生成・検証・ローカル反映はCodex、コミット・push・Pages Workflowの実行はユーザーが行う。データ更新専用Workflow、ブラウザ管理画面、自動コミット・push・デプロイは使わない。
+更新：2026-12-02。ユーザーが「GBL Trainerの技データを最新シーズンに更新してください」と依頼した際の手順。調査・取得・生成・検証・ローカル反映はCodex、コミット・push・Pages Workflowの実行はユーザーが行う。データ更新専用Workflow、ブラウザ管理画面、自動コミット・push・デプロイは使わない。
 
 ## 1. 着手とシーズン確認
 
@@ -14,7 +14,7 @@ data/seasons.jsonへ正式なseasonId、nameEn、確認できたnameJa、startsA
 
 [PvPoke](https://github.com/pvpoke/pvpoke)のコミット履歴と技ファイル・通常スーパーリーグ総合ランキングの更新履歴を確認する。公式の主要変更・増減方向と反映状態を比較し、必要なら信頼できる実戦検証も用いる。全技の独自実測は不要だが、既知の矛盾や次季先行反映を含むSHAは採用しない。名前の確認と性能の確認は分ける。
 
-採用する40桁のコミットSHAを一度固定する。ランキングと技性能のraw URLは必ずこのSHAで取得する。更新時のPvPoke LICENSEも同じSHAで確認し、許諾文・著作権表示を保持する。条件が変わった場合は新条件を整理するまで停止する。PATや有料APIは不要。
+採用する40桁の性能SHAを固定する。シーズン開始の性能更新では旧ランキング選定SHAを維持する。後日のtargetsだけはランキングと性能を同一SHAで取得する。更新時のPvPoke LICENSEも同じSHAで確認し、許諾文・著作権表示を保持する。条件が変わった場合は新条件を整理するまで停止する。PATや有料APIは不要。
 
 research/配下に今回専用の新しい作業ディレクトリを作り、season-evidence.jsonを保存する。これは調査記録として手で作る承認根拠であり、性能マスターを手作業で編集するものではない。
 
@@ -37,10 +37,10 @@ decision=acceptedは実際に確認した後だけ記入する。空の根拠や
 以下のpythonはPython 3.7以降を指す。既定のpythonがPython 2なら、既存のPython 3実行ファイルのフルパスを指定する。追加パッケージは不要。SHAとパスは今回の実値へ置換する。
 
 ```powershell
-python scripts/update_data.py fetch --sha FULL_40_CHARACTER_SHA --output research/update-work/snapshot
+python scripts/update_data.py fetch --sha FULL_40_CHARACTER_SHA --moves-only --output research/update-work/snapshot
 ```
 
-取得する原本はsrc/data/rankings/all/overall/rankings-1500.jsonとsrc/data/gamemaster/moves.json。HTTP成功・URL・JSON形式・サイズを確認し、SHA・URL・実取得日時・SHA-256をmanifestへ記録する。一時ディレクトリで完了してから出力し、既存出力を上書きしない。外部翻訳JSONは取得も入力もしない。
+性能のみではsrc/data/gamemaster/moves.jsonだけ取得する。targetsでは--moves-onlyを外し、src/data/rankings/all/overall/rankings-1500.jsonも同一SHAから取得する。HTTP成功・URL・JSON形式・サイズを確認し、SHA・URL・実取得日時・SHA-256をmanifestへ記録する。一時ディレクトリで完了してから出力し、既存出力を上書きしない。外部翻訳JSONは取得も入力もしない。
 
 ## 4. 日本語名対応表
 
@@ -53,20 +53,33 @@ Codexが日本語版GOで使われる名称を個別にWeb調査し、公式優�
 ## 5. 候補生成
 
 ```powershell
-python scripts/update_data.py candidate --snapshot research/update-work/snapshot --evidence research/update-work/season-evidence.json --output research/update-work/candidate
+python scripts/update_data.py candidate --mode season-energy --snapshot research/update-work/snapshot --evidence research/update-work/season-evidence.json --output research/update-work/candidate
 ```
 
---currentの既定はapp/data、--namesは独立名称表、--seasonsはdata/seasons.json。新シーズンではscore降順・同点元配列順の上位150掲載件を選び直す。シャドウ/フォルムは掲載単位で保持し、movesetだけを使う。
+--currentの既定はapp/data、--namesは独立名称表、--seasonsはdata/seasons.json。--modeは必須。season-energyは新シーズンの性能のみ更新、correctionは同季性能訂正、targetsは後日の対象再選定。通常のシーズン開始ではseason-energyを使い、ランキングとmovesetを選び直さない。
 
-同一シーズンでは現行masterのrankingEntriesで150掲載件・推奨技IDを固定し、新たに取得したランキングを選び直しに使わない。初回Twilight Trails版にはrankingEntriesがないため、最初の同一シーズン訂正時だけ--original-snapshotで元のランキング取得物を指定する。
+season-energy/correctionでは現行masterのrankingEntriesで150掲載件・推奨技IDを固定し、新ランキングを選び直しに使わない。初回Twilight Trails版にはrankingEntriesがないため、最初の性能更新で--original-snapshotを指定する。research/phase2が未配置なら、旧SHAをfetch（--moves-onlyなし）して復元する。
 
 ```powershell
-python scripts/update_data.py candidate --snapshot research/update-work/snapshot --evidence research/update-work/season-evidence.json --original-snapshot research/phase2 --output research/update-work/candidate
+python scripts/update_data.py candidate --mode season-energy --snapshot research/update-work/snapshot --evidence research/update-work/season-evidence.json --original-snapshot research/phase2 --output research/update-work/candidate
 ```
 
-元取得物がなければ現行masterのsources[0]と同じSHAをfetchで取り直し、原本ハッシュが一致することを確認して指定する。元の配列や推奨技を推測して再構成しない。新masterにはrankingEntriesとselectionSourceを保持する。sourcesのランキング・性能は同一取得SHAだが、同季の選定範囲を固定した元SHAはselectionSourceに別記する。
+元取得物がなければ現行masterのsources[0]と同じSHAをfetchで取り直し、原本ハッシュが一致することを確認して指定する。元の配列や推奨技を推測して再構成しない。新masterにはrankingEntriesとselectionSourceを保持する。sources[0]は旧選定原本、sources[1]は新性能原本、selectionSourceはsources[0]と一致する。seasonEvidence.revisionは性能SHA。updateModeとselectionProofで異なるSHAの意図的使用を検証する。初回復元原本は候補のselection-origin.jsonにも保存しcompare/applyで旧ハッシュを再確認する。原本はGit/Pages対象外。
 
-実質的な技要素・問題グループの変更がなければstatus=unchangedで終了し、出力・dataVersion・historyEpoch・updatedAtを変えない。取得日時や原本の威力だけの変更で不要なデータ更新を行わない。
+同一シーズンで技要素・問題グループ・掲載件に実質的変更がなければstatus=unchangedで終了し、出力・dataVersion・historyEpoch・updatedAtを変えない。取得日時や原本の威力だけの変更で不要なデータ更新を行わない。
+
+### 5.1 後日の第2段階（今回実行禁止）
+
+環境安定後、ユーザーが対象再選定を指示した場合だけtargetsを使う。公式変更・PvPoke反映を再確認し、同一SHAのランキングと性能を取得して新しいseason-evidence.jsonを記録する。
+
+```powershell
+python scripts/update_data.py fetch --sha REVIEWED_FULL_SHA --output research/targets-work/snapshot
+python scripts/update_data.py candidate --mode targets --snapshot research/targets-work/snapshot --evidence research/targets-work/season-evidence.json --output research/targets-work/candidate
+```
+
+score降順・同点元配列順で先頭150掲載件を再選定し、movesetのみから抽出する。未知IDは名称調査・対応表追加後に新候補へ再実行。20%減少停止は維持し、以下のcompare/validate/test/applyを行う。同季のpreviousは維持し、前季基準で変更技を再生成する。既存技の正解値が変わらなければhistoryEpochは維持し、questionMigrationsで継続する問題の累積と復習を保持する。新規技追加・削除だけでは全履歴をリセットしない。
+
+同季の性能訂正は--mode correctionと--moves-only取得を使う。season-energyで同じデータを再実行するとunchanged。同季で異なる性能を反映する場合はcorrectionを要求する。対象選定方式を暗黙に切り替えない。
 
 ## 6. 差分・安全停止
 
@@ -75,7 +88,7 @@ python scripts/update_data.py compare --candidate research/update-work/candidate
 python scripts/production_data.py validate --folder research/update-work/candidate
 ```
 
-review.jsonの技数・問題数、現行版とのvalueChanges、前シーズンとのchanges、resetHistory、baseline、differenceSha256を確認する。通常/ゲージ技ID数を個別に比較し、newCount×5 <= oldCount×4なら20%以上減少として停止する。問題統合後の問題数はこの停止条件に使わない。
+review.jsonとmasterのupdateMode・選定元/性能SHA・selectionProof、技数・問題数、現行版とのvalueChanges、前シーズンとのchanges、resetHistory、baseline、differenceSha256を確認する。通常/ゲージ技ID数を個別に比較し、newCount×5 <= oldCount×4なら20%以上減少として停止する。問題統合後の問題数はこの停止条件に使わない。
 
 減少が正常である根拠を調査し、対象seasonId/revision/baseline/differenceSha256を示してユーザーの明示承認を得た場合に限り、これら4項目とapprovedByUser=trueを記したJSONを--count-approvalで指定して再実行する。Codexが独断でこの承認を作らない。差分が変われば承認は無効。他の検証失敗は解除されない。生成実行時刻の違いだけで承認が失効しないよう、差分ハッシュはgeneratedAt/updatedAtを除いている。
 

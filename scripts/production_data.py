@@ -196,7 +196,16 @@ def validate_master(master):
         require(all(recommendations[m['moveId']] == m['recommendedPokemonCount'] for key in ('fastMoves', 'chargedMoves') for m in master[key]), 'recommendation count mismatch')
     sources_pvpoke = sources[:2]
     require([s.get('path') for s in sources_pvpoke] == [RANKING, MOVES], 'wrong PvPoke source paths')
-    require(sources_pvpoke[0]['revision'] == sources_pvpoke[1]['revision'] and len(sources_pvpoke[0]['revision']) == 40, 'mixed source SHA')
+    require(all(len(s['revision']) == 40 for s in sources_pvpoke), 'invalid PvPoke SHA')
+    if 'updateMode' in master:
+        require(master['updateMode'] in ('season-energy', 'correction', 'targets'), 'invalid update mode')
+        require(entries is not None and master.get('selectionSource') == sources[0], 'selection provenance mismatch')
+        proof = master.get('selectionProof', {})
+        require(proof.get('entriesSha256') == digest(encoded(entries)) and
+                proof.get('moveIdsSha256') == digest(encoded(sorted(move_values(master)))), 'selection proof mismatch')
+    if sources_pvpoke[0]['revision'] != sources_pvpoke[1]['revision']:
+        require(master.get('updateMode') in ('season-energy', 'correction') and entries is not None,
+                'mixed source SHA requires preserved selection')
     for source in sources_pvpoke:
         require(source['url'] == 'https://raw.githubusercontent.com/pvpoke/pvpoke/{}/{}'.format(source['revision'], source['path']), 'source URL/SHA mismatch')
     for cost in {m['energyCost'] for m in master['chargedMoves']}:
@@ -300,7 +309,7 @@ def validate_evidence(master):
         verify_initial(master, read(ROOT / 'data/initial-release.json'))
         return
     evidence = master.get('seasonEvidence', {})
-    require(evidence.get('seasonId') == master['seasonId'] and evidence.get('revision') == master['sources'][0]['revision'], 'season evidence mismatch')
+    require(evidence.get('seasonId') == master['seasonId'] and evidence.get('revision') == master['sources'][1]['revision'], 'season evidence mismatch')
     require(evidence.get('decision') == 'accepted' and nonempty(evidence.get('note')), 'season alignment not confirmed')
     require(re.fullmatch(r'\d{4}-\d\d-\d\d', evidence.get('checkedAt', '')), 'invalid evidence date')
     timestamp(evidence['checkedAt'] + 'T00:00:00Z')

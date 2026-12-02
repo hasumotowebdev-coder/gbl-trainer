@@ -1,7 +1,40 @@
 {
   "schemaVersion": 1,
-  "seasonId": "twilight-trails-2026",
-  "dataVersion": 1,
-  "previousSeasonId": null,
-  "changes": []
+  "seasonId": "daydream-destinations-2026",
+  "dataVersion": 2,
+  "previousSeasonId": "twilight-trails-2026",
+  "changes": [
+    {
+      "moveId": "DIG",
+      "questionType": "charged",
+      "reason": "value_changed",
+      "oldValue": 50,
+      "newValue": 45,
+      "questionId": "charged:DIG"
+    },
+    {
+      "moveId": "MUD_BOMB",
+      "questionType": "charged",
+      "reason": "value_changed",
+      "oldValue": 45,
+      "newValue": 50,
+      "questionId": "charged:MUD_BOMB"
+    },
+    {
+      "moveId": "ROCK_SLIDE",
+      "questionType": "charged",
+      "reason": "value_changed",
+      "oldValue": 45,
+      "newValue": 40,
+      "questionId": "charged:ROCK_SLIDE"
+    },
+    {
+      "moveId": "ROCK_THROW",
+      "questionType": "fast",
+      "reason": "value_changed",
+      "oldValue": 5,
+      "newValue": 4,
+      "questionId": "fast:ROCK_THROW"
+    }
+  ]
 }

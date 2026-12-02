@@ -1,6 +1,6 @@
 # GBL Trainer 基本設計書
 
-版：1.6 / 2026-11-29（20問固定・通常/復習独立抽出・完了セッション履歴）。
+版：1.7 / 2026-12-02（2段階更新・選定SHAと性能SHAの分離）。
 
 ## 1. 構成
 静的SPA（HTML/CSS/JavaScript ES modules）、Python標準ライブラリ中心の更新処理、Codexによるローカル更新とGitHub Actionsによるユーザーの手動デプロイ。アプリの配信・実行にReact、Node.jsサーバー、DB、Service Workerは不要。CIのJavaScriptテストにはsetup-node@v6で指定したNode.js 24系を使い、実際の版をログへ出力する。ルートの最小package.jsonのtype: moduleで.jsをES Modulesとして解釈し、実験的オプションを使用しない。npm依存・インストール・ビルド処理は追加しない。package.jsonはapp/の外に置き、Pages成果物へ含めない。開発用のテストツール追加は必要性を報告して承認を得る。
@@ -109,7 +109,7 @@ gbl-trainer/
 
 data/は生成用入力でPages配信外。日本語名の出典・確認日と利用条件はここで管理し、公開可能なもののみGitへ追加する。research/の取得物・旧候補はローカル検証専用。app/へ検証候補を直接コピーしない。技マスターとquestionGroups・変更技・履歴移行情報は同じdataVersionで検証する。
 
-## 9. 段階実装と公開
+## 8. 段階実装と公開
 
 Phase 3は基本クイズ・簡易認証、初期値と最低限のタイマー・結果まで。Phase 4でTwilight Trails版のPages公開、Phase 5で履歴・設定維持・変更技・更新・再デプロイを揃え、Phase 6でDaydream Destinationsへの実更新を確認する。苦手問題・誤答復習・選択設定など残りはPhase 7。画面一覧は完成版の構成であり、各段階の実装範囲は実装計画書に従う。
 
@@ -123,5 +123,13 @@ Phase 4でloadDataを正式マスター専用へ切り替えた。release.json�
 
 技性能はPvPokeを基準とし、公式変更・更新履歴・実戦検証で評価する。特殊技について公式数値や独立実測がないことだけで未完了としない。公開判断には採用SHAと既知の矛盾の有無・確認範囲を記録する。コミット・pushはユーザーの手動運用とし、エージェントや更新Workflowによる自動コミットを前提にしない。
 
-## 8. 補完判断
+## 9. 2段階更新の処理境界
+
+update_data.pyのcandidateは--modeを必須とし、season-energy（新季・旧対象維持）、correction（同季・旧対象維持）、targets（対象再選定）を区別する。性能のみでは新ランキングを選定せず、旧rankingEntriesから変換用の順位を復元する。旧版に記録がなければ旧SHAの原本とハッシュを照合する。targetsは同一SHAのランキング・性能から選ぶ。現在のPhase 6指示ではtargetsを実行しない。
+
+sources[0]は実際に採用したランキング原本、sources[1]は性能原本。selectionSourceはsources[0]と一致する。updateMode・rankingEntries・selectionProof（掲載件と対象IDの内容ハッシュ）を保存する。SHA混在はseason-energy/correctionだけ許可し、候補比較で旧選定・ID集合・出典を照合する。ブラウザも公開JSONの選定契約・ハッシュを確認する。
+
+新季は前季masterを保持しdataVersion/historyEpochを増加。同季targetsはpreviousを保持し、既存IDの正解値変更時だけhistoryEpochを増加。それ以外はquestionMigrationsで累積と復習を引き継ぐ。設定のキーは変更・削除しない。前季比較の変更技と直前版比較の履歴リセットを分離する。候補・比較・バックアップ・指紋・排他反映と旧版保護は従来どおり。手動Pages Workflowと17ファイル配信を維持する。
+
+## 10. 補完判断
 未指定の細部として、タイムアウトの集計方法、空プールの扱い、誤答復習の問数、バックグラウンド時の挙動、入力上限、保存異常の扱いを本書で補完した。仕様変更が必要なら実装前に報告する。
