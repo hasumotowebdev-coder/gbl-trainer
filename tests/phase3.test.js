@@ -283,13 +283,13 @@ await test('技カウントUI: 長い技名・特殊版・全213問が360×640�
 });
 
 await test('制限時間UI: 保存値の初期選択・即時保存/表示・復元・他設定と既存履歴を保持',async()=>{
-  for(const savedLimit of [1000,2000,3000,5000,10000,15000]) {
+  for(const savedLimit of [1000,1500,2000,3000,5000,10000,15000]) {
     const disk=learningMemory();disk.setItem(SETTINGS_KEY,JSON.stringify({count:20,limitMs:savedLimit,incorrectMs:2000,order:'review'}));
     const h=createHistory(data,()=>disk);h.completeSession('fast',finishSession(data,'fast',[data.pools.fast[0].questionId],h));const prior=disk.getItem(HISTORY_KEY);
     let ui=await makeUI(360,640,false,data,undefined,'/',disk);
     try {
-      ui.login('PIKACHU');equal(Number(ui.d.querySelector('[name="limitMs"]:checked').value),savedLimit<=5000?savedLimit:3000);
-      for(const limitMs of [1000,2000,3000,5000]) {
+      ui.login('PIKACHU');equal(Number(ui.d.querySelector('[name="limitMs"]:checked').value),savedLimit===1000?1500:savedLimit<=5000?savedLimit:3000);
+      for(const limitMs of [1500,2000,3000,5000]) {
         ui.d.querySelector(`[name="limitMs"][value="${limitMs}"]`).click();
         equal(Number(ui.d.querySelector('[name="limitMs"]:checked').value),limitMs);
         equal(JSON.parse(disk.getItem(SETTINGS_KEY)),{count:20,limitMs,incorrectMs:2000,order:'review'});
@@ -300,16 +300,16 @@ await test('制限時間UI: 保存値の初期選択・即時保存/表示・復
     } finally {ui.app.dispose();ui.iframe.remove();}
   }
 });
-await test('制限時間UI: 全6モード×1/2/3/5秒で20問自動正解・バー/平均・再挑戦・クイズ中変更拒否',async()=>{
+await test('制限時間UI: 全6モード×1.5/2/3/5秒で20問自動正解・バー/平均・再挑戦・クイズ中変更拒否',async()=>{
   const disk=learningMemory(),ui=await makeUI(360,640,false,productionData,undefined,'/',disk);
   try {
     ui.login('PIKACHU');
-    for(const limitMs of [1000,2000,3000,5000]) {
+    for(const limitMs of [1500,2000,3000,5000]) {
       ui.d.querySelector(`[name="limitMs"][value="${limitMs}"]`).click();
       for(const mode of ['fast','charged','calc','combo','mixed','changed']) {
         ui.d.querySelector(`[data-mode="${mode}"]`).click();assert(ui.byId('home-view').hidden);equal(ui.byId('remaining').textContent,`残り${(limitMs/1000).toFixed(1)}秒`);
         assert([...ui.d.querySelectorAll('[name="limitMs"]')].every(el=>el.disabled));
-        const forbidden=ui.d.querySelector(`[name="limitMs"][value="${limitMs===1000?5000:1000}"]`);forbidden.checked=true;forbidden.dispatchEvent(new ui.iframe.contentWindow.Event('change',{bubbles:true}));
+        const forbidden=ui.d.querySelector(`[name="limitMs"][value="${limitMs===1500?5000:1500}"]`);forbidden.checked=true;forbidden.dispatchEvent(new ui.iframe.contentWindow.Event('change',{bubbles:true}));
         equal(JSON.parse(disk.getItem(SETTINGS_KEY)).limitMs,limitMs);
         for(let i=0;i<20;i++) {
           const q=Object.values(productionData.pools).flat().find(q=>q.displayNameJa===ui.byId('question-name').textContent);
@@ -334,8 +334,8 @@ await test('制限時間UI: 320/390/1280幅で横一列・44px・選択識別・
     }finally{ui.app.dispose();ui.iframe.remove();}
   }
   const blocked={getItem:()=>null,setItem:()=>{throw new Error('blocked');}},ui=await makeUI(360,640,false,data,undefined,'/',blocked);
-  try{ui.login('PIKACHU');ui.d.querySelector('[name="limitMs"][value="1000"]').click();assert(ui.byId('storage-warning').textContent.includes('設定を保存できません'));
-    assert(ui.byId('session-settings').textContent.includes('1問1秒'));ui.d.querySelector('[data-mode="fast"]').click();ui.step(1000);assert(ui.byId('feedback').textContent.includes('時間切れ'));
+  try{ui.login('PIKACHU');ui.d.querySelector('[name="limitMs"][value="1500"]').click();assert(ui.byId('storage-warning').textContent.includes('設定を保存できません'));
+    assert(ui.byId('session-settings').textContent.includes('1問1.5秒'));ui.d.querySelector('[data-mode="fast"]').click();ui.step(1500);assert(ui.byId('feedback').textContent.includes('時間切れ'));
   }finally{ui.app.dispose();ui.iframe.remove();}
 });
 

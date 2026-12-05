@@ -161,4 +161,6 @@ countsの従来totalQuestionsは通常/ゲージ/数値割り算の検証用合�
 
 ## 8. Phase 7-2の設定契約
 
-settings:v1のlimitMsは1000/2000/3000/5000のみ。初期3000。旧10000/15000、その他の型/値は3000へ正規化する。count=20/order=reviewとincorrectMsの従来許可値は維持し、ホームでの保存では既存値を展開してlimitMsだけ変更する。正式データの版、historyEpoch、履歴schemaVersion=2、問題ID、履歴キーと累積/復習の内容に変更はない。
+settings:v1のlimitMsは1500/2000/3000/5000のみ。初期3000。旧10000/15000、その他の型/値は3000へ正規化する。count=20/order=reviewとincorrectMsの従来許可値は維持し、ホームでの保存では既存値を展開してlimitMsだけ変更する。正式データの版、historyEpoch、履歴schemaVersion=2、問題ID、履歴キーと累積/復習の内容に変更はない。
+
+ユーザーの追加指示により1秒を1.5秒へ置換。保存済みの数値limitMs=1000は1500へ移行し、他設定・学習履歴は維持する。文字列等の不正値は引き続き3000へ正規化する。

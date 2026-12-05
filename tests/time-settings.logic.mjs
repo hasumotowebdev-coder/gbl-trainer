@@ -6,23 +6,23 @@ import {memoryStorage} from './phase5.logic.mjs';
 import {finishSession} from './selection.logic.mjs';
 
 export async function runTimeSettingsTests(report=()=>{}) {
-  const results=[],limits=[1000,2000,3000,5000],fixture=comboFixture();
+  const results=[],limits=[1500,2000,3000,5000],fixture=comboFixture();
   const data={...fixture,pools:{...fixture.pools,changed:fixture.pools.fast.slice(0,1)}};
   const assert=(v,m='assertion failed')=>{if(!v)throw new Error(m);};
   const equal=(a,b)=>assert(JSON.stringify(a)===JSON.stringify(b),`${JSON.stringify(a)} != ${JSON.stringify(b)}`);
   async function test(name,fn){try{await fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}report(results.at(-1));}
-  await test('P7-2: 初期3秒・1/2/3/5秒維持・旧10/15秒と不正値を3秒へ正規化',()=>{
+  await test('P7-2: 初期3秒・1.5/2/3/5秒維持・旧10/15秒と不正値を3秒へ正規化',()=>{
     equal(DEFAULT_SETTINGS.limitMs,3000);equal(normalizeSettings().limitMs,3000);
     for(const limitMs of limits)equal(normalizeSettings({limitMs}).limitMs,limitMs);
     for(const limitMs of [10000,15000,0,-1000,999,4000,'1000',null,NaN,Infinity,{},true])equal(normalizeSettings({limitMs}).limitMs,3000);
-    equal(normalizeSettings(null).limitMs,3000);
+    equal(normalizeSettings(null).limitMs,3000);equal(normalizeSettings({limitMs:1000}).limitMs,1500);
   });
   await test('P7-2: 即時保存・再初期化復元・他設定保持・保存失敗でもメモリで使用',()=>{
     const disk=memoryStorage();disk.setItem(SETTINGS_KEY,JSON.stringify({count:20,limitMs:15000,incorrectMs:2000,order:'review'}));
     const settings=createSettings(()=>disk);equal(settings.value.limitMs,3000);
     for(const limitMs of limits){settings.save({...settings.value,limitMs});equal(JSON.parse(disk.getItem(SETTINGS_KEY)),{count:20,limitMs,incorrectMs:2000,order:'review'});equal(createSettings(()=>disk).value,settings.value);}
     const blocked=createSettings(()=>({getItem:()=>null,setItem:()=>{throw new Error('blocked');}}));
-    blocked.save({...blocked.value,limitMs:1000});equal(blocked.value.limitMs,1000);assert(blocked.warning);
+    blocked.save({...blocked.value,limitMs:1500});equal(blocked.value.limitMs,1500);assert(blocked.warning);
   });
   await test('P7-2: 全6モード×4制限時間で20問・期限自動正解・平均時間・セッション設定固定',()=>{
     for(const limitMs of limits)for(const mode of ['fast','charged','calc','combo','mixed','changed']) {
