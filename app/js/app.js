@@ -22,6 +22,7 @@ export async function mountApp(doc = document, options = {}) {
   const ticker = createTicker(tick, options.ticker);
   const buttons = [...byId('keypad').querySelectorAll('button')];
   const modeButtons = [...doc.querySelectorAll('[data-mode]')];
+  const timeOptions=[...byId('time-settings').querySelectorAll('input[name="limitMs"]')];
   for (const button of modeButtons) button.disabled = true;
   byId('pool-counts').textContent = 'データを読み込み中…';
 
@@ -29,7 +30,15 @@ export async function mountApp(doc = document, options = {}) {
     view = name;
     for (const id of views) byId(`${id}-view`).hidden = id !== name;
     byId('logout').hidden = !auth.loggedIn;
+    refreshSettings();
     refreshStorage();
+  }
+  function refreshSettings() {
+    for(const option of timeOptions) {
+      option.checked=Number(option.value)===settings.value.limitMs;
+      option.disabled=view!=='home' || !auth.loggedIn || !data;
+    }
+    byId('session-settings').textContent=`20問固定・ランダム15問＋復習最大5問 · 1問${settings.value.limitMs/1000}秒`;
   }
   function refreshStorage() {
     const message=[auth.warning,settings.warning,history?.warning].filter(Boolean).join(' ');
@@ -135,6 +144,11 @@ export async function mountApp(doc = document, options = {}) {
   on(byId('home'), 'click', () => { stop(); show('home'); });
   on(byId('retry'), 'click', () => start(mode));
   on(byId('reload'), 'click', () => win.location.reload());
+  for(const option of timeOptions) on(option,'change',()=>{
+    if(view!=='home' || !auth.loggedIn || !data || !option.checked) {refreshSettings();return;}
+    settings.save({...settings.value,limitMs:Number(option.value)});
+    refreshSettings();refreshStorage();
+  });
   for (const button of modeButtons) on(button, 'click', () => { if (!button.disabled && auth.loggedIn && data) start(button.dataset.mode); });
   for (const button of buttons) on(button, 'click', () => enter(button.dataset.key));
   on(byId('submit-answer'), 'click', () => enter('Enter'));
@@ -163,7 +177,7 @@ export async function mountApp(doc = document, options = {}) {
     for (const button of modeButtons) button.disabled = ['changed','combo'].includes(button.dataset.mode) && !data.pools[button.dataset.mode]?.length;
     byId('combo-reason').textContent=data.pools.combo?.length ? '' : '技カウントは選定掲載件があるデータで利用できます。';
     byId('changed-reason').textContent=data.pools.changed?.length ? `前シーズンから変更された${data.pools.changed.length}問` : '変更技はありません（初回データ、または前シーズンとの差分なし）。';
-    byId('session-settings').textContent=`20問固定・ランダム15問＋復習最大5問 · 1問${settings.value.limitMs/1000}秒`;
+    refreshSettings();
     byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問 · 技カウント ${data.pools.combo?.length || 0}問`;
     if (auth.loggedIn) show('home');
     refreshStorage();

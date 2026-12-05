@@ -2,7 +2,7 @@ export const SETTINGS_KEY = 'gbl-trainer:settings:v1';
 export const DEFAULT_SETTINGS = Object.freeze({count:20, limitMs:3000, incorrectMs:3000, order:'review'});
 export function normalizeSettings(value = {}) {
   return {count:20,
-    limitMs:[3000,5000,10000,15000].includes(value?.limitMs) ? value.limitMs : 3000,
+    limitMs:[1000,2000,3000,5000].includes(value?.limitMs) ? value.limitMs : 3000,
     incorrectMs:[2000,3000,5000].includes(value?.incorrectMs) ? value.incorrectMs : 3000,
     order:'review'};
 }

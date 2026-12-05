@@ -10,6 +10,7 @@ import {SETTINGS_KEY} from '../app/js/settings.js';
 import {runSelectionTests,selectionData,finishSession} from './selection.logic.mjs';
 import {runSeasonTests} from './phase6.logic.mjs';
 import {runComboTests,comboFixture} from './combo.logic.mjs';
+import {runTimeSettingsTests} from './time-settings.logic.mjs';
 const fixture = await (await fetch('/__tests__/fixtures/phase3-demo-moves.json')).json();
 const data = prepareData(fixture), results = [];
 const fixedFastData={...data,pools:{...data.pools,fast:[data.pools.fast.find(q=>q.answer===9)]}};
@@ -30,6 +31,7 @@ for (const name of ['moves.json','moves_previous.json','changed_moves.json','rel
 await runProductionTests(bundle, bytes => crypto.subtle.digest('SHA-256', bytes), report);
 await runSeasonTests(bundle,report);
 await runComboTests(bundle,report);
+await runTimeSettingsTests(report);
 const productionData = await loadData();
 const html = (await (await fetch('/index.html')).text()).replace(/<script type="module"[^>]*><\/script>/g,'');
 async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/',learningOverride=null) {
@@ -278,6 +280,63 @@ await test('技カウントUI: 長い技名・特殊版・全213問が360×640�
   const legacy=await makeUI(360,640,false,prepareData(old));
   try {legacy.login('PIKACHU');assert(legacy.d.querySelector('[data-mode="combo"]').disabled);assert(legacy.byId('combo-reason').textContent);legacy.d.querySelector('[data-mode="mixed"]').click();equal(legacy.byId('progress').textContent,'1 / 20');}
   finally {legacy.app.dispose();legacy.iframe.remove();}
+});
+
+await test('制限時間UI: 保存値の初期選択・即時保存/表示・復元・他設定と既存履歴を保持',async()=>{
+  for(const savedLimit of [1000,2000,3000,5000,10000,15000]) {
+    const disk=learningMemory();disk.setItem(SETTINGS_KEY,JSON.stringify({count:20,limitMs:savedLimit,incorrectMs:2000,order:'review'}));
+    const h=createHistory(data,()=>disk);h.completeSession('fast',finishSession(data,'fast',[data.pools.fast[0].questionId],h));const prior=disk.getItem(HISTORY_KEY);
+    let ui=await makeUI(360,640,false,data,undefined,'/',disk);
+    try {
+      ui.login('PIKACHU');equal(Number(ui.d.querySelector('[name="limitMs"]:checked').value),savedLimit<=5000?savedLimit:3000);
+      for(const limitMs of [1000,2000,3000,5000]) {
+        ui.d.querySelector(`[name="limitMs"][value="${limitMs}"]`).click();
+        equal(Number(ui.d.querySelector('[name="limitMs"]:checked').value),limitMs);
+        equal(JSON.parse(disk.getItem(SETTINGS_KEY)),{count:20,limitMs,incorrectMs:2000,order:'review'});
+        assert(ui.byId('session-settings').textContent.includes(`1問${limitMs/1000}秒`));equal(disk.getItem(HISTORY_KEY),prior);
+      }
+      ui.app.dispose();ui.iframe.remove();ui=await makeUI(360,640,false,data,undefined,'/',disk);ui.login('PIKACHU');
+      equal(ui.d.querySelector('[name="limitMs"]:checked').value,'5000');equal(disk.getItem(HISTORY_KEY),prior);
+    } finally {ui.app.dispose();ui.iframe.remove();}
+  }
+});
+await test('制限時間UI: 全6モード×1/2/3/5秒で20問自動正解・バー/平均・再挑戦・クイズ中変更拒否',async()=>{
+  const disk=learningMemory(),ui=await makeUI(360,640,false,productionData,undefined,'/',disk);
+  try {
+    ui.login('PIKACHU');
+    for(const limitMs of [1000,2000,3000,5000]) {
+      ui.d.querySelector(`[name="limitMs"][value="${limitMs}"]`).click();
+      for(const mode of ['fast','charged','calc','combo','mixed','changed']) {
+        ui.d.querySelector(`[data-mode="${mode}"]`).click();assert(ui.byId('home-view').hidden);equal(ui.byId('remaining').textContent,`残り${(limitMs/1000).toFixed(1)}秒`);
+        assert([...ui.d.querySelectorAll('[name="limitMs"]')].every(el=>el.disabled));
+        const forbidden=ui.d.querySelector(`[name="limitMs"][value="${limitMs===1000?5000:1000}"]`);forbidden.checked=true;forbidden.dispatchEvent(new ui.iframe.contentWindow.Event('change',{bubbles:true}));
+        equal(JSON.parse(disk.getItem(SETTINGS_KEY)).limitMs,limitMs);
+        for(let i=0;i<20;i++) {
+          const q=Object.values(productionData.pools).flat().find(q=>q.displayNameJa===ui.byId('question-name').textContent);
+          for(const digit of String(q.answer))ui.key(digit);
+          ui.step(limitMs/2);equal(ui.byId('time-bar').style.transform,'scaleX(0.5)');
+          ui.step(limitMs/2);assert(ui.byId('feedback').textContent.startsWith('正解'));ui.step(500);
+        }
+        equal(ui.byId('result-correct').textContent,'20 / 20');equal(ui.byId('result-average').textContent,`${(limitMs/1000).toFixed(2)}秒`);
+        ui.byId('retry').click();equal(ui.byId('remaining').textContent,`残り${(limitMs/1000).toFixed(1)}秒`);ui.byId('quit').click();
+      }
+    }
+    const saved=JSON.parse(disk.getItem(HISTORY_KEY));equal(Object.values(saved.questions).reduce((n,row)=>n+row.attempts,0),480);
+  } finally {ui.app.dispose();ui.iframe.remove();}
+});
+await test('制限時間UI: 320/390/1280幅で横一列・44px・選択識別・保存拒否でも選択値で出題',async()=>{
+  for(const width of [320,390,1280]) {
+    const ui=await makeUI(width,900);try{ui.login('PIKACHU');const labels=[...ui.d.querySelectorAll('.time-options span')],rects=labels.map(el=>el.getBoundingClientRect());
+      equal(labels.length,4);assert(rects.every(r=>r.height>=44&&r.width>=44&&r.y===rects[0].y));assert(ui.d.documentElement.scrollWidth<=width);
+      const selected=ui.d.querySelector('[name="limitMs"]:checked');equal(selected.value,'3000');
+      const style=ui.iframe.contentWindow.getComputedStyle(selected.nextElementSibling);const other=ui.iframe.contentWindow.getComputedStyle(labels[0]);assert(style.backgroundColor!==other.backgroundColor);
+      assert(ui.iframe.contentWindow.getComputedStyle(selected.nextElementSibling,'::before').visibility==='visible');
+    }finally{ui.app.dispose();ui.iframe.remove();}
+  }
+  const blocked={getItem:()=>null,setItem:()=>{throw new Error('blocked');}},ui=await makeUI(360,640,false,data,undefined,'/',blocked);
+  try{ui.login('PIKACHU');ui.d.querySelector('[name="limitMs"][value="1000"]').click();assert(ui.byId('storage-warning').textContent.includes('設定を保存できません'));
+    assert(ui.byId('session-settings').textContent.includes('1問1秒'));ui.d.querySelector('[data-mode="fast"]').click();ui.step(1000);assert(ui.byId('feedback').textContent.includes('時間切れ'));
+  }finally{ui.app.dispose();ui.iframe.remove();}
 });
 
 const failures=results.filter(r=>!r.pass);

@@ -28,6 +28,15 @@
     <section id="home-view" class="panel" hidden>
       <p class="eyebrow">ENERGY PRACTICE</p><h1>練習をはじめる</h1>
       <p id="session-settings">20問固定・ランダム15問＋復習最大5問</p>
+      <fieldset id="time-settings" class="time-settings">
+        <legend>制限時間</legend>
+        <div class="time-options">
+          <label><input type="radio" name="limitMs" value="1000"><span>1秒</span></label>
+          <label><input type="radio" name="limitMs" value="2000"><span>2秒</span></label>
+          <label><input type="radio" name="limitMs" value="3000" checked><span>3秒</span></label>
+          <label><input type="radio" name="limitMs" value="5000"><span>5秒</span></label>
+        </div>
+      </fieldset>
       <div class="modes">
         <button data-mode="fast"><strong>通常技</strong><span>1回のチャージ量</span></button>
         <button data-mode="charged"><strong>ゲージ技</strong><span>消費エネルギー</span></button>
