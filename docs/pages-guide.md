@@ -17,7 +17,7 @@ python scripts/serve_local.py --tests --base-path /gbl-trainer
 ```
 
 アプリ：`http://127.0.0.1:8000/gbl-trainer/`。簡易パスワード：`PIKACHU`。
-ブラウザ回帰試験：`http://127.0.0.1:8000/__tests__/phase3.html`（67項目）。`--base-path /gbl-trainer`も指定すること。テスト時以外は`--tests`を省略する。終了はCtrl+C。ポート競合時は`--port 8004`などを指定し、URLも合わせる。
+ブラウザ回帰試験：`http://127.0.0.1:8000/__tests__/phase3.html`（79項目）。`--base-path /gbl-trainer`も指定すること。テスト時以外は`--tests`を省略する。終了はCtrl+C。ポート競合時は`--port 8004`などを指定し、URLも合わせる。
 
 試験用サーバーはapp/と明示されたtests/だけを配信し、Git・調査原本・research・ローカル環境文書は配信しない。スマホ実機はループバックURLへ接続できないので、上記の画面サイズ試験を実機確認済みとは扱わない。
 
@@ -45,7 +45,7 @@ python scripts/production_data.py validate --folder research/phase4/new-candidat
 
 WorkflowはGitHub公式のcheckout@v6、setup-python@v6、setup-node@v6、upload-pages-artifact@v4、configure-pages@v5、deploy-pages@v4を使用する。setup-nodeはnode-version: '24'とpackage-manager-cache: falseを指定し、node --versionをログへ出力する。24系のパッチ版は取得時の解決結果をログで確認する。JavaScript試験はnode tests/phase4.node.mjsで実行し、ルートのpackage.jsonのtype: moduleにより.jsもES Modulesとして解釈する。npm依存・npm install・実験的オプションは使用しない。buildはcontents:readだけ、deployはpages:write/id-token:writeだけ。mainと指定リポジトリのworkflow_dispatchのみを許可する。Pagesの有効化はユーザー設定に任せ、configure-pagesのenablement=falseとする。設定不備なら自動で設定変更せず失敗する。
 
-初回実行869f556の失敗後は、今回の修正（Workflowとルートpackage.jsonを含む）をユーザーがレビューして手動でコミット・pushし、新しいmainを対象にRun workflowで新規実行する。失敗した旧実行のRe-run jobsでは旧コミットのWorkflowが使われるため、修正は取り込まれない。Node.jsの版、JavaScript全52項目、成果物検査、artifactアップロード、deployの順に成功を確認し、公開URLをスマホ・PCで確認する。
+初回実行869f556の失敗後は、今回の修正（Workflowとルートpackage.jsonを含む）をユーザーがレビューして手動でコミット・pushし、新しいmainを対象にRun workflowで新規実行する。失敗した旧実行のRe-run jobsでは旧コミットのWorkflowが使われるため、修正は取り込まれない。Node.jsの版、JavaScript全62項目、成果物検査、artifactアップロード、deployの順に成功を確認し、公開URLをスマホ・PCで確認する。
 
 公開前にPython検証・テスト、JavaScriptロジック試験、app/の17ファイル許可リストと秘密情報パターン検査を実行する。全モジュール/CSSを同一内容ハッシュのクエリで参照するようランナー内だけで加工し、app/のみartifactへアップロードする。研究データ・tests・生成用data/はartifactに含めない。artifact保持は1日。自動コミット・データ取得・データ更新処理はない。
 
@@ -56,3 +56,5 @@ WorkflowはGitHub公式のcheckout@v6、setup-python@v6、setup-node@v6、upload
 build検証が失敗すればdeployジョブは開始しない。Pagesの以前の正常デプロイをアプリ生成処理で削除しない。同時デプロイはpagesグループで直列化し、実行中ジョブを自動取消ししない。JSONの破損・キャッシュ混在時は出題停止と再読込案内を行い、デモへ戻さない。GitHub側のデプロイ失敗・実サービス上の旧版維持は、実デプロイ未実施のためまだ実証していない。
 
 今回のローカル版はDaydream Destinationsの性能SHAと旧選定SHAを分けた版2/履歴世代2。公開後はログイン/ログアウト、変更技を含む5種の20問、タップ/PCキー、時間切れ、画面崩れ、出典リンク、データ版2、通常サイコカッター9/特殊版6、変更技4技、累積/復習のリセット表示と時間設定維持を確認する。履歴キーを手動削除する必要はない。PCとスマホの実確認・実デプロイが揃うまでPhase 4は完全完了としない。
+
+Phase 7-1公開時は技カウント213問・6モード20問・総合4種類各5問・誤答/時間切れ時の式・長い名前の表示を確認する。正式JSON/版2/履歴世代2は変更しない。学習履歴は形式2へ移行し旧5モードを保持する。公開前に旧タブでの学習を終了し、公開後にすべての旧タブを閉じて再読み込みする。既に読込済みの旧コードによる履歴上書きは完全には防げない。今回のデプロイは未実施。

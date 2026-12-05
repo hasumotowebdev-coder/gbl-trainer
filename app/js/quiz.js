@@ -1,5 +1,5 @@
 export const DEFAULTS = Object.freeze({ count: 20, limitMs: 3000, correctMs: 500, incorrectMs: 3000 });
-const TYPES = ['fast', 'charged', 'calc'];
+const TYPES = ['fast', 'charged', 'calc','combo'];
 export function shuffle(values, random = Math.random) {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
@@ -17,10 +17,12 @@ function drawCycles(pool, count, random) {
 }
 export function selectQuestionGroups(pools, mode, {random=Math.random,reviewIds=[]}={}) {
   if(![...TYPES,'mixed','changed'].includes(mode)) throw new Error('出題設定が不正です。');
-  const types=mode==='mixed' ? TYPES : [mode];
+  // Legacy masters without rankingEntries can still run their original modes.
+  const mixedTypes=pools.combo?.length ? TYPES : TYPES.slice(0,3);
+  const types=mode==='mixed' ? mixedTypes : [mode];
   const available=Object.fromEntries(types.map(type=>[type,uniqueQuestions(pools[type] || [])]));
   if(types.some(type=>!available[type].length)) throw new Error('問題プールが空です。');
-  const quotas=mode==='mixed' ? Object.fromEntries(shuffle(TYPES,random).map((type,i)=>[type,i<2?7:6])) : {[mode]:20};
+  const quotas=mode==='mixed' ? Object.fromEntries(shuffle(types,random).map((type,i)=>[type,Math.floor(20/types.length)+(i<20%types.length?1:0)])) : {[mode]:20};
   const index=new Map(Object.values(available).flat().map(q=>[q.questionId,q]));
   const candidates=shuffle([...new Set(reviewIds)].map(id=>index.get(id)).filter(Boolean),random);
   const review=[], used={...quotas};

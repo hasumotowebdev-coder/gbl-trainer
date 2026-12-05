@@ -11,6 +11,7 @@ import tempfile
 import urllib.request
 
 from production_data import (ROOT, RANKING, MOVES, SHA, changed_between, convert, counts,
+                             combos_for, combo_id,
                              digest, encoded, groups_for, move_values, read, require,
                              timestamp, validate_bundle, validate_evidence, validate_master,
                              verify_registered_season)
@@ -112,7 +113,18 @@ def preserve_group_ids(master, old, version):
     mappings = [{'fromQuestionId': qid, 'toQuestionId': groups[i]['questionId'] if i is not None else None} for qid, i in sorted(routes.items())]
     master['questionGroups'] = sorted(groups, key=lambda g: g['questionId'])
     master['retiredQuestionIds'] = sorted(used - current_ids)
-    return {'fromDataVersion': old['dataVersion'], 'toDataVersion': version, 'mappings': mappings}
+    step = {'fromDataVersion': old['dataVersion'], 'toDataVersion': version, 'mappings': mappings}
+    if 'rankingEntries' in old or 'rankingEntries' in master:
+        current_combos = {q['questionId'] for q in combos_for(master)}
+        destinations = {route['fromQuestionId']: route['toQuestionId'] for route in mappings}
+        combo_routes = []
+        for prior in combos_for(old):
+            fast = destinations.get(prior['fastQuestionId'])
+            charged = destinations.get(prior['chargedQuestionId'])
+            target = combo_id(fast, charged) if fast is not None and charged is not None else None
+            combo_routes.append({'fromQuestionId': prior['questionId'], 'toQuestionId': target if target in current_combos else None})
+        step['comboMappings'] = combo_routes
+    return step
 
 
 def selection_from_old(old, snapshot, explicit=None):
@@ -165,6 +177,7 @@ def build_update(old, previous, rankings, moves, names, sources, evidence, regis
         require(set(move_values(master)) == set(move_values(old)), 'preserved target changed')
     require(all(mid not in move_values(old) or move_values(old)[mid][0] == value[0] for mid,value in move_values(master).items()), 'move category changed')
     version = old['dataVersion'] + 1
+    master['rankingEntries'] = [{'speciesId': r['speciesId'], 'moveset': r['moveset']} for r in selected]
     mapping = preserve_group_ids(master, old, version)
     old_values, new_values = move_values(old), move_values(master)
     reset = not same or any(mid in new_values and new_values[mid] != value for mid, value in old_values.items())
@@ -253,7 +266,7 @@ def compare_transition(current, candidate_folder):
     require(master['dataVersion'] == old['dataVersion'] + 1, 'version must increase by one')
     reset = master['seasonId'] != old['seasonId'] or any(mid in move_values(master) and move_values(master)[mid] != value for mid, value in move_values(old).items())
     require(master['historyEpoch'] == old['historyEpoch'] + int(reset), 'incorrect history epoch')
-    expected = {'fastMoves': master['fastMoves'], 'chargedMoves': master['chargedMoves']}
+    expected = {'fastMoves': master['fastMoves'], 'chargedMoves': master['chargedMoves'], 'rankingEntries': master['rankingEntries']}
     mapping = preserve_group_ids(expected, old, master['dataVersion'])
     require(master['questionGroups'] == expected['questionGroups'] and master.get('retiredQuestionIds') == expected['retiredQuestionIds'], 'question ID transition mismatch')
     require(master['questionMigrations'] == ([] if reset else old['questionMigrations'] + [mapping]), 'migration transition mismatch')

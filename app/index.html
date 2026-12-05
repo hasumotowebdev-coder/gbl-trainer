@@ -32,10 +32,12 @@
         <button data-mode="fast"><strong>通常技</strong><span>1回のチャージ量</span></button>
         <button data-mode="charged"><strong>ゲージ技</strong><span>消費エネルギー</span></button>
         <button data-mode="calc"><strong>割り算</strong><span>必要な通常技の回数</span></button>
-        <button data-mode="mixed" class="primary"><strong>総合</strong><span>3種類をバランスよく</span></button>
+        <button data-mode="combo"><strong>技カウント</strong><span>技の組み合わせから必要回数</span></button>
+        <button data-mode="mixed" class="primary"><strong>総合</strong><span>4種類を5問ずつ</span></button>
       </div>
       <button data-mode="changed">変更技クイズ</button>
       <p id="changed-reason" class="secondary"></p>
+      <p id="combo-reason" class="secondary"></p>
       <p id="history-summary" class="secondary"></p>
       <p id="history-reset" class="secondary" role="status"></p>
       <p id="pool-counts" class="secondary"></p>
@@ -45,7 +47,7 @@
     <section id="quiz-view" class="quiz" aria-label="クイズ" hidden>
       <div class="quiz-top"><div><span id="mode-label"></span><strong id="progress"></strong></div><button id="quit" class="quiet">終了</button></div>
       <div class="time-row"><div class="time-track"><div id="time-bar"></div></div><span id="remaining" role="timer"></span></div>
-      <div class="question"><h1 id="question-name"></h1><p id="question-prompt"></p></div>
+      <div class="question"><h1 id="question-name"></h1><div id="combo-question" hidden><span>ゲージ技</span><h2 id="combo-charged-name"></h2><span>通常技</span><h2 id="combo-fast-name"></h2></div><p id="question-prompt"></p></div>
       <output id="answer" aria-label="入力値" aria-live="polite">—</output>
       <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
       <div id="keypad" class="keypad" aria-label="数字テンキー">

@@ -35,18 +35,18 @@ await test('T-03: 切り上げ35/9=4・40/8=5・45/13=4、数値ペア一意', (
   for (const [cost, gain, answer] of [[35,9,4],[40,8,5],[45,13,4]]) equal(data.pools.calc.find(q => q.questionId === `calc:${cost}:${gain}`).answer, answer);
   equal(new Set(data.pools.calc.map(q => q.questionId)).size, 16);
 });
-await test('T-04: 20問固定で7/7/6、6問の種類が固定されない', () => {
+await test('T-04: 総合20問固定で4種類各5問', () => {
   const signatures = new Set();
   for (let seed = 1; seed <= 100; seed++) {
     let x = seed; const random = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
     // Warm up small consecutive seeds before using them for the first shuffle.
     for (let i=0; i<16; i++) random();
     const qs = generateQuestions(data.pools, 'mixed', {random}); equal(qs.length,20);
-    const counts = ['fast','charged','calc'].map(type => qs.filter(q => q.questionType === type).length);
-    assert(Math.max(...counts)-Math.min(...counts) <= 1);
+    const counts = ['fast','charged','calc','combo'].map(type => qs.filter(q => q.questionType === type).length);
+    equal(counts,[5,5,5,5]);
     signatures.add(JSON.stringify(counts));
   }
-  equal(signatures.size,3);
+  equal(signatures.size,1);
 });
 await test('T-02/07: 整数一致、先頭0、空入力拒否、連打でも1回だけ採点', () => {
   const q = { questionId:'fast:test',questionType:'fast', answer:9 };

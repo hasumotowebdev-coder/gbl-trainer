@@ -1,6 +1,6 @@
 # Codex向けローカル技データ更新手順
 
-更新：2026-12-02。ユーザーが「GBL Trainerの技データを最新シーズンに更新してください」と依頼した際の手順。調査・取得・生成・検証・ローカル反映はCodex、コミット・push・Pages Workflowの実行はユーザーが行う。データ更新専用Workflow、ブラウザ管理画面、自動コミット・push・デプロイは使わない。
+更新：2026-12-05。ユーザーが「GBL Trainerの技データを最新シーズンに更新してください」と依頼した際の手順。調査・取得・生成・検証・ローカル反映はCodex、コミット・push・Pages Workflowの実行はユーザーが行う。データ更新専用Workflow、ブラウザ管理画面、自動コミット・push・デプロイは使わない。
 
 ## 1. 着手とシーズン確認
 
@@ -147,3 +147,11 @@ Python 3でscripts/serve_local.py --tests --base-path /gbl-trainerを起動し�
 採用シーズン・公式開始日時・SHA、取得時刻と生成時刻、通常/ゲージ技ID数と問題数、未登録名の解決数と出典、前季の保持、変更技、版と履歴世代、リセット判定、20%比較、試験結果・未実施事項、変更ファイル・除外物、ローカル反映の有無を報告する。名称表・シーズン台帳・許諾表示もレビュー対象に含める。
 
 ユーザーが手動で差分をレビューし、必要ファイルだけステージング・コミット・pushする。その後ActionsのDeploy reviewed app to Pagesをmainから新規Run workflowし、公開URLをスマホ・PCで確認する。Codexはこれらを実行しない。deploy.ymlは検証とapp/配信だけで、データ取得/更新やGitへの書込権限を持たない。公開手順の詳細はpages-guide.md、今回実装の結果はphase5-report.mdを参照。
+
+## 12. Phase 7-1以降の技カウントと履歴
+
+2段階更新は従来どおり。アプリは各起動時にrankingEntriesの推奨通常技/ゲージ技ペアからcomboを再生成する。性能更新時は新性能でceilを計算、再選定時は新ペアを反映。正式JSONへcombo配列を手で追加せず、questionGroupsとrankingEntriesの整合を検証する。countsの従来258問検証と別に、Pythonのcombos_forとJavaScriptのpools.comboの件数・分布を照合する。現在の213問は将来の固定条件にしない。
+
+同一historyEpochで更新する場合、生成されたquestionMigrationsのcomboMappingsもレビューする。旧成分の移行先だけでなく、新rankingEntriesにペアが実在するか確認する。消失ペアはnull、統合は1先、分割は1子。前季masterや旧移行にcombo情報がなくても動作するが、今後の正式更新では明示移行情報を保持する。変更技クイズは従来の技ID差分だけで、comboは追加しない。
+
+機能追加だけではdataVersion/historyEpochを増やさない。履歴キーhistory:v1のschemaVersionは2へ後方互換移行する。公開時は学習中の旧タブをすべて終了し、新版を再読み込みしてから利用する。旧版コードが読込済みの履歴を保持したまま保存する上書きは、新形式だけでは完全に防げない。旧版へのアプリ切戻し時にも新履歴を手動削除せず保全し、旧版がschemaVersion=2を扱えず保存を停止することに注意する。設定キーは変更しない。

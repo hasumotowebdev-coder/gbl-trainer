@@ -1,6 +1,6 @@
 # GBL Trainer データ仕様書
 
-版：1.7 / 2026-12-02（2段階更新・選定元と性能元を分離）。schemaVersion=1の後方互換管理項目を追加。
+版：1.8 / 2026-12-05（Phase 7-1：技カウント・総合4種類・履歴互換）
 
 ## 1. 入力データと検証事項
 PvPokeの公開リポジトリから通常スーパーリーグ総合ランキング（all/overall、CP1500、特殊カップを除く）、推奨技構成、PvP用技性能を取得する。Phase 2で到達性・構造を確認した。対象再選定時は採用SHAを固定し、ランキングと技性能を同一SHAのraw URLから取得する。性能のみ更新時は旧選定元を保持し、新性能SHAのmoves.jsonだけを取得する。各原本のURL・SHA・取得日時・ハッシュを記録する。
@@ -108,11 +108,11 @@ changes要素に現行questionIdを付ける。差分はグループ統合前の
 
 ## 3.1 復習用完了セッションとローカル履歴
 
-出題方式改善で追加したhistory:v1の契約：後方互換のreviewSessionsを追加する。5モードの配列を持ち、各配列の最新3要素はsessionId（非空一意）、completedAt（完了日時）、wrongQuestionIds（誤答・未入力時間切れの一意なquestionId）。空の誤答配列の完了も1セッションで、中断は追加しない。
+出題方式改善で追加したhistory:v1の契約：後方互換のreviewSessionsを追加する。6モードの配列を持ち、各配列の最新3要素はsessionId（非空一意）、completedAt（完了日時）、wrongQuestionIds（誤答・未入力時間切れの一意なquestionId）。空の誤答配列の完了も1セッションで、中断は追加しない。
 
 既存のquestions累積と同じseasonId/historyEpoch/dataVersionで管理する。旧履歴でreviewSessionsがない場合は累積を維持したまま空から開始する。全リセットでは両者を初期化し、設定は維持。questionMigrationsの各from/to版で累積と復習IDを同時に移行し、保存済みdataVersionによって再適用を防ぐ。削除はnullで除外、分割は1子へ、統合は重複IDを一意化。現在の対象モードに存在しないIDは復習候補にしない。
 
-復習部分の形式破損・重複セッションID・不正な移行IDは復習を空にして警告し、読める累積値は残す。履歴全体が読めない場合は保存物を上書きしない。settings:v1のcount/orderは20/reviewへ正規化し、limitMs/incorrectMsは既存の許可値を維持する。履歴スキーマ版は1のまま、既存累積履歴との互換性を保つ。
+復習部分の形式破損・重複セッションID・不正な移行IDは復習を空にして警告し、読める累積値は残す。履歴全体が読めない場合は保存物を上書きしない。settings:v1のcount/orderは20/reviewへ正規化し、limitMs/incorrectMsは既存の許可値を維持する。履歴schemaVersionは2へ後方互換移行し、旧1の累積と5モードの履歴を保持する。
 ## 4. シーズン更新
 
 ユーザーがCodexへ更新を指示し、Codexがローカルで公式シーズン・PvPoke反映・名称を調査してPythonスクリプトを実行する。詳細はoperation-guide.md。データ更新専用Workflowとブラウザ管理画面は作らない。data/seasons.jsonのseasonId・公式GBL startsAt・公式URL/checkedAtを使い、未知/未来/過去シーズンを通常更新として拒否する。ユーザーの手動コミット/push後に既存Pages Workflowを手動実行する。
@@ -148,3 +148,13 @@ questionMigrationsは連続した更新ごとの配列。各要素はfromDataVer
 - 変更なしは正常終了・不要な再公開を避ける。失敗時はエラーと差分をローカルの作業ログへ残す。既存の公開版を維持し、再実行または既知の正常版への復旧ができること。
 
 データ取得の成功はゲームの最新シーズンとの一致を保証しない。運用者がシーズン切替とPvPoke側の反映を確認して起動する。確認できないときは更新を見送る。
+
+## 7. 動的な技カウント契約（Phase 7-1）
+
+正式データにはcomboの配列を追加しない。runtimeのpools.comboへ推奨ペアを生成する。IDは `combo:<encodeURIComponent(fastQuestionId)>|<encodeURIComponent(chargedQuestionId)>`。例 `combo:fast%3APECK|charged%3ASURF`。構成IDを正規形でdecode/encodeできることを確認する。順序・掲載名・時刻に依存しない。同じ構成グループペアを統合するため、タイプ違いWeather Ball等も同名同値の間は1ペアとなる。
+
+更新時のquestionMigrations各stepへ任意comboMappingsを追加する。fromQuestionId/toQuestionId形式で、構成するfast/chargedの移行先が新しい推奨ペアに存在すれば移行、消失ならnull。旧combo全件を一度ずつ対応させる。統合は合算と復習ID一意化、分割は旧成分IDを保持する1子のみで複製しない。mapping作成後に新ペア存在性も確認し、構成技が残るだけの消失ペアを復活させない。
+
+comboMappingsがない旧チェーンでは、成分の既存mappingsから1対1で合成し、現行プールにないものを除く。成分の対応がない旧情報はcomboだけ除外し、従来履歴の移行を破壊しない。過去の中間版でペアが一度消失したかは古いmappingsだけでは判断できないため、このフォールバックは互換用であり、今後はcomboMappingsを保存する。旧版masterでrankingEntriesがなければ空ペア。シーズン/正解変更時は累積・復習の全リセットを優先し、名称/再選定だけは移行する。
+
+countsの従来totalQuestionsは通常/ゲージ/数値割り算の検証用合計として維持し、combo件数はcombos_forで別集計する。現在は基礎258問＋combo213問。213・300・分布は固定SHA版の受入期待値で、将来の一般検証の固定要件ではない。履歴キーはhistory:v1のままschemaVersion=2、combo欠損は旧版として正常に追加する。

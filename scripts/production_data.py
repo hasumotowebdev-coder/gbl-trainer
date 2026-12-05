@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import tempfile
 import unicodedata
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = '797820327642f49deb8e9706492090ccac680bc7'
@@ -85,6 +86,39 @@ def counts(master):
             'moveIds': len(master['fastMoves']) + len(master['chargedMoves']),
             'fastQuestions': fast, 'chargedQuestions': charged, 'calcQuestions': calc,
             'totalQuestions': fast + charged + calc}
+
+
+def combo_id(fast_id, charged_id):
+    return 'combo:' + quote(fast_id, safe="~!*'()") + '|' + quote(charged_id, safe="~!*'()")
+
+
+def combo_parts(qid):
+    require(isinstance(qid, str) and qid.startswith('combo:'), 'invalid combo ID')
+    parts = [unquote(part) for part in qid[6:].split('|')]
+    require(len(parts) == 2 and parts[0].startswith('fast:') and parts[1].startswith('charged:') and combo_id(*parts) == qid, 'invalid combo components')
+    return parts
+
+
+def combos_for(master):
+    if 'rankingEntries' not in master:
+        return []
+    require(isinstance(master['rankingEntries'], list) and master['rankingEntries'], 'invalid combo selection')
+    groups = {mid: g for g in master['questionGroups'] for mid in g['memberMoveIds']}
+    result = {}
+    for row in master['rankingEntries']:
+        moveset = row.get('moveset')
+        require(isinstance(moveset, list) and 2 <= len(moveset) <= 4 and len(set(moveset)) == len(moveset), 'invalid combo moveset')
+        fast = groups.get(moveset[0])
+        require(fast is not None and fast['questionType'] == 'fast' and positive(fast['answer']), 'invalid combo fast')
+        for mid in moveset[1:]:
+            charged = groups.get(mid)
+            require(charged is not None and charged['questionType'] == 'charged' and positive(charged['answer']), 'invalid combo charged')
+            qid = combo_id(fast['questionId'], charged['questionId'])
+            result[qid] = {'questionId': qid, 'questionType': 'combo', 'fastQuestionId': fast['questionId'],
+                           'chargedQuestionId': charged['questionId'], 'fastNameJa': fast['displayNameJa'],
+                           'chargedNameJa': charged['displayNameJa'], 'energyGain': fast['answer'], 'energyCost': charged['answer'],
+                           'answer': (charged['answer'] + fast['answer'] - 1) // fast['answer']}
+    return sorted(result.values(), key=lambda q: q['questionId'])
 
 
 def convert(rankings, moves, names):
@@ -177,9 +211,24 @@ def validate_master(master):
             require(nonempty(old) and old not in old_ids and (new is None or nonempty(new)), 'invalid migration mapping')
             require(new is None or old.split(':')[0] == new.split(':')[0], 'migration category mismatch')
             old_ids.add(old)
+        if 'comboMappings' in step:
+            require(isinstance(step['comboMappings'], list), 'invalid combo migrations')
+            combo_seen = set()
+            component_routes = {r['fromQuestionId']: r['toQuestionId'] for r in step['mappings']}
+            for route in step['comboMappings']:
+                origin, target = route.get('fromQuestionId'), route.get('toQuestionId')
+                parts = combo_parts(origin)
+                if target is not None:
+                    combo_parts(target)
+                    mapped = [component_routes.get(part) for part in parts]
+                    require(all(isinstance(part, str) for part in mapped) and target == combo_id(*mapped), 'combo component migration mismatch')
+                require(origin not in combo_seen, 'duplicate combo mapping')
+                combo_seen.add(origin)
     require(last is None or last == master['dataVersion'], 'incomplete migration chain')
     if migrations:
         require(all(r['toQuestionId'] is None or r['toQuestionId'] in seen for r in migrations[-1]['mappings']), 'migration target missing')
+        combo_targets = {q['questionId'] for q in combos_for(master)}
+        require(all(r['toQuestionId'] is None or r['toQuestionId'] in combo_targets for r in migrations[-1].get('comboMappings', [])), 'combo migration target missing')
     retired = master.get('retiredQuestionIds', [])
     require(isinstance(retired, list) and all(nonempty(q) for q in retired) and len(set(retired)) == len(retired) and not seen.intersection(retired), 'invalid retired question IDs')
     entries = master.get('rankingEntries')
@@ -211,6 +260,7 @@ def validate_master(master):
     for cost in {m['energyCost'] for m in master['chargedMoves']}:
         for gain in {m['energyGain'] for m in master['fastMoves']}:
             require(positive((cost + gain - 1) // gain), 'invalid calculation answer')
+    combos_for(master)
 
 
 def verify_initial(master, policy):

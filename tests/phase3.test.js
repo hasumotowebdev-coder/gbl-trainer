@@ -9,6 +9,7 @@ import {createHistory,HISTORY_KEY} from '../app/js/storage.js';
 import {SETTINGS_KEY} from '../app/js/settings.js';
 import {runSelectionTests,selectionData,finishSession} from './selection.logic.mjs';
 import {runSeasonTests} from './phase6.logic.mjs';
+import {runComboTests,comboFixture} from './combo.logic.mjs';
 const fixture = await (await fetch('/__tests__/fixtures/phase3-demo-moves.json')).json();
 const data = prepareData(fixture), results = [];
 const fixedFastData={...data,pools:{...data.pools,fast:[data.pools.fast.find(q=>q.answer===9)]}};
@@ -28,6 +29,7 @@ const bundle = {};
 for (const name of ['moves.json','moves_previous.json','changed_moves.json','release.json']) bundle[name] = await (await fetch('/data/' + name)).text();
 await runProductionTests(bundle, bytes => crypto.subtle.digest('SHA-256', bytes), report);
 await runSeasonTests(bundle,report);
+await runComboTests(bundle,report);
 const productionData = await loadData();
 const html = (await (await fetch('/index.html')).text()).replace(/<script type="module"[^>]*><\/script>/g,'');
 async function makeUI(width=360,height=640,nativeStorage=false,testData=data,loader=undefined,base='/',learningOverride=null) {
@@ -97,7 +99,7 @@ await test('P4/6 UI: 正式データ全利用可能モード・各20問正解・
   const ui = await makeUI(360,640,false,productionData); ui.login('PIKACHU');
   assert(!ui.byId('data-notice').textContent.includes('人工'));
   assert(ui.byId('data-info').textContent.includes(productionData.master.seasonName));
-  for (const mode of ['fast','charged','calc','mixed',...(productionData.pools.changed.length?['changed']:[])]) {
+  for (const mode of ['fast','charged','calc','mixed',...(productionData.pools.combo.length?['combo']:[]),...(productionData.pools.changed.length?['changed']:[])]) {
     ui.d.querySelector(`[data-mode="${mode}"]`).click();
     for (let i=0;i<20;i++) {
       const question = Object.values(productionData.pools).flat().find(q => q.displayNameJa === ui.byId('question-name').textContent);
@@ -227,7 +229,7 @@ await test('新出題UI: 完了後に誤答5件を保存して再挑戦へ使用
     equal(createHistory(large,()=>ui.learningStorage).reviewCandidates('fast').length,5);
   } finally {remounted?.dispose();ui.app.dispose();ui.iframe.remove();}
 });
-await test('新出題UI: 総合の復習が通常技だけでも20問7/7/6・モード別履歴を維持',async()=>{
+await test('新出題UI: 総合の復習が通常技だけでも4種類各5問・モード別履歴を維持',async()=>{
   const large=selectionData(),disk=learningMemory(),h=createHistory(large,()=>disk);
   const old={...large,pools:{...large.pools,fast:large.pools.fast.slice(0,6),charged:large.pools.charged.slice(0,7),calc:large.pools.calc.slice(0,7)}};
   const wrong=old.pools.fast.map(q=>q.questionId);
@@ -235,14 +237,47 @@ await test('新出題UI: 総合の復習が通常技だけでも20問7/7/6・モ
   h.completeSession('changed',finishSession(large,'changed',[large.pools.fast[8].questionId]));
   const ui=await makeUI(360,640,false,large,undefined,'/',disk);
   try {
-    ui.login('PIKACHU');ui.d.querySelector('[data-mode="mixed"]').click();const counts={fast:0,charged:0,calc:0},seen=[];
+    ui.login('PIKACHU');ui.d.querySelector('[data-mode="mixed"]').click();const counts={fast:0,charged:0,calc:0,combo:0},seen=[];
     for(let i=0;i<20;i++) {
-      const q=['fast','charged','calc'].flatMap(type=>large.pools[type]).find(q=>q.displayNameJa===ui.byId('question-name').textContent);
+      const q=['fast','charged','calc','combo'].flatMap(type=>large.pools[type]).find(q=>q.displayNameJa===ui.byId('question-name').textContent);
       counts[q.questionType]++;seen.push(q.questionId);for(const digit of String(q.answer))ui.key(digit);ui.key('Enter');ui.step(500);
     }
-    equal(Object.values(counts).sort(),[6,7,7]);assert(new Set(seen.filter(id=>wrong.includes(id))).size>=5);
+    equal(Object.values(counts).sort(),[5,5,5,5]);assert(new Set(seen.filter(id=>wrong.includes(id))).size>=5);
     const saved=JSON.parse(disk.getItem(HISTORY_KEY));equal(saved.reviewSessions.mixed.length,2);equal(saved.reviewSessions.changed.length,1);equal(saved.reviewSessions.fast.length,0);
   } finally {ui.app.dispose();ui.iframe.remove();}
+});
+
+await test('技カウントUI: 2段表示・数値非表示・誤答/時間切れの式・正解で式なし・表示残留なし',async()=>{
+  const local=comboFixture(),ui=await makeUI(360,640,false,local);
+  try {
+    ui.login('PIKACHU');ui.d.querySelector('[data-mode="combo"]').click();
+    const q=local.pools.combo.find(q=>q.displayNameJa===ui.byId('question-name').textContent);
+    assert(!ui.byId('combo-question').hidden && ui.byId('question-name').hidden);
+    equal(ui.byId('combo-charged-name').textContent,q.chargedNameJa);equal(ui.byId('combo-fast-name').textContent,q.fastNameJa);
+    assert(!ui.d.querySelector('.question').textContent.includes('÷'));equal(ui.byId('feedback').textContent,'');
+    const rect=ui.byId('keypad').getBoundingClientRect();ui.key('9');ui.step(3000);
+    assert(ui.byId('feedback').textContent.includes('不正解'));assert(ui.byId('feedback').textContent.includes(`${q.energyCost} ÷ ${q.energyGain}`));equal(ui.byId('keypad').getBoundingClientRect().y,rect.y);
+    ui.step(3000);ui.step(3000);assert(ui.byId('feedback').textContent.includes('時間切れ'));assert(ui.byId('feedback').querySelector('small'));
+    ui.step(3000);const next=local.pools.combo.find(q=>q.displayNameJa===ui.byId('question-name').textContent);
+    for(const digit of String(next.answer))ui.key(digit);ui.key('Enter');assert(ui.byId('feedback').textContent.startsWith('正解'));assert(!ui.byId('feedback').querySelector('small'));
+    ui.byId('quit').click();ui.d.querySelector('[data-mode="fast"]').click();assert(ui.byId('combo-question').hidden);equal(ui.byId('combo-fast-name').textContent,'');
+  } finally {ui.app.dispose();ui.iframe.remove();}
+});
+await test('技カウントUI: 長い技名・特殊版・全213問が360×640で収まりテンキー位置固定、旧版は開始不可',async()=>{
+  const ui=await makeUI(360,640,false,productionData);
+  try {
+    ui.login('PIKACHU');ui.d.querySelector('[data-mode="combo"]').click();const rect=ui.byId('keypad').getBoundingClientRect();
+    for(const q of productionData.pools.combo) {
+      ui.byId('combo-charged-name').textContent=q.chargedNameJa;ui.byId('combo-fast-name').textContent=q.fastNameJa;
+      assert(ui.d.documentElement.scrollWidth<=360,`横あふれ ${q.displayNameJa}`);assert(ui.d.documentElement.scrollHeight<=641,`縦あふれ ${q.displayNameJa}`);
+      equal(ui.byId('keypad').getBoundingClientRect().y,rect.y);
+    }
+    for(const button of ui.d.querySelectorAll('#keypad button'))assert(button.getBoundingClientRect().height>=44);
+  } finally {ui.app.dispose();ui.iframe.remove();}
+  const old=JSON.parse(JSON.stringify(fixture));delete old.rankingEntries;
+  const legacy=await makeUI(360,640,false,prepareData(old));
+  try {legacy.login('PIKACHU');assert(legacy.d.querySelector('[data-mode="combo"]').disabled);assert(legacy.byId('combo-reason').textContent);legacy.d.querySelector('[data-mode="mixed"]').click();equal(legacy.byId('progress').textContent,'1 / 20');}
+  finally {legacy.app.dispose();legacy.iframe.remove();}
 });
 
 const failures=results.filter(r=>!r.pass);

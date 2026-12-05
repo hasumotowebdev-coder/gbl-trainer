@@ -33,5 +33,11 @@
     {"questionId":"charged:TEST_CHARGED_45","questionType":"charged","displayNameJa":"練習ゲージ技B","answer":45,"memberMoveIds":["TEST_CHARGED_45"]},
     {"questionId":"charged:TEST_CHARGED_80","questionType":"charged","displayNameJa":"練習ゲージ技C","answer":80,"memberMoveIds":["TEST_CHARGED_80"]}
   ],
-  "questionMigrations": []
+  "questionMigrations": [],
+  "rankingEntries": [
+    {"speciesId":"fixture-a","moveset":["PSYCHO_CUT","WEATHER_BALL_FIRE","TEST_CHARGED_40"]},
+    {"speciesId":"fixture-b","moveset":["AEGISLASH_CHARGE_PSYCHO_CUT","TEST_CHARGED_45","TEST_CHARGED_80"]},
+    {"speciesId":"fixture-c","moveset":["TEST_FAST_8","WEATHER_BALL_ICE","TEST_CHARGED_45"]},
+    {"speciesId":"fixture-d","moveset":["TEST_FAST_13","TEST_CHARGED_40","TEST_CHARGED_80"]}
+  ]
 }

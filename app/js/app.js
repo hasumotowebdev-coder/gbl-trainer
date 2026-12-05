@@ -1,11 +1,11 @@
 import { createAuth } from './auth.js';
 import { generateQuestions, QuizSession } from './quiz.js';
 import { createTicker } from './timer.js';
-import { loadData } from './data.js';
+import { loadData,comboCalculation } from './data.js';
 import { createHistory } from './storage.js';
 import { createSettings } from './settings.js';
 
-const LABELS = { fast: '通常技', charged: 'ゲージ技', calc: '割り算', mixed: '総合', changed:'変更技' };
+const LABELS = { fast: '通常技', charged: 'ゲージ技', calc: '割り算', combo:'技カウント',mixed: '総合', changed:'変更技' };
 export async function mountApp(doc = document, options = {}) {
   const win = doc.defaultView;
   const now = options.now || (() => win.performance.now());
@@ -52,7 +52,11 @@ export async function mountApp(doc = document, options = {}) {
     byId('mode-label').textContent = `${LABELS[mode]}クイズ`;
     byId('progress').textContent = `${session.index + 1} / ${session.questions.length}`;
     byId('question-name').textContent = session.current.displayNameJa;
-    byId('question-prompt').textContent = { fast: '1回のチャージ量は？', charged: '消費エネルギーは？', calc: '何回で使える？（初期エネルギー0）' }[session.current.questionType];
+    const combo=session.current.questionType==='combo';
+    byId('question-name').hidden=combo;byId('combo-question').hidden=!combo;
+    byId('combo-charged-name').textContent=combo ? session.current.chargedNameJa : '';
+    byId('combo-fast-name').textContent=combo ? session.current.fastNameJa : '';
+    byId('question-prompt').textContent = { fast: '1回のチャージ量は？', charged: '消費エネルギーは？', calc: '何回で使える？（初期エネルギー0）',combo:'何回で使える？（初期エネルギー0）' }[session.current.questionType];
     byId('feedback').textContent = ''; byId('feedback').className = 'feedback';
     byId('remaining').textContent = `残り${(session.config.limitMs/1000).toFixed(1)}秒`; byId('time-bar').style.transform = 'scaleX(1)';
     updateInput();
@@ -66,6 +70,13 @@ export async function mountApp(doc = document, options = {}) {
     byId('feedback').className = `feedback ${feedback.outcome}`;
     const label = { correct: '正解', incorrect: '不正解', timeout: '時間切れ' }[feedback.outcome];
     byId('feedback').textContent = `${label} · 正解は ${feedback.answer}`;
+    if(session.current.questionType==='combo') {
+      byId('feedback').textContent+= '回';
+      if(feedback.outcome!=='correct') {
+        const formula=doc.createElement('small');formula.textContent=comboCalculation(session.current);
+        byId('feedback').append(formula);
+      }
+    }
     updateInput();
   }
   function renderResult() {
@@ -93,6 +104,7 @@ export async function mountApp(doc = document, options = {}) {
   function stop() { renderToken++; ticker.stop(); session?.stop(); session = null; input = ''; }
   function start(nextMode) {
     stop(); mode = nextMode;
+    byId('quiz-view').classList.toggle('combo-session',mode==='combo' || mode==='mixed' && !!data.pools.combo?.length);
     const config=settings.value;
     session = new QuizSession(generateQuestions(data.pools, mode, {random:options.random,reviewIds:history.reviewCandidates(mode)}),config);
     renderQuestion(); ticker.start();
@@ -148,10 +160,11 @@ export async function mountApp(doc = document, options = {}) {
     byId('data-info').textContent = production
       ? `${data.master.seasonName} · データ版 ${data.master.dataVersion}\nデータ更新：${new Date(data.master.updatedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}（日本時間）\n出典：PvPoke · 取得日 ${data.master.sources[0].retrievedAt.slice(0,10)}`
       : '出典：自作の人工フィクスチャ · シーズン：練習用';
-    for (const button of modeButtons) button.disabled = button.dataset.mode==='changed' && !data.pools.changed?.length;
+    for (const button of modeButtons) button.disabled = ['changed','combo'].includes(button.dataset.mode) && !data.pools[button.dataset.mode]?.length;
+    byId('combo-reason').textContent=data.pools.combo?.length ? '' : '技カウントは選定掲載件があるデータで利用できます。';
     byId('changed-reason').textContent=data.pools.changed?.length ? `前シーズンから変更された${data.pools.changed.length}問` : '変更技はありません（初回データ、または前シーズンとの差分なし）。';
     byId('session-settings').textContent=`20問固定・ランダム15問＋復習最大5問 · 1問${settings.value.limitMs/1000}秒`;
-    byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問`;
+    byId('pool-counts').textContent = `通常技 ${data.pools.fast.length}問 · ゲージ技 ${data.pools.charged.length}問 · 割り算 ${data.pools.calc.length}問 · 技カウント ${data.pools.combo?.length || 0}問`;
     if (auth.loggedIn) show('home');
     refreshStorage();
   } catch (error) {

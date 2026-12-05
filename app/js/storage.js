@@ -1,12 +1,14 @@
+import {comboId,comboParts} from './data.js';
 export const HISTORY_KEY = 'gbl-trainer:history:v1';
-export const REVIEW_MODES=Object.freeze(['fast','charged','calc','mixed','changed']);
+export const HISTORY_SCHEMA=2;
+export const REVIEW_MODES=Object.freeze(['fast','charged','calc','combo','mixed','changed']);
 const emptyReviews=()=>Object.fromEntries(REVIEW_MODES.map(mode=>[mode,[]]));
 const completedSessions=new WeakSet();
 const fields=['attempts','correctCount','incorrectCount','timeoutCount','totalResponseTimeMs'];
 const clone=value=>JSON.parse(JSON.stringify(value));
 const emptyRow=type=>({questionType:type,attempts:0,correctCount:0,incorrectCount:0,timeoutCount:0,totalResponseTimeMs:0,lastAnsweredAt:null});
 function validRow(row) {
-  return row && ['fast','charged','calc'].includes(row.questionType) && fields.filter(k=>k!=='totalResponseTimeMs').every(k=>Number.isSafeInteger(row[k]) && row[k]>=0) &&
+  return row && ['fast','charged','calc','combo'].includes(row.questionType) && fields.filter(k=>k!=='totalResponseTimeMs').every(k=>Number.isSafeInteger(row[k]) && row[k]>=0) &&
     Number.isFinite(row.totalResponseTimeMs) && row.totalResponseTimeMs>=0 && row.totalResponseTimeMs<=Number.MAX_SAFE_INTEGER &&
     row.attempts===row.correctCount+row.incorrectCount+row.timeoutCount &&
     (row.lastAnsweredAt===null || typeof row.lastAnsweredAt==='string' && Number.isFinite(Date.parse(row.lastAnsweredAt)));
@@ -14,8 +16,8 @@ function validRow(row) {
 export function createHistory(data, getStorage = () => globalThis.localStorage, clock = () => new Date().toISOString()) {
   const {master,pools}=data, version=master.dataVersion || 1, epoch=master.historyEpoch || 1;
   const questions=new Map(Object.values(pools).flat().map(q=>[q.questionId,q]));
-  const modeIds=Object.fromEntries(REVIEW_MODES.map(mode=>[mode,new Set((mode==='mixed' ? ['fast','charged','calc'].flatMap(type=>pools[type] || []) : pools[mode] || []).map(q=>q.questionId))]));
-  const fresh=()=>({schemaVersion:1,seasonId:master.seasonId,historyEpoch:epoch,dataVersion:version,questions:{},reviewSessions:emptyReviews()});
+  const modeIds=Object.fromEntries(REVIEW_MODES.map(mode=>[mode,new Set((mode==='mixed' ? ['fast','charged','calc','combo'].flatMap(type=>pools[type] || []) : pools[mode] || []).map(q=>q.questionId))]));
+  const fresh=()=>({schemaVersion:HISTORY_SCHEMA,seasonId:master.seasonId,historyEpoch:epoch,dataVersion:version,questions:{},reviewSessions:emptyReviews()});
   let state=fresh(), warning='', resetReason='', persistent=true;
   const recorded=new WeakSet();
   const completed=completedSessions;
@@ -43,7 +45,7 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
     if(!persistent) return;
     try {
       const raw=getStorage().getItem(HISTORY_KEY), disk=raw ? JSON.parse(raw) : null;
-      if(disk && (disk.historyEpoch>epoch || disk.historyEpoch===epoch && disk.dataVersion>version)) {
+      if(disk && (disk.schemaVersion>HISTORY_SCHEMA || disk.historyEpoch>epoch || disk.historyEpoch===epoch && disk.dataVersion>version)) {
         persistent=false; warning='新しいデータの履歴を保護するため、再読み込みしてください。'; return;
       }
       getStorage().setItem(HISTORY_KEY,JSON.stringify(state));
@@ -53,7 +55,8 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
     const raw=getStorage().getItem(HISTORY_KEY);
     if(raw) {
       const saved=JSON.parse(raw);
-      if(saved.schemaVersion!==1 || typeof saved.seasonId!=='string' || !saved.seasonId || !saved.questions || typeof saved.questions!=='object' || Array.isArray(saved.questions) || !Number.isSafeInteger(saved.dataVersion) || saved.dataVersion<1 ||
+      if(saved.schemaVersion>HISTORY_SCHEMA) {persistent=false;throw new Error('newer history schema');}
+      if(![1,HISTORY_SCHEMA].includes(saved.schemaVersion) || typeof saved.seasonId!=='string' || !saved.seasonId || !saved.questions || typeof saved.questions!=='object' || Array.isArray(saved.questions) || !Number.isSafeInteger(saved.dataVersion) || saved.dataVersion<1 ||
           !Number.isSafeInteger(saved.historyEpoch) || saved.historyEpoch<1 ||
           Object.entries(saved.questions).some(([id,row])=>!id || !validRow(row))) throw new Error('corrupt history');
       if(saved.historyEpoch>epoch || saved.historyEpoch===epoch && saved.dataVersion>version) {
@@ -61,15 +64,28 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
       } else if(saved.seasonId!==master.seasonId || saved.historyEpoch!==epoch) {
         resetReason='シーズンまたは正解数値の更新により学習履歴を初期化しました。設定は維持しています。';
       } else {
-        state=clone(saved);
+        state=clone(saved);state.schemaVersion=HISTORY_SCHEMA;
         try {state.reviewSessions=readReviews(saved.reviewSessions);}
         catch {state.reviewSessions=emptyReviews();warning='復習履歴が破損しているため初期化しました。累積学習履歴は維持しています。';}
         while(state.dataVersion<version) {
           const step=(master.questionMigrations || []).find(s=>s.fromDataVersion===state.dataVersion);
           if(!step || step.toDataVersion!==state.dataVersion+1) throw new Error('missing migration chain');
           const routes=new Map(step.mappings.map(m=>[m.fromQuestionId,m.toQuestionId])), next={};
+          const comboRoutes=step.comboMappings===undefined ? null : new Map(step.comboMappings.map(m=>[m.fromQuestionId,m.toQuestionId]));
+          function migrate(id) {
+            if(id.startsWith('calc:'))return id;
+            if(!id.startsWith('combo:'))return routes.get(id);
+            const parts=comboParts(id);
+            if(comboRoutes) {
+              if(!comboRoutes.has(id)) throw new Error('missing combo mapping');
+              return comboRoutes.get(id);
+            }
+            // Older chains only contain component mappings. No cloning on splits.
+            const mapped=parts.map(part=>routes.get(part));
+            return mapped.every(part=>typeof part==='string') ? comboId(...mapped) : null;
+          }
           for(const [id,row] of Object.entries(state.questions)) {
-            const target=id.startsWith('calc:') ? id : routes.get(id);
+            const target=migrate(id);
             if(target===null) continue;
             if(target===undefined) throw new Error('missing question mapping');
             const merged=next[target] || emptyRow(row.questionType);
@@ -82,9 +98,9 @@ export function createHistory(data, getStorage = () => globalThis.localStorage, 
           state.questions=next; state.dataVersion=step.toDataVersion;
           try {
             for(const mode of REVIEW_MODES) state.reviewSessions[mode]=state.reviewSessions[mode].map(entry=>({...entry,wrongQuestionIds:[...new Set(entry.wrongQuestionIds.map(id=>{
-              if(id.startsWith('calc:')) return id;
-              if(!routes.has(id)) throw new Error('missing review migration');
-              return routes.get(id);
+              const target=migrate(id);
+              if(target===undefined) throw new Error('missing review migration');
+              return target;
             }).filter(id=>id!==null))]}));
           } catch {state.reviewSessions=emptyReviews();warning='復習履歴の移行情報が不正なため復習履歴だけを初期化しました。';}
         }

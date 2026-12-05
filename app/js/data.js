@@ -5,6 +5,40 @@ export const normalizeName = value => value.trim().normalize('NFC');
 export function displayName(move) {
   return normalizeName(move.nameJa) + (move.variantLabelJa ? `（${normalizeName(move.variantLabelJa)}）` : '');
 }
+export const comboId=(fastId,chargedId)=>`combo:${encodeURIComponent(fastId)}|${encodeURIComponent(chargedId)}`;
+export function comboParts(id) {
+  if(typeof id!=='string' || !id.startsWith('combo:')) throw new Error('技カウントIDが不正です。');
+  const parts=id.slice(6).split('|').map(decodeURIComponent);
+  if(parts.length!==2 || !parts[0].startsWith('fast:') || !parts[1].startsWith('charged:') || comboId(...parts)!==id) throw new Error('技カウントIDが不正です。');
+  return parts;
+}
+export function buildComboQuestions(master,groups) {
+  if(master.rankingEntries===undefined) return [];
+  if(!Array.isArray(master.rankingEntries) || !master.rankingEntries.length) fail('技カウントの選定範囲が不正です。');
+  const index=new Map(groups.flatMap(g=>g.memberMoveIds.map(mid=>[mid,g]))), questions=new Map();
+  for(const row of master.rankingEntries) {
+    if(!Array.isArray(row.moveset) || row.moveset.length<2 || row.moveset.length>4 || new Set(row.moveset).size!==row.moveset.length) fail('技カウントの推奨技が不正です。');
+    const fast=index.get(row.moveset[0]);
+    if(fast?.questionType!=='fast') fail('技カウントの通常技が解決できません。');
+    for(const mid of row.moveset.slice(1)) {
+      const charged=index.get(mid);
+      if(charged?.questionType!=='charged') fail('技カウントのゲージ技が解決できません。');
+      const questionId=comboId(fast.questionId,charged.questionId);
+      comboParts(questionId);
+      questions.set(questionId,Object.freeze({questionId,questionType:'combo',displayNameJa:`${charged.displayNameJa}／${fast.displayNameJa}`,
+        fastQuestionId:fast.questionId,chargedQuestionId:charged.questionId,fastNameJa:fast.displayNameJa,chargedNameJa:charged.displayNameJa,
+        energyGain:fast.answer,energyCost:charged.answer,answer:Math.ceil(charged.answer/fast.answer),memberMoveIds:Object.freeze([])}));
+    }
+  }
+  return [...questions.values()].sort((a,b)=>a.questionId<b.questionId?-1:a.questionId>b.questionId?1:0);
+}
+export function comboCalculation(question) {
+  const {energyCost:cost,energyGain:gain,answer}=question;
+  const scaled=cost*1000;
+  const exact=scaled%gain===0;
+  const value=exact ? String(scaled/gain/1000) : `約${(cost/gain).toFixed(3)}`;
+  return `${cost} ÷ ${gain} = ${value} → ${answer}回`;
+}
 
 // Initial grouping only. Cross-version migration belongs to Phase 5.
 export function buildQuestionGroups(master) {
@@ -56,7 +90,8 @@ export function prepareData(master) {
   const costs = [...new Set(master.chargedMoves.map(m => m.energyCost))].sort((a,b) => a-b);
   const calc = costs.flatMap(cost => gains.map(gain => Object.freeze({ questionId: `calc:${cost}:${gain}`, questionType: 'calc',
     displayNameJa: `消費量 ${cost} ÷ チャージ量 ${gain}`, answer: Math.ceil(cost / gain), memberMoveIds: Object.freeze([]) })));
-  return Object.freeze({ master, pools: Object.freeze({ fast: Object.freeze(fast), charged: Object.freeze(charged), calc: Object.freeze(calc) }) });
+  const combo=buildComboQuestions(master,frozen);
+  return Object.freeze({ master, pools: Object.freeze({ fast: Object.freeze(fast), charged: Object.freeze(charged), calc: Object.freeze(calc),combo:Object.freeze(combo) }) });
 }
 
 export function prepareProduction(master, release, previous, changed) {
@@ -106,6 +141,23 @@ export function prepareProduction(master, release, previous, changed) {
     if (!text(move.nameEn) || !Number.isInteger(move.recommendedPokemonCount) || move.recommendedPokemonCount < 1 || move.recommendedPokemonCount > 150) fail('技の管理情報が不正です。');
   }
   const data=prepareData(master), expected=[];
+  for(const step of master.questionMigrations) {
+    if(step.comboMappings===undefined)continue;
+    if(!Array.isArray(step.comboMappings))fail('技カウントの移行形式が不正です。');
+    const ids=new Set();
+    const components=new Map(step.mappings.map(route=>[route.fromQuestionId,route.toQuestionId]));
+    for(const route of step.comboMappings) {
+      const parts=comboParts(route.fromQuestionId);
+      if(route.toQuestionId!==null) {
+        comboParts(route.toQuestionId);
+        const mapped=parts.map(part=>components.get(part));
+        if(!mapped.every(part=>typeof part==='string') || comboId(...mapped)!==route.toQuestionId)fail('技カウントの成分移行が一致しません。');
+      }
+      if(ids.has(route.fromQuestionId))fail('技カウントの移行元が重複しています。');
+      ids.add(route.fromQuestionId);
+      if(step.toDataVersion===master.dataVersion && route.toQuestionId!==null && !data.pools.combo.some(q=>q.questionId===route.toQuestionId))fail('技カウントの移行先がありません。');
+    }
+  }
   if (master.updateMode !== undefined) {
     const entries=master.rankingEntries, counts=new Map(), categories=new Map();
     if (new Set(entries.map(row=>row.speciesId)).size!==150) fail('選定掲載件が重複しています。');

@@ -4,12 +4,12 @@ import {createSettings} from '../app/js/settings.js';
 import {memoryStorage,migrationFixture} from './phase5.logic.mjs';
 
 export function selectionData(size=40) {
-  const pools=Object.fromEntries(['fast','charged','calc'].map((type,i)=>[type,Array.from({length:size},(_,n)=>({questionId:`${type}:S${n}`,questionType:type,displayNameJa:`人工問題${type}${n}`,answer:[9,35,4][i],memberMoveIds:[]}))]));
+  const pools=Object.fromEntries(['fast','charged','calc','combo'].map((type,i)=>[type,Array.from({length:size},(_,n)=>({questionId:`${type}:S${n}`,questionType:type,displayNameJa:`人工問題${type}${n}`,answer:[9,35,4,6][i],memberMoveIds:[]}))]));
   pools.changed=pools.fast.slice(0,12);
   return {master:{schemaVersion:1,seasonId:'SELECTION_TEST',dataVersion:1,historyEpoch:1,questionMigrations:[]},pools};
 }
 export function finishSession(data,mode,wrongIds=[],history=null) {
-  const pool=mode==='mixed' ? ['fast','charged','calc'].flatMap(type=>data.pools[type]) : data.pools[mode];
+  const pool=mode==='mixed' ? ['fast','charged','calc','combo'].flatMap(type=>data.pools[type]) : data.pools[mode];
   const session=new QuizSession(Array.from({length:20},(_,i)=>pool[i%pool.length]));
   for(let i=0;i<20;i++) {
     const start=i*10000;session.arm(start);
@@ -27,7 +27,7 @@ export async function runSelectionTests(report=()=>{}) {
   const unique=questions=>new Set(ids(questions)).size;
   const seedRandom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};
   async function test(name,fn){try{await fn();results.push({name,pass:true});}catch(error){results.push({name,pass:false,error:error.message});}report(results.at(-1));}
-  await test('出題: 復習0件は通常20問・重複なし、全5モード20問固定',()=>{
+  await test('出題: 復習0件は通常20問・重複なし、全6モード20問固定',()=>{
     for(const mode of REVIEW_MODES) {
       const groups=selectQuestionGroups(data.pools,mode);equal(groups.review.length,0);equal(groups.normal.length,20);
       const poolSize=mode==='changed'?12:40;
@@ -65,19 +65,19 @@ export async function runSelectionTests(report=()=>{}) {
       if(n>1)assert(qs.every((q,i)=>!i || q.questionId!==qs[i-1].questionId));
     }
   });
-  await test('出題: 総合7/7/6と復習最大5を維持、偏った復習候補にも対応',()=>{
-    const sixTypes=new Set();
+  await test('出題: 総合4種類各5問と復習最大5を維持、偏った復習候補にも対応',()=>{
+
     for(let seed=1;seed<=100;seed++) {
       const random=seedRandom(seed);for(let i=0;i<16;i++)random();
       const reviewIds=ids(data.pools.fast.slice(0,20));
       const groups=selectQuestionGroups(data.pools,'mixed',{random,reviewIds});
       equal(groups.review.length,5);equal(groups.normal.length,15);equal(unique(groups.normal),15);
-      const counts=['fast','charged','calc'].map(type=>[...groups.normal,...groups.review].filter(q=>q.questionType===type).length);
-      equal([...counts].sort(),[6,7,7]);sixTypes.add(counts.indexOf(6));
+      const counts=['fast','charged','calc','combo'].map(type=>[...groups.normal,...groups.review].filter(q=>q.questionType===type).length);
+      equal(counts,[5,5,5,5]);
       const qs=generateQuestions(data.pools,'mixed',{reviewIds});
-      equal(['fast','charged','calc'].map(type=>qs.filter(q=>q.questionType===type).length).sort(),[6,7,7]);
+      equal(['fast','charged','calc','combo'].map(type=>qs.filter(q=>q.questionType===type).length).sort(),[5,5,5,5]);
     }
-    equal(sixTypes.size,3);
+
   });
   await test('履歴: 完了した各モードの誤答履歴を分離し、同一誤答は1候補',()=>{
     const disk=memoryStorage(),h=createHistory(data,()=>disk);
